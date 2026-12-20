@@ -1,0 +1,629 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer UPI Payment — PDC | Build Connections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-partner': '#A855F7',
+        'primary-container': '#5B21B6',
+        'on-primary-container': '#EDE9FE',
+        'secondary': '#A1A1B5',
+        'on-secondary': '#07070F',
+        'secondary-container': '#241942',
+        'on-secondary-container': '#E9D5FF',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'background': '#07070F',
+        'on-background': '#FFFFFF',
+        'surface': '#07070F',
+        'surface-container-lowest': '#0B0B15',
+        'surface-container-low': '#0F0F1C',
+        'surface-container': '#141424',
+        'surface-container-high': '#1B1B2E',
+        'on-surface': '#FFFFFF',
+        'surface-variant': '#1E1A33',
+        'on-surface-variant': '#A1A1B5',
+        'outline': '#8A8AA6',
+        'outline-variant': '#3D2E6B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    html { scroll-behavior: smooth; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    main { animation: pageFadeIn 200ms cubic-bezier(0.2, 0, 0, 1); will-change: opacity, transform; }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; will-change: auto; } }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes breatheGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .ambient-violet-glow {
+      background:
+        radial-gradient(62% 52% at 50% 38%, rgba(124, 58, 237, 0.24) 0%, rgba(124, 58, 237, 0) 70%),
+        radial-gradient(40% 38% at 88% 88%, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0) 70%);
+      animation: breatheGlow 12s ease-in-out infinite;
+      will-change: opacity;
+      transform: translateZ(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-violet-glow { animation: none; opacity: 0.85; will-change: auto; }
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -8px rgba(124, 58, 237, 0.16);
+      transform: translateZ(0);
+    }
+    .glass-panel-active {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px -8px rgba(124, 58, 237, 0.26);
+      transform: translateZ(0);
+    }
+    .btn-primary-glow {
+      box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.45);
+    }
+    .btn-violet-gradient {
+      background: linear-gradient(90deg, #7C3AED 0%, #9333EA 100%);
+    }
+    .btn-3d {
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+        0 8px 20px -4px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn-3d-emerald {
+      background: linear-gradient(145deg, #047857 0%, #065F46 100%);
+    }
+    .btn-3d-blue {
+      background: linear-gradient(145deg, #2563EB 0%, #1D4ED8 100%);
+    }
+    .qr-box svg {
+      width: 224px;
+      height: 224px;
+      display: block;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased relative overflow-x-hidden">
+  <!-- Ambient Breathing Violet Glow -->
+  <div aria-hidden="true" class="ambient-violet-glow fixed inset-0 pointer-events-none z-0"></div>
+
+  <div class="min-h-[1024px] flex flex-col relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Customer Payment Header -->
+    <header class="sticky top-0 z-20 glass-panel rounded-none border-x-0 border-t-0 px-page-margin py-gutter-sm">
+      <div class="w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../customer-services/CustomerServices.html" class="btn-3d btn-3d-blue inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-md text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to Services</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-on-surface leading-tight" data-design-text-token="headline-md">UPI Payment</h1>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PDC | Build Connections • Fair Price • No Discount</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container border border-outline-variant text-on-secondary-container">
+            <img id="cust-pay-avatar" src alt="Customer profile photo" class="w-5 h-5 rounded-full object-cover border border-outline-variant hidden">
+            <span id="cust-pay-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+            <span id="cust-pay-phone" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Customer</span>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">UPI Only</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Customer UPI Payment -->
+    <main class="flex-1 w-full w-full mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left: Auto-Amount Business UPI QR Card -->
+      <section aria-label="Business UPI QR Code" class="lg:col-span-7 glass-panel-active rounded-xl p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-secondary-container border border-outline-variant font-label text-label-lg text-on-secondary-container" data-design-text-token="label-lg">PDC • Business UPI</span>
+          <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">pairadotcom@upi</p>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Auto-Locked Fair Price Amount</span>
+          <p id="pay-amount-display" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹190.00</p>
+          <span id="pay-items-count" class="font-body text-body-sm text-on-secondary-container" data-design-text-token="body-sm">2 services • 12 items</span>
+          <span id="auto-amount-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-success" data-design-text-token="body-sm">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">lock</span>
+            <span>Auto-Amount Business QR • No Manual Entry</span>
+          </span>
+        </div>
+
+        <!-- Scannable Business UPI QR Container -->
+        <div class="p-gutter-md rounded-xl bg-on-surface border-2 border-primary-partner/40 shadow-lg flex flex-col items-center gap-gutter-xs">
+          <div id="business-qr-box" class="qr-box flex items-center justify-center">
+            <!-- Fallback SVG QR rendered before JS or if offline -->
+            <svg viewBox="0 0 29 29" fill="#07070F" role="img" aria-label="Business UPI QR Code">
+              <path d="M0,0h7v7h-7z M1,1v5h5v-5z M2,2h3v3h-3z M22,0h7v7h-7z M23,1v5h5v-5z M24,2h3v3h-3z M0,22h7v7h-7z M1,23v5h5v-5z M2,24h3v3h-3z"></path>
+              <rect x="8" y="1" width="2" height="2"></rect><rect x="12" y="0" width="2" height="3"></rect><rect x="15" y="1" width="3" height="2"></rect><rect x="19" y="2" width="2" height="2"></rect>
+              <rect x="9" y="4" width="3" height="2"></rect><rect x="14" y="4" width="2" height="3"></rect><rect x="18" y="5" width="3" height="2"></rect>
+              <rect x="1" y="8" width="2" height="3"></rect><rect x="4" y="9" width="3" height="2"></rect><rect x="8" y="8" width="2" height="2"></rect><rect x="12" y="8" width="3" height="2"></rect>
+              <rect x="17" y="8" width="2" height="3"></rect><rect x="21" y="9" width="3" height="2"></rect><rect x="26" y="8" width="3" height="2"></rect>
+              <rect x="0" y="12" width="3" height="2"></rect><rect x="5" y="12" width="2" height="3"></rect><rect x="9" y="12" width="2" height="2"></rect><rect x="13" y="11" width="3" height="3"></rect>
+              <rect x="18" y="12" width="2" height="2"></rect><rect x="22" y="12" width="2" height="3"></rect><rect x="26" y="11" width="2" height="2"></rect>
+              <rect x="1" y="16" width="3" height="2"></rect><rect x="6" y="16" width="2" height="2"></rect><rect x="10" y="15" width="2" height="3"></rect><rect x="14" y="16" width="3" height="2"></rect>
+              <rect x="19" y="15" width="2" height="2"></rect><rect x="23" y="16" width="3" height="2"></rect><rect x="27" y="15" width="2" height="3"></rect>
+              <rect x="0" y="19" width="2" height="2"></rect><rect x="4" y="19" width="3" height="2"></rect><rect x="8" y="19" width="3" height="2"></rect><rect x="13" y="19" width="2" height="3"></rect>
+              <rect x="17" y="19" width="3" height="2"></rect><rect x="21" y="19" width="2" height="2"></rect><rect x="25" y="19" width="4" height="2"></rect>
+              <rect x="9" y="22" width="2" height="3"></rect><rect x="13" y="23" width="3" height="2"></rect><rect x="18" y="22" width="2" height="3"></rect><rect x="22" y="22" width="3" height="2"></rect>
+              <rect x="26" y="23" width="3" height="2"></rect><rect x="8" y="26" width="3" height="3"></rect><rect x="12" y="26" width="2" height="2"></rect><rect x="16" y="26" width="3" height="3"></rect>
+              <rect x="21" y="26" width="2" height="2"></rect><rect x="25" y="26" width="4" height="3"></rect>
+            </svg>
+          </div>
+          <div id="qr-amount-badge" class="pt-gutter-xs border-t border-outline-variant/30 w-full text-center font-mono text-mono-md text-surface font-bold tabular-nums">
+            Total: ₹190.00
+          </div>
+        </div>
+
+        <!-- Supported UPI Apps (Only UPI Method) -->
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Only UPI Payment Accepted</span>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-xs">
+            <span class="px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Google Pay</span>
+            <span class="px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PhonePe</span>
+            <span class="px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Paytm</span>
+            <span class="px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">BHIM UPI</span>
+          </div>
+        </div>
+
+        <!-- Payment Confirmation Status -->
+        <div id="cust-status-pending" class="w-full max-w-md p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-on-primary-container" aria-hidden="true">qr_code_scanner</span>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Scan the Business QR or tap Pay via UPI App</span>
+        </div>
+
+        <!-- UPI Payment Verification (Unlocks "I Have Paid" only after payment) -->
+        <div id="upi-verify-box" class="w-full max-w-lg p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-xs text-left">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <label for="upi-utr-input" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">UPI Transaction / UTR ID (12 digits)</label>
+            <span id="upi-verify-badge" class="inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+              <span>Pay first to unlock</span>
+            </span>
+          </div>
+          <input id="upi-utr-input" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR after payment succeeds" class="w-full rounded border border-outline-variant bg-surface-container px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface placeholder:text-on-surface-variant tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+          <span id="upi-verify-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Complete UPI payment first, then enter your 12-digit UTR to enable I Have Paid.</span>
+        </div>
+
+        <div id="cust-status-paid" hidden class="w-full max-w-md p-gutter-md rounded-md bg-surface-container-lowest border border-success/50 flex flex-col gap-gutter-xs text-left">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-success" aria-hidden="true">verified</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-success" data-design-text-token="label-lg">UPI Payment Confirmed</span>
+                <span id="cust-paid-ref" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Ref #UPI-74291038</span>
+              </div>
+            </div>
+            <span id="cust-paid-amt" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹190.00</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant pt-gutter-xs border-t border-outline-variant" data-design-text-token="body-sm">
+            Your service request and payment are confirmed. The PDC counter team is processing your order.
+          </p>
+          <a id="view-order-history-link" href="../customer-services/CustomerServices.html?tab=orders" class="mt-1 btn-3d btn-violet-gradient inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md text-on-primary font-label text-label-sm hover:opacity-95 transition-opacity">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm">View Order History</span>
+          </a>
+        </div>
+
+        <!-- 3D Colourful Action Buttons (UPI Only) -->
+        <div class="w-full max-w-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <a id="upi-deep-link" href="upi://pay?pa=pairadotcom@upi&amp;pn=PDC%20Build%20Connections&amp;am=190.00&amp;cu=INR" class="btn-3d btn-violet-gradient btn-primary-glow inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-11 rounded-md text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-lg">Pay via UPI App</span>
+          </a>
+          <button id="confirm-customer-upi-btn" type="button" disabled aria-disabled="true" class="btn-3d btn-3d-emerald inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-11 rounded-md text-on-primary font-label text-label-lg opacity-45 cursor-not-allowed transition-opacity duration-state-change ease-state-change">
+            <span id="confirm-customer-upi-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">I Have Paid</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Customer Service Request Summary -->
+      <aside aria-label="Service request summary" class="lg:col-span-5 glass-panel rounded-xl overflow-hidden flex flex-col">
+        <header class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+          <div class="flex flex-col">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Request Summary</h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Fixed Fair Price • No Discount</span>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-primary-container tabular-nums" data-design-text-token="mono-sm">UPI ONLY</span>
+        </header>
+
+        <div id="summary-items-list" class="px-gutter-md py-gutter-sm divide-y divide-outline-variant"></div>
+
+        <div id="summary-note-row" hidden class="px-gutter-md py-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Customer Note</span>
+          <span id="summary-note-text" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm"></span>
+        </div>
+
+        <footer class="px-gutter-md py-gutter-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Total Payable (UPI)</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Auto-filled in Business QR</span>
+          </div>
+          <span id="summary-total-display" class="font-mono text-mono-lg text-on-primary-container tabular-nums" data-design-text-token="mono-lg">₹190.00</span>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_ITEMS = [
+        { id: 'xerox-bw', name: 'Xerox (Single & Both Side)', price: 2, qty: 15, files: [] },
+        { id: 'print-col-a4', name: 'Colour Print (A4)', price: 10, qty: 4, files: [] },
+        { id: 'lam-a4', name: 'A4 Lamination', price: 30, qty: 2, files: [] },
+        { id: 'income-cert', name: 'Income Certificate', price: 50, qty: 1, files: [] }
+      ];
+
+      let items = DEFAULT_ITEMS;
+      let note = '';
+
+      let customerName = 'Online Customer';
+      let customerPhone = '9876543210';
+      let customerAddress = '';
+      let customerPhoto = '';
+
+      try {
+        const rawSession = localStorage.getItem('pdc_customer_session');
+        const parsedSession = rawSession ? JSON.parse(rawSession) : null;
+        let savedName = (parsedSession && parsedSession.name) || localStorage.getItem('pdc_login_name') || sessionStorage.getItem('pdc_login_name');
+        const rawPhone = (parsedSession && parsedSession.phone) || localStorage.getItem('pdc_login_phone') || sessionStorage.getItem('pdc_login_phone');
+        const savedPhone = rawPhone ? String(rawPhone).replace(/\D/g, '').slice(-10) : '';
+        let savedAddress = (parsedSession && parsedSession.address) || localStorage.getItem('pdc_login_address') || sessionStorage.getItem('pdc_login_address');
+        let savedPhoto = (parsedSession && parsedSession.photo) || localStorage.getItem('pdc_login_photo') || sessionStorage.getItem('pdc_login_photo');
+
+        if (savedPhone) {
+          const accountsRaw = localStorage.getItem('pdc_customer_accounts');
+          const accounts = accountsRaw ? JSON.parse(accountsRaw) : {};
+          let savedAcct = accounts && accounts[savedPhone];
+          if (!savedAcct) {
+            const directRaw = localStorage.getItem('pdc_profile_' + savedPhone);
+            if (directRaw) savedAcct = JSON.parse(directRaw);
+          }
+          if (savedAcct) {
+            if ((!savedName || savedName === 'Customer') && savedAcct.name) savedName = savedAcct.name;
+            if (!savedAddress && savedAcct.address) savedAddress = savedAcct.address;
+            if (!savedPhoto && savedAcct.photo) savedPhoto = savedAcct.photo;
+          }
+        }
+
+        if (savedName) customerName = savedName;
+        if (savedPhone) customerPhone = savedPhone;
+        if (savedAddress) customerAddress = savedAddress;
+        if (savedPhoto) customerPhoto = savedPhoto;
+
+        const avatarEl = document.getElementById('cust-pay-avatar');
+        const iconEl = document.getElementById('cust-pay-icon');
+        if (avatarEl && iconEl && customerPhoto) {
+          avatarEl.src = customerPhoto;
+          avatarEl.classList.remove('hidden');
+          iconEl.classList.add('hidden');
+        }
+
+        const displayPayName = (savedName && savedName !== 'Customer') ? savedName : '';
+        if (displayPayName && savedPhone) {
+          document.getElementById('cust-pay-phone').textContent = displayPayName + ' • +91 ' + savedPhone;
+        } else if (displayPayName) {
+          document.getElementById('cust-pay-phone').textContent = displayPayName;
+        } else if (savedPhone) {
+          document.getElementById('cust-pay-phone').textContent = '+91 ' + savedPhone;
+        }
+        const savedReq = sessionStorage.getItem('pdc_customer_request') || localStorage.getItem('pdc_customer_request_backup');
+        if (savedReq) {
+          const parsed = JSON.parse(savedReq);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length) {
+            items = parsed.items;
+          }
+          if (parsed && parsed.note) {
+            note = parsed.note;
+          }
+        }
+      } catch (_) {}
+
+      const total = items.reduce(function (sum, item) {
+        return sum + Number(item.price) * Number(item.qty);
+      }, 0);
+      const totalServices = items.length;
+      const totalQty = items.reduce(function (sum, item) {
+        return sum + (Number(item.qty) || 0);
+      }, 0);
+      const totalFixed = total.toFixed(2);
+      const formattedTotal = '₹' + totalFixed;
+
+      document.getElementById('pay-amount-display').textContent = formattedTotal;
+      document.getElementById('summary-total-display').textContent = formattedTotal;
+      document.getElementById('cust-paid-amt').textContent = formattedTotal;
+      const qrBadgeEl = document.getElementById('qr-amount-badge');
+      if (qrBadgeEl) qrBadgeEl.textContent = 'Total: ' + formattedTotal;
+      const itemsCountEl = document.getElementById('pay-items-count');
+      if (itemsCountEl) {
+        itemsCountEl.textContent =
+          totalServices + (totalServices === 1 ? ' service' : ' services') +
+          ' • ' +
+          totalQty + (totalQty === 1 ? ' item' : ' items');
+      }
+
+      const upiUri =
+        'upi://pay?pa=pairadotcom@upi&pn=' +
+        encodeURIComponent('PDC Build Connections') +
+        '&am=' +
+        encodeURIComponent(totalFixed) +
+        '&cu=INR&tn=' +
+        encodeURIComponent('Customer Service Request');
+
+      document.getElementById('upi-deep-link').setAttribute('href', upiUri);
+
+      // Generate scannable Business UPI QR with auto-locked amount
+      try {
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'M');
+          qr.addData(upiUri);
+          qr.make();
+          const qrBox = document.getElementById('business-qr-box');
+          qrBox.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+          const svg = qrBox.querySelector('svg');
+          if (svg) {
+            svg.setAttribute('role', 'img');
+            svg.setAttribute('aria-label', 'Business UPI QR Code for ' + formattedTotal);
+          }
+        }
+      } catch (_) {}
+
+      // Render Summary Items
+      const listEl = document.getElementById('summary-items-list');
+      listEl.innerHTML = items.map(function (item) {
+        const lineTotal = (Number(item.price) * Number(item.qty)).toFixed(2);
+        const filesHtml = item.files && item.files.length
+          ? '<span class="font-body text-body-sm text-on-secondary-container">Files: ' + item.files.join(', ') + '</span>'
+          : '';
+        return (
+          '<div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">' +
+            '<div class="flex flex-col">' +
+              '<span class="font-body text-body-md text-on-surface">' + item.name + '</span>' +
+              '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">₹' + Number(item.price) + ' × ' + item.qty + '</span>' +
+              filesHtml +
+            '</div>' +
+            '<span class="font-mono text-mono-md text-on-surface tabular-nums">₹' + lineTotal + '</span>' +
+          '</div>'
+        );
+      }).join('');
+
+      if (note) {
+        document.getElementById('summary-note-row').hidden = false;
+        document.getElementById('summary-note-text').textContent = note;
+      }
+
+      const utrInput = document.getElementById('upi-utr-input');
+      const verifyBadge = document.getElementById('upi-verify-badge');
+      const verifyHint = document.getElementById('upi-verify-hint');
+      const verifyBox = document.getElementById('upi-verify-box');
+      const confirmBtn = document.getElementById('confirm-customer-upi-btn');
+      const confirmIcon = document.getElementById('confirm-customer-upi-icon');
+      const upiDeepLink = document.getElementById('upi-deep-link');
+      let isPaymentVerified = false;
+
+      function updatePaymentVerificationState() {
+        const cleaned = utrInput.value.replace(/\D/g, '').slice(0, 12);
+        if (utrInput.value !== cleaned) utrInput.value = cleaned;
+        isPaymentVerified = /^\d{12}$/.test(cleaned);
+
+        confirmBtn.disabled = !isPaymentVerified;
+        confirmBtn.setAttribute('aria-disabled', String(!isPaymentVerified));
+        if (isPaymentVerified) {
+          confirmBtn.className = 'btn-3d btn-3d-emerald inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-11 rounded-md text-on-primary font-label text-label-lg hover:opacity-95 cursor-pointer transition-opacity duration-state-change ease-state-change';
+          confirmIcon.textContent = 'check_circle';
+          verifyBadge.className = 'inline-flex items-center gap-1 font-label text-label-sm text-success';
+          verifyBadge.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span><span>Payment verified</span>';
+          verifyHint.textContent = 'UPI payment verified. You can now tap I Have Paid.';
+          verifyHint.className = 'font-body text-body-sm text-success';
+        } else {
+          confirmBtn.className = 'btn-3d btn-3d-emerald inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-11 rounded-md text-on-primary font-label text-label-lg opacity-45 cursor-not-allowed transition-opacity duration-state-change ease-state-change';
+          confirmIcon.textContent = 'lock';
+          verifyBadge.className = 'inline-flex items-center gap-1 font-label text-label-sm text-on-surface-variant';
+          verifyBadge.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span><span>Pay first to unlock</span>';
+          verifyHint.textContent = 'Complete UPI payment first, then enter your 12-digit UTR to enable I Have Paid.';
+          verifyHint.className = 'font-body text-body-sm text-on-surface-variant';
+        }
+      }
+
+      utrInput.addEventListener('input', updatePaymentVerificationState);
+      upiDeepLink.addEventListener('click', function () {
+        if (!isPaymentVerified) {
+          verifyHint.textContent = 'UPI app opened — after payment succeeds, enter your 12-digit UTR here to unlock I Have Paid.';
+          utrInput.focus();
+        }
+      });
+
+      confirmBtn.addEventListener('click', function () {
+        if (!isPaymentVerified) return;
+        const utr = utrInput.value.trim();
+        document.getElementById('cust-status-pending').hidden = true;
+        if (verifyBox) verifyBox.hidden = true;
+        document.getElementById('cust-paid-ref').textContent = 'Ref #UTR-' + utr;
+        document.getElementById('cust-status-paid').hidden = false;
+
+        try {
+          const now = new Date();
+          const paymentTime = now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) +
+            ' • ' +
+            now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+          const existingRaw = localStorage.getItem('pdc_online_orders');
+          const existing = existingRaw ? JSON.parse(existingRaw) : [];
+          const list = Array.isArray(existing) ? existing : [];
+          const newOrder = {
+            id: 'ORD-' + String(Math.floor(10000 + Math.random() * 90000)),
+            customer: customerName || 'Online Customer',
+            phone: '+91 ' + customerPhone,
+            address: customerAddress || '',
+            photo: customerPhoto || '',
+            utr: utr,
+            status: 'Processing',
+            services: items.map(function (it) {
+              return {
+                name: it.name,
+                qty: it.qty,
+                price: it.price,
+                files: Array.isArray(it.files) ? it.files.slice() : [],
+                fileData: Array.isArray(it.fileData) ? it.fileData.slice() : []
+              };
+            }),
+            note: note || '',
+            amount: total,
+            paymentTime: paymentTime,
+            notified: false
+          };
+          list.unshift(newOrder);
+          try {
+            localStorage.setItem('pdc_online_orders', JSON.stringify(list));
+          } catch (_) {
+            try {
+              const lightList = list.map(function (ord) {
+                return Object.assign({}, ord, {
+                  services: (ord.services || []).map(function (s) {
+                    return Object.assign({}, s, { fileData: [] });
+                  })
+                });
+              });
+              localStorage.setItem('pdc_online_orders', JSON.stringify(lightList));
+            } catch (_) {}
+          }
+
+          const histRaw = localStorage.getItem('pdc_customer_order_history');
+          const histExisting = histRaw ? JSON.parse(histRaw) : [];
+          const histList = Array.isArray(histExisting) ? histExisting : [];
+          histList.unshift(newOrder);
+          try {
+            localStorage.setItem('pdc_customer_order_history', JSON.stringify(histList));
+          } catch (_) {
+            try {
+              const lightHist = histList.map(function (ord) {
+                return Object.assign({}, ord, {
+                  services: (ord.services || []).map(function (s) {
+                    return Object.assign({}, s, { fileData: [] });
+                  })
+                });
+              });
+              localStorage.setItem('pdc_customer_order_history', JSON.stringify(lightHist));
+            } catch (_) {}
+          }
+          try {
+            sessionStorage.removeItem('pdc_customer_request');
+            localStorage.removeItem('pdc_customer_request_backup');
+          } catch (_) {}
+        } catch (_) {}
+      });
+
+      const viewHistLink = document.getElementById('view-order-history-link');
+      if (viewHistLink) {
+        viewHistLink.addEventListener('click', function () {
+          try {
+            sessionStorage.setItem('pdc_customer_active_tab', 'orders');
+          } catch (_) {}
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,959 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — PDC | Build Connections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-partner': '#A855F7',
+        'primary-container': '#5B21B6',
+        'on-primary-container': '#EDE9FE',
+        'secondary': '#A1A1B5',
+        'on-secondary': '#07070F',
+        'secondary-container': '#241942',
+        'on-secondary-container': '#E9D5FF',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'background': '#07070F',
+        'on-background': '#FFFFFF',
+        'surface': '#07070F',
+        'surface-container-lowest': '#0B0B15',
+        'surface-container-low': '#0F0F1C',
+        'surface-container': '#141424',
+        'surface-container-high': '#1B1B2E',
+        'on-surface': '#FFFFFF',
+        'surface-variant': '#1E1A33',
+        'on-surface-variant': '#A1A1B5',
+        'outline': '#8A8AA6',
+        'outline-variant': '#3D2E6B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    html { scroll-behavior: smooth; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    main { animation: pageFadeIn 200ms cubic-bezier(0.2, 0, 0, 1); will-change: opacity, transform; }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; will-change: auto; } }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes breatheGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .ambient-violet-glow {
+      background:
+        radial-gradient(62% 52% at 50% 38%, rgba(124, 58, 237, 0.24) 0%, rgba(124, 58, 237, 0) 70%),
+        radial-gradient(40% 38% at 88% 88%, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0) 70%);
+      animation: breatheGlow 12s ease-in-out infinite;
+      will-change: opacity;
+      transform: translateZ(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-violet-glow { animation: none; opacity: 0.85; will-change: auto; }
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -8px rgba(124, 58, 237, 0.16);
+      transform: translateZ(0);
+    }
+    .glass-panel-active {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px -8px rgba(124, 58, 237, 0.26);
+      transform: translateZ(0);
+    }
+    .btn-primary-glow {
+      box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.45);
+    }
+    .btn-violet-gradient {
+      background: linear-gradient(90deg, #7C3AED 0%, #9333EA 100%);
+    }
+    @keyframes slideShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+    @keyframes slideArrowHint {
+      0%, 100% { transform: translateX(0); opacity: 0.55; }
+      50% { transform: translateX(6px); opacity: 1; }
+    }
+    @keyframes thumbNudge {
+      0%, 70%, 100% { transform: translateX(0); }
+      80% { transform: translateX(8px); }
+      90% { transform: translateX(2px); }
+    }
+    .slide-shimmer-bar {
+      animation: slideShimmer 2.4s ease-in-out infinite;
+    }
+    .slide-arrow-hint {
+      animation: slideArrowHint 1.4s ease-in-out infinite;
+    }
+    .slide-thumb-nudge {
+      animation: thumbNudge 2.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide-shimmer-bar, .slide-arrow-hint, .slide-thumb-nudge { animation: none; }
+    }
+    .captcha-pattern {
+      background-image:
+        repeating-linear-gradient(
+          -25deg,
+          rgba(168, 85, 247, 0.08) 0px,
+          rgba(168, 85, 247, 0.08) 6px,
+          transparent 6px,
+          transparent 14px
+        );
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased relative overflow-x-hidden">
+  <!-- Ambient Breathing Violet Glow -->
+  <div aria-hidden="true" class="ambient-violet-glow fixed inset-0 pointer-events-none z-0"></div>
+
+  <main class="min-h-[1024px] flex items-center justify-center p-page-margin relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <section aria-labelledby="login-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative glass-panel-active w-full max-w-lg rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+      <a href="../welcome/Welcome.html" id="login-back-btn" aria-label="Back to Welcome" title="Back to Welcome" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="absolute top-4 left-4 inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary-partner hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <button type="button" id="login-reset-btn" aria-label="Reset login form" title="Reset login form" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="absolute top-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary-partner hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change cursor-pointer">
+        <span id="login-reset-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+      </button>
+
+      <!-- Brand Header -->
+      <header class="flex flex-col gap-gutter-xs text-center items-center">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-md text-on-surface-variant leading-none" data-design-text-token="body-md">PDC</span>
+          <span aria-hidden="true" class="text-outline-variant font-body text-body-md">|</span>
+          <span class="font-body text-body-md text-on-surface-variant leading-none" data-design-text-token="body-md">Build Connections</span>
+        </div>
+        <h1 id="login-heading" class="font-headline text-headline-lg text-on-surface mt-gutter-xs" data-design-text-token="headline-lg">Welcome Back</h1>
+        <p id="login-subheading" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Choose how you want to sign in to continue</p>
+      </header>
+
+      <p id="login-registered-banner" role="status" hidden class="px-gutter-md py-gutter-xs rounded bg-surface-container border border-success/40 text-success font-body text-body-sm flex items-center gap-gutter-xs" data-design-text-token="body-sm">
+        <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">check_circle</span>
+        <span>Account created! Sign in below to continue.</span>
+      </p>
+
+      <!-- Dual Login Mode Switcher: Customer / PDC (Sliding Pill) -->
+      <div class="relative grid grid-cols-2 p-1 rounded-lg glass-panel bg-surface-container-lowest" role="tablist" aria-label="Login type">
+        <div id="login-tab-indicator" aria-hidden="true" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-md btn-violet-gradient btn-primary-glow transition-transform duration-surface-enter ease-surface-enter translate-x-0 pointer-events-none z-0"></div>
+        <button type="button" id="tab-customer" role="tab" aria-selected="true" aria-controls="panel-customer" class="login-tab-btn relative z-10 inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-md text-on-primary font-label text-label-lg transition-colors duration-surface-enter ease-surface-enter">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+          <span data-design-text-token="label-lg">Customer</span>
+        </button>
+        <button type="button" id="tab-pdc" role="tab" aria-selected="false" aria-controls="panel-pdc" class="login-tab-btn relative z-10 inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant opacity-75 hover:opacity-100 hover:text-on-surface font-label text-label-lg transition-colors duration-surface-enter ease-surface-enter">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-lg">PDC</span>
+        </button>
+      </div>
+
+      <!-- Option 1: Customer Login (Registered Phone Number + Password + 5-Digit Captcha) -->
+      <form id="panel-customer" role="tabpanel" aria-labelledby="tab-customer" class="flex flex-col gap-gutter-md" novalidate>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Phone Number</span>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">call</span>
+            <input id="customer-phone" type="tel" inputmode="numeric" maxlength="10" required autocomplete="tel" placeholder="10-digit registered number" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+          </div>
+          <span id="customer-phone-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Enter your registered 10-digit phone number</span>
+        </label>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+            <input id="customer-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-11 py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+            <button type="button" id="toggle-customer-password" aria-label="Show password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-on-surface-variant hover:text-on-surface">
+              <span id="toggle-customer-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span id="customer-password-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Enter the letters &amp; numbers password from Sign Up</span>
+        </label>
+
+        <!-- Customer 5-Digit Random Number Captcha -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <label for="customer-captcha" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Security Captcha</label>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">5-digit number</span>
+          </div>
+          <div class="flex items-stretch gap-gutter-xs">
+            <div class="captcha-pattern shrink-0 px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container flex items-center gap-gutter-sm select-none" aria-live="polite">
+              <span id="customer-captcha-code" class="font-mono text-mono-lg font-bold tracking-widest text-on-surface tabular-nums">49173</span>
+              <button type="button" id="refresh-customer-captcha-btn" aria-label="Generate new customer captcha" title="New 5-digit captcha" class="inline-flex items-center justify-center w-7 h-7 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:border-primary-partner transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">autorenew</span>
+              </button>
+            </div>
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">verified_user</span>
+              <input id="customer-captcha" type="text" inputmode="numeric" maxlength="5" required placeholder="Enter 5 digits" class="w-full h-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tracking-widest tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+            </div>
+          </div>
+          <span id="customer-captcha-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Type the 5 random numbers shown on the left</span>
+        </div>
+
+        <p id="customer-error" role="alert" hidden class="px-gutter-md py-gutter-xs rounded bg-error-container text-on-error-container font-body text-body-sm" data-design-text-token="body-sm"></p>
+
+        <!-- Slide Left-to-Right to Verify & Login (tap/click disabled) -->
+        <div id="customer-slide-track" role="group" aria-label="Slide right to Verify and Login" class="relative mt-gutter-xs w-full h-12 rounded-md border border-primary-partner/50 bg-surface-container-lowest overflow-hidden select-none touch-none flex items-center">
+          <!-- Animated Shimmer Sweep -->
+          <div aria-hidden="true" class="slide-shimmer-bar pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-primary-partner/20 to-transparent z-0"></div>
+
+          <!-- Progress Fill -->
+          <div id="customer-slide-fill" aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-0 btn-violet-gradient opacity-85 z-0"></div>
+
+          <!-- Instructional Label + Animated Chevrons -->
+          <div id="customer-slide-label" class="pointer-events-none relative z-10 w-full pl-14 pr-gutter-md flex items-center justify-center gap-gutter-xs text-on-surface-variant font-label text-label-lg">
+            <span id="customer-slide-text" data-design-text-token="label-lg">Slide to Verify &amp; Login</span>
+            <span class="slide-arrow-hint material-symbols-outlined text-[18px] text-primary-partner" aria-hidden="true">double_arrow</span>
+          </div>
+
+          <!-- Draggable Thumb -->
+          <div id="customer-slide-thumb" role="slider" tabindex="0" aria-label="Slide right to Verify and Login" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="slide-thumb-nudge absolute left-1 top-1 bottom-1 w-11 rounded btn-violet-gradient btn-primary-glow text-on-primary flex items-center justify-center cursor-grab active:cursor-grabbing z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-partner">
+            <span id="customer-slide-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+          </div>
+        </div>
+        <p id="customer-slide-hint" class="text-center font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Drag the button left to right to sign in (tapping won&#39;t submit)</p>
+      </form>
+
+      <!-- Option 2: PDC Login (Office Phone Number + Valid Password) -->
+      <form id="panel-pdc" role="tabpanel" aria-labelledby="tab-pdc" hidden class="flex flex-col gap-gutter-md" novalidate>
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Office Phone Number</span>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">call</span>
+            <input id="pdc-phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit office phone number" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs pt-1" role="group" aria-label="Authorized PDC numbers">
+            <button type="button" data-pdc-quick="9800343627" class="pdc-quick-chip px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary-partner hover:text-on-surface font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">9800343627</button>
+            <button type="button" data-pdc-quick="8927916032" class="pdc-quick-chip px-2.5 py-1 rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant hover:border-primary-partner hover:text-on-surface font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">8927916032</button>
+          </div>
+        </label>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+            <input id="pdc-password" type="password" required placeholder="Enter counter password" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-11 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+            <button type="button" id="toggle-pdc-password" aria-label="Show password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-on-surface-variant hover:text-on-surface">
+              <span id="toggle-pdc-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Authorized PDC staff password</span>
+        </label>
+
+        <!-- PDC 5-Digit Random Number Captcha -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <label for="pdc-captcha" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Security Captcha</label>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">5-digit number</span>
+          </div>
+          <div class="flex items-stretch gap-gutter-xs">
+            <div class="captcha-pattern shrink-0 px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container flex items-center gap-gutter-sm select-none" aria-live="polite">
+              <span id="pdc-captcha-code" class="font-mono text-mono-lg font-bold tracking-widest text-on-surface tabular-nums">83520</span>
+              <button type="button" id="refresh-pdc-captcha-btn" aria-label="Generate new PDC captcha" title="New 5-digit captcha" class="inline-flex items-center justify-center w-7 h-7 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:border-primary-partner transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">autorenew</span>
+              </button>
+            </div>
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">verified_user</span>
+              <input id="pdc-captcha" type="text" inputmode="numeric" maxlength="5" required placeholder="Enter 5 digits" class="w-full h-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tracking-widest tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+            </div>
+          </div>
+          <span id="pdc-captcha-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Type the 5 random numbers shown on the left</span>
+        </div>
+
+        <p id="pdc-error" role="alert" hidden class="px-gutter-md py-gutter-xs rounded bg-error-container text-on-error-container font-body text-body-sm" data-design-text-token="body-sm"></p>
+
+        <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="btn-primary-glow mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-md btn-violet-gradient text-on-primary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-partner transition-opacity duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-lg">Sign In to PDC</span>
+        </button>
+      </form>
+
+      <footer class="pt-gutter-xs border-t border-outline-variant/60 flex items-center justify-center gap-gutter-xs text-center">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">New customer?</span>
+        <a href="../signup/SignUp.html" class="font-label text-label-lg text-primary-partner hover:underline" data-design-text-token="label-lg">Sign Up</a>
+      </footer>
+    </section>
+    <a id="customer-services-nav-link" href="../customer-services/CustomerServices.html" hidden>Continue to Customer Services</a>
+    <a id="pdc-create-bill-nav-link" href="../create-bill/CreateCustomerBill.html" hidden>Continue to PDC Counter</a>
+    <a id="signup-redirect-nav-link" href="../signup/SignUp.html" hidden>Create Account First</a>
+  </main>
+
+  <script>
+    (function () {
+      const tabCustomer = document.getElementById('tab-customer');
+      const tabPdc = document.getElementById('tab-pdc');
+      const tabIndicator = document.getElementById('login-tab-indicator');
+      const panelCustomer = document.getElementById('panel-customer');
+      const panelPdc = document.getElementById('panel-pdc');
+
+      const activeTabClass = 'login-tab-btn relative z-10 inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-md text-on-primary font-label text-label-lg transition-colors duration-surface-enter ease-surface-enter';
+      const inactiveTabClass = 'login-tab-btn relative z-10 inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-md text-on-surface-variant opacity-75 hover:opacity-100 hover:text-on-surface font-label text-label-lg transition-colors duration-surface-enter ease-surface-enter';
+
+      function switchTab(mode) {
+        const isCustomer = mode === 'customer';
+        tabCustomer.setAttribute('aria-selected', String(isCustomer));
+        tabPdc.setAttribute('aria-selected', String(!isCustomer));
+        tabCustomer.className = isCustomer ? activeTabClass : inactiveTabClass;
+        tabPdc.className = isCustomer ? inactiveTabClass : activeTabClass;
+        tabIndicator.classList.toggle('translate-x-0', isCustomer);
+        tabIndicator.classList.toggle('translate-x-full', !isCustomer);
+        panelCustomer.hidden = !isCustomer;
+        panelPdc.hidden = isCustomer;
+        const activePanel = isCustomer ? panelCustomer : panelPdc;
+        activePanel.animate(
+          [
+            { opacity: 0, transform: isCustomer ? 'translateX(-16px)' : 'translateX(16px)' },
+            { opacity: 1, transform: 'translateX(0)' }
+          ],
+          { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+        );
+      }
+
+      tabCustomer.addEventListener('click', function () { switchTab('customer'); });
+      tabPdc.addEventListener('click', function () { switchTab('pdc'); });
+
+      // Auto-resume persistent customer session only when not explicitly opening Login or PDC tab
+      try {
+        const initParams = new URLSearchParams(window.location.search);
+        const wantsPdcTab = initParams.get('tab') === 'pdc';
+        const wantsReset = initParams.get('reset') === '1';
+        const explicitLoginIntent =
+          sessionStorage.getItem('pdc_auth_intent') === 'login' ||
+          localStorage.getItem('pdc_auth_intent') === 'login';
+        const rawCustomerSession = localStorage.getItem('pdc_customer_session');
+        const savedCustomer = rawCustomerSession ? JSON.parse(rawCustomerSession) : null;
+        if (
+          !wantsPdcTab &&
+          !wantsReset &&
+          !explicitLoginIntent &&
+          savedCustomer &&
+          savedCustomer.role === 'customer' &&
+          savedCustomer.phone &&
+          window.location.protocol !== 'about:'
+        ) {
+          const navLink = document.getElementById('customer-services-nav-link');
+          if (navLink) navLink.click();
+          return;
+        }
+      } catch (_) {}
+
+      // Customer Login: Registered Phone + Password + 5-Digit Captcha
+      const customerPhone = document.getElementById('customer-phone');
+      const customerPassword = document.getElementById('customer-password');
+      const toggleCustomerPassword = document.getElementById('toggle-customer-password');
+      const toggleCustomerPasswordIcon = document.getElementById('toggle-customer-password-icon');
+      const customerCaptchaCodeEl = document.getElementById('customer-captcha-code');
+      const refreshCustomerCaptchaBtn = document.getElementById('refresh-customer-captcha-btn');
+      const customerCaptchaInput = document.getElementById('customer-captcha');
+      const customerCaptchaHint = document.getElementById('customer-captcha-hint');
+      const customerError = document.getElementById('customer-error');
+      let activeCustomerCaptcha = '';
+
+      function generate5DigitCode() {
+        return Math.floor(10000 + Math.random() * 90000).toString();
+      }
+
+      function generateCustomerCaptcha() {
+        activeCustomerCaptcha = generate5DigitCode();
+        if (customerCaptchaCodeEl) customerCaptchaCodeEl.textContent = activeCustomerCaptcha;
+      }
+
+      if (toggleCustomerPassword && customerPassword && toggleCustomerPasswordIcon) {
+        toggleCustomerPassword.addEventListener('click', function () {
+          const show = customerPassword.type === 'password';
+          customerPassword.type = show ? 'text' : 'password';
+          toggleCustomerPasswordIcon.textContent = show ? 'visibility_off' : 'visibility';
+          toggleCustomerPassword.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        });
+      }
+
+      if (customerPhone) {
+        customerPhone.addEventListener('input', function () {
+          customerPhone.value = customerPhone.value.replace(/\D/g, '').slice(0, 10);
+          if (customerError) customerError.hidden = true;
+        });
+      }
+
+      if (customerPassword) {
+        customerPassword.addEventListener('input', function () {
+          customerPassword.value = customerPassword.value.replace(/[^A-Za-z0-9]/g, '');
+          if (customerError) customerError.hidden = true;
+        });
+      }
+
+      if (customerCaptchaInput) {
+        customerCaptchaInput.addEventListener('input', function () {
+          const digits = customerCaptchaInput.value.replace(/\D/g, '').slice(0, 5);
+          customerCaptchaInput.value = digits;
+          if (customerError) customerError.hidden = true;
+          if (customerCaptchaHint) {
+            if (digits.length === 5 && digits === activeCustomerCaptcha) {
+              customerCaptchaHint.textContent = 'Captcha matched';
+              customerCaptchaHint.className = 'font-body text-body-sm text-success';
+            } else if (digits.length === 5) {
+              customerCaptchaHint.textContent = 'Captcha does not match — try again';
+              customerCaptchaHint.className = 'font-body text-body-sm text-error';
+            } else {
+              customerCaptchaHint.textContent = 'Type the 5 random numbers shown on the left';
+              customerCaptchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+            }
+          }
+        });
+      }
+
+      if (refreshCustomerCaptchaBtn) {
+        refreshCustomerCaptchaBtn.addEventListener('click', function () {
+          generateCustomerCaptcha();
+          if (customerCaptchaInput) {
+            customerCaptchaInput.value = '';
+            customerCaptchaInput.focus();
+          }
+          if (customerCaptchaHint) {
+            customerCaptchaHint.textContent = 'New 5-digit captcha generated';
+            customerCaptchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+          }
+        });
+      }
+
+      function isValidPhone(val) {
+        return /^\d{10}$/.test(val.trim());
+      }
+
+      const slideTrack = document.getElementById('customer-slide-track');
+      const slideThumb = document.getElementById('customer-slide-thumb');
+      const slideFill = document.getElementById('customer-slide-fill');
+      const slideText = document.getElementById('customer-slide-text');
+      const slideIcon = document.getElementById('customer-slide-icon');
+      const slideHint = document.getElementById('customer-slide-hint');
+
+      let isSliding = false;
+      let slideUnlocked = false;
+      let slideStartX = 0;
+      let currentOffset = 0;
+
+      function getMaxSlideOffset() {
+        if (!slideTrack || !slideThumb) return 240;
+        return Math.max(40, slideTrack.clientWidth - slideThumb.offsetWidth - 8);
+      }
+
+      function setSlidePosition(px, animate) {
+        const max = getMaxSlideOffset();
+        const clamped = Math.max(0, Math.min(max, px));
+        currentOffset = clamped;
+        const pct = Math.round((clamped / max) * 100);
+        if (slideThumb) {
+          slideThumb.style.transition = animate ? 'transform 220ms cubic-bezier(0.2, 0, 0, 1)' : 'none';
+          slideThumb.style.transform = 'translateX(' + clamped + 'px)';
+          slideThumb.setAttribute('aria-valuenow', String(pct));
+        }
+        if (slideFill) {
+          slideFill.style.transition = animate ? 'width 220ms cubic-bezier(0.2, 0, 0, 1)' : 'none';
+          slideFill.style.width = clamped > 0 ? (clamped + (slideThumb ? slideThumb.offsetWidth : 44) + 4) + 'px' : '0px';
+        }
+      }
+
+      function resetSlide(hintMsg) {
+        slideUnlocked = false;
+        isSliding = false;
+        if (slideThumb) slideThumb.classList.add('slide-thumb-nudge');
+        if (slideIcon) slideIcon.textContent = 'login';
+        if (slideText) slideText.textContent = 'Slide to Verify & Login';
+        if (slideHint && hintMsg) {
+          slideHint.textContent = hintMsg;
+        }
+        setSlidePosition(0, true);
+      }
+
+      function attemptCustomerLogin() {
+        customerError.hidden = true;
+        const phoneVal = customerPhone ? customerPhone.value.replace(/\D/g, '').slice(-10) : '';
+        if (!isValidPhone(phoneVal)) {
+          customerError.textContent = 'Enter a valid 10-digit registered phone number.';
+          customerError.hidden = false;
+          resetSlide('Enter a valid phone number, then slide to login');
+          if (customerPhone) customerPhone.focus();
+          return false;
+        }
+
+        const passVal = customerPassword ? customerPassword.value : '';
+        if (!passVal) {
+          customerError.textContent = 'Please enter your password.';
+          customerError.hidden = false;
+          resetSlide('Enter your password, then slide to login');
+          if (customerPassword) customerPassword.focus();
+          return false;
+        }
+
+        let accounts = {};
+        let existingAccount = null;
+        try {
+          const accountsRaw = localStorage.getItem('pdc_customer_accounts');
+          accounts = accountsRaw ? JSON.parse(accountsRaw) : {};
+          existingAccount = (accounts && typeof accounts === 'object' && accounts[phoneVal]) ? accounts[phoneVal] : null;
+        } catch (_) {}
+
+        if (!existingAccount || !existingAccount.password) {
+          customerError.textContent = 'Phone number not registered. Please 1st create an account — opening Sign Up...';
+          customerError.hidden = false;
+          resetSlide('Create an account first to sign in');
+          setTimeout(function () {
+            const signupNav = document.getElementById('signup-redirect-nav-link');
+            if (signupNav) signupNav.click();
+          }, 1200);
+          return false;
+        }
+
+        if (passVal !== existingAccount.password) {
+          customerError.textContent = 'Incorrect password for this registered number. Please try again.';
+          customerError.hidden = false;
+          resetSlide('Enter your valid password, then slide to login');
+          if (customerPassword) customerPassword.focus();
+          return false;
+        }
+
+        const captchaVal = customerCaptchaInput ? customerCaptchaInput.value.trim() : '';
+        if (captchaVal !== activeCustomerCaptcha) {
+          customerError.textContent = 'Incorrect 5-digit captcha. Please enter the numbers shown.';
+          customerError.hidden = false;
+          generateCustomerCaptcha();
+          if (customerCaptchaInput) {
+            customerCaptchaInput.value = '';
+            customerCaptchaInput.focus();
+          }
+          if (customerCaptchaHint) {
+            customerCaptchaHint.textContent = 'New 5-digit captcha generated';
+            customerCaptchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+          }
+          resetSlide('Enter the 5-digit captcha, then slide to login');
+          return false;
+        }
+
+        try {
+          const directRaw = localStorage.getItem('pdc_profile_' + phoneVal);
+          const profileFallback = directRaw ? JSON.parse(directRaw) : {};
+          const nameVal = existingAccount.name || profileFallback.name || 'Customer';
+          const savedAddress = existingAccount.address || profileFallback.address || '';
+          const savedPhoto = existingAccount.photo || profileFallback.photo || '';
+          const updatedAccount = {
+            name: nameVal,
+            phone: phoneVal,
+            password: existingAccount.password,
+            address: savedAddress,
+            photo: savedPhoto,
+            createdAt: existingAccount.createdAt || new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          };
+          accounts[phoneVal] = updatedAccount;
+          try {
+            localStorage.setItem('pdc_customer_accounts', JSON.stringify(accounts));
+            localStorage.setItem('pdc_profile_' + phoneVal, JSON.stringify(updatedAccount));
+          } catch (_) {}
+
+          const customerSession = {
+            role: 'customer',
+            name: nameVal,
+            phone: phoneVal,
+            address: savedAddress,
+            photo: savedPhoto,
+            loggedInAt: new Date().toISOString()
+          };
+          localStorage.setItem('pdc_customer_session', JSON.stringify(customerSession));
+          localStorage.setItem('pdc_login_role', 'customer');
+          localStorage.setItem('pdc_login_name', nameVal);
+          localStorage.setItem('pdc_login_phone', phoneVal);
+          localStorage.setItem('pdc_login_address', savedAddress);
+          localStorage.setItem('pdc_login_photo', savedPhoto);
+          sessionStorage.setItem('pdc_login_role', 'customer');
+          sessionStorage.setItem('pdc_login_name', nameVal);
+          sessionStorage.setItem('pdc_login_phone', phoneVal);
+          sessionStorage.setItem('pdc_login_address', savedAddress);
+          sessionStorage.setItem('pdc_login_photo', savedPhoto);
+        } catch (_) {}
+        const navLink = document.getElementById('customer-services-nav-link');
+        if (navLink) navLink.click();
+        return true;
+      }
+
+      if (slideThumb && slideTrack) {
+        slideThumb.addEventListener('pointerdown', function (e) {
+          if (slideUnlocked) return;
+          isSliding = true;
+          slideStartX = e.clientX - currentOffset;
+          slideThumb.classList.remove('slide-thumb-nudge');
+          if (slideThumb.setPointerCapture) {
+            try { slideThumb.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        window.addEventListener('pointermove', function (e) {
+          if (!isSliding || slideUnlocked) return;
+          setSlidePosition(e.clientX - slideStartX, false);
+        });
+
+        function finishSlide() {
+          if (!isSliding || slideUnlocked) return;
+          isSliding = false;
+          const max = getMaxSlideOffset();
+          if (currentOffset >= max * 0.82) {
+            slideUnlocked = true;
+            setSlidePosition(max, true);
+            if (slideIcon) slideIcon.textContent = 'check_circle';
+            if (slideText) slideText.textContent = 'Verifying...';
+            setTimeout(attemptCustomerLogin, 180);
+          } else {
+            resetSlide('Slide all the way right to Verify & Login (tapping won\'t submit)');
+          }
+        }
+
+        window.addEventListener('pointerup', finishSlide);
+        window.addEventListener('pointercancel', finishSlide);
+
+        // Accessible keyboard support (ArrowRight slides; simple Enter/Space tap does not)
+        slideThumb.addEventListener('keydown', function (e) {
+          if (slideUnlocked) return;
+          const max = getMaxSlideOffset();
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            slideThumb.classList.remove('slide-thumb-nudge');
+            const next = currentOffset + Math.max(24, max * 0.25);
+            if (next >= max * 0.82) {
+              slideUnlocked = true;
+              setSlidePosition(max, true);
+              if (slideIcon) slideIcon.textContent = 'check_circle';
+              if (slideText) slideText.textContent = 'Verifying...';
+              setTimeout(attemptCustomerLogin, 180);
+            } else {
+              setSlidePosition(next, true);
+            }
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setSlidePosition(Math.max(0, currentOffset - Math.max(24, max * 0.25)), true);
+          }
+        });
+      }
+
+      // Disable tap/click or Enter-key form submit on customer panel
+      panelCustomer.addEventListener('submit', function (e) {
+        e.preventDefault();
+      });
+
+      function resetCustomerLoginForm(preserveTab) {
+        if (customerPhone) customerPhone.value = '';
+        if (customerPassword) customerPassword.value = '';
+        if (customerCaptchaInput) customerCaptchaInput.value = '';
+        if (customerError) {
+          customerError.textContent = '';
+          customerError.hidden = true;
+        }
+        if (customerCaptchaHint) {
+          customerCaptchaHint.textContent = 'Type the 5 random numbers shown on the left';
+          customerCaptchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+        }
+        generateCustomerCaptcha();
+        resetSlide('Drag the button left to right to sign in (tapping won\'t submit)');
+        if (!preserveTab) switchTab('customer');
+      }
+
+      function resetPdcLoginForm() {
+        if (typeof pdcPhone !== 'undefined' && pdcPhone) pdcPhone.value = '';
+        if (typeof pdcPassword !== 'undefined' && pdcPassword) pdcPassword.value = '';
+        if (typeof pdcCaptchaInput !== 'undefined' && pdcCaptchaInput) pdcCaptchaInput.value = '';
+        if (typeof pdcError !== 'undefined' && pdcError) {
+          pdcError.textContent = '';
+          pdcError.hidden = true;
+        }
+        if (typeof pdcCaptchaHint !== 'undefined' && pdcCaptchaHint) {
+          pdcCaptchaHint.textContent = 'Type the 5 random numbers shown on the left';
+          pdcCaptchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+        }
+        if (typeof generatePdcCaptcha === 'function') generatePdcCaptcha();
+      }
+
+      generateCustomerCaptcha();
+
+      let justRegisteredHandled = false;
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const loggedOutFlag = localStorage.getItem('pdc_customer_logged_out') === '1';
+        if (params.get('reset') === '1' || loggedOutFlag) {
+          localStorage.removeItem('pdc_customer_logged_out');
+          resetCustomerLoginForm();
+        }
+        const registeredBanner = document.getElementById('login-registered-banner');
+        const justRegistered =
+          params.get('registered') === '1' ||
+          sessionStorage.getItem('pdc_just_registered') === '1' ||
+          localStorage.getItem('pdc_just_registered') === '1';
+        if (justRegistered) {
+          justRegisteredHandled = true;
+          sessionStorage.removeItem('pdc_just_registered');
+          localStorage.removeItem('pdc_just_registered');
+          if (registeredBanner) registeredBanner.hidden = false;
+          const lastPhone = sessionStorage.getItem('pdc_last_registered_phone') || localStorage.getItem('pdc_last_registered_phone');
+          if (lastPhone && customerPhone) {
+            customerPhone.value = lastPhone;
+          }
+          switchTab('customer');
+        } else if (params.get('tab') === 'pdc') {
+          switchTab('pdc');
+        }
+      } catch (_) {}
+
+      const loginResetBtn = document.getElementById('login-reset-btn');
+      const loginResetIcon = document.getElementById('login-reset-icon');
+      if (loginResetBtn) {
+        loginResetBtn.addEventListener('click', function () {
+          const isPdcActive = tabPdc && tabPdc.getAttribute('aria-selected') === 'true';
+          resetCustomerLoginForm(true);
+          resetPdcLoginForm();
+          if (loginResetIcon && loginResetIcon.animate) {
+            loginResetIcon.animate(
+              [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
+              { duration: 360, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+            );
+          }
+          if (isPdcActive) {
+            if (typeof pdcPhone !== 'undefined' && pdcPhone) pdcPhone.focus();
+          } else if (customerPhone) {
+            customerPhone.focus();
+          }
+        });
+      }
+
+      window.addEventListener('pageshow', function (e) {
+        try {
+          const loggedOutFlag = localStorage.getItem('pdc_customer_logged_out') === '1';
+          if (e.persisted || loggedOutFlag) {
+            localStorage.removeItem('pdc_customer_logged_out');
+            resetCustomerLoginForm();
+          }
+        } catch (_) {}
+      });
+
+      // PDC Login: Office Phone + Password + 5-Digit Captcha
+      const pdcPhone = document.getElementById('pdc-phone');
+      const pdcPassword = document.getElementById('pdc-password');
+      const togglePdcPassword = document.getElementById('toggle-pdc-password');
+      const togglePdcPasswordIcon = document.getElementById('toggle-pdc-password-icon');
+      const pdcCaptchaCodeEl = document.getElementById('pdc-captcha-code');
+      const refreshPdcCaptchaBtn = document.getElementById('refresh-pdc-captcha-btn');
+      const pdcCaptchaInput = document.getElementById('pdc-captcha');
+      const pdcCaptchaHint = document.getElementById('pdc-captcha-hint');
+      const pdcError = document.getElementById('pdc-error');
+      let activePdcCaptcha = '';
+
+      function generatePdcCaptcha() {
+        activePdcCaptcha = generate5DigitCode();
+        if (pdcCaptchaCodeEl) pdcCaptchaCodeEl.textContent = activePdcCaptcha;
+      }
+
+      generatePdcCaptcha();
+
+      if (pdcPhone) {
+        pdcPhone.addEventListener('input', function () {
+          pdcPhone.value = pdcPhone.value.replace(/\D/g, '').slice(0, 10);
+          if (pdcError) pdcError.hidden = true;
+        });
+      }
+
+      if (pdcPassword) {
+        pdcPassword.addEventListener('input', function () {
+          if (pdcError) pdcError.hidden = true;
+        });
+      }
+
+      if (pdcCaptchaInput) {
+        pdcCaptchaInput.addEventListener('input', function () {
+          const digits = pdcCaptchaInput.value.replace(/\D/g, '').slice(0, 5);
+          pdcCaptchaInput.value = digits;
+          if (pdcError) pdcError.hidden = true;
+          if (pdcCaptchaHint) {
+            if (digits.length === 5 && digits === activePdcCaptcha) {
+              pdcCaptchaHint.textContent = 'Captcha matched';
+              pdcCaptchaHint.className = 'font-body text-body-sm text-success';
+            } else if (digits.length === 5) {
+              pdcCaptchaHint.textContent = 'Captcha does not match — try again';
+              pdcCaptchaHint.className = 'font-body text-body-sm text-error';
+            } else {
+              pdcCaptchaHint.textContent = 'Type the 5 random numbers shown on the left';
+              pdcCaptchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+            }
+          }
+        });
+      }
+
+      if (refreshPdcCaptchaBtn) {
+        refreshPdcCaptchaBtn.addEventListener('click', function () {
+          generatePdcCaptcha();
+          if (pdcCaptchaInput) {
+            pdcCaptchaInput.value = '';
+            pdcCaptchaInput.focus();
+          }
+          if (pdcCaptchaHint) {
+            pdcCaptchaHint.textContent = 'New 5-digit captcha generated';
+            pdcCaptchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+          }
+        });
+      }
+
+      togglePdcPassword.addEventListener('click', function () {
+        const show = pdcPassword.type === 'password';
+        pdcPassword.type = show ? 'text' : 'password';
+        togglePdcPasswordIcon.textContent = show ? 'visibility_off' : 'visibility';
+        togglePdcPassword.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
+
+      document.querySelectorAll('.pdc-quick-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          pdcPhone.value = chip.getAttribute('data-pdc-quick');
+          pdcError.hidden = true;
+          pdcPassword.focus();
+        });
+      });
+
+      const PDC_CREDENTIALS = {
+        '9800343627': 'Jit9800',
+        '8927916032': 'Shan@123123'
+      };
+
+      panelPdc.addEventListener('submit', function (e) {
+        e.preventDefault();
+        pdcError.hidden = true;
+        const phone = pdcPhone.value.replace(/\D/g, '').slice(-10);
+        if (!Object.prototype.hasOwnProperty.call(PDC_CREDENTIALS, phone)) {
+          pdcError.textContent = 'Unauthorized office phone number. Please enter a valid PDC number.';
+          pdcError.hidden = false;
+          pdcPhone.focus();
+          return;
+        }
+        if (pdcPassword.value !== PDC_CREDENTIALS[phone]) {
+          pdcError.textContent = 'Incorrect password for this office number. Please try again.';
+          pdcError.hidden = false;
+          pdcPassword.focus();
+          return;
+        }
+        const pdcCaptchaVal = pdcCaptchaInput ? pdcCaptchaInput.value.trim() : '';
+        if (pdcCaptchaVal !== activePdcCaptcha) {
+          pdcError.textContent = 'Incorrect 5-digit captcha. Please enter the numbers shown.';
+          pdcError.hidden = false;
+          generatePdcCaptcha();
+          if (pdcCaptchaInput) {
+            pdcCaptchaInput.value = '';
+            pdcCaptchaInput.focus();
+          }
+          if (pdcCaptchaHint) {
+            pdcCaptchaHint.textContent = 'New 5-digit captcha generated';
+            pdcCaptchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+          }
+          return;
+        }
+        try {
+          localStorage.removeItem('pdc_customer_session');
+          localStorage.removeItem('pdc_auth_intent');
+          sessionStorage.removeItem('pdc_auth_intent');
+          localStorage.setItem('pdc_login_role', 'pdc');
+          localStorage.setItem('pdc_login_phone', phone);
+          sessionStorage.setItem('pdc_login_role', 'pdc');
+          sessionStorage.setItem('pdc_login_phone', phone);
+        } catch (_) {}
+        const pdcNav = document.getElementById('pdc-create-bill-nav-link');
+        if (pdcNav) pdcNav.click();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,2982 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Services &amp; Fair Price — PDC</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-partner': '#A855F7',
+        'primary-container': '#5B21B6',
+        'on-primary-container': '#EDE9FE',
+        'secondary': '#A1A1B5',
+        'on-secondary': '#07070F',
+        'secondary-container': '#241942',
+        'on-secondary-container': '#E9D5FF',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'background': '#07070F',
+        'on-background': '#FFFFFF',
+        'surface': '#07070F',
+        'surface-container-lowest': '#0B0B15',
+        'surface-container-low': '#0F0F1C',
+        'surface-container': '#141424',
+        'surface-container-high': '#1B1B2E',
+        'on-surface': '#FFFFFF',
+        'surface-variant': '#1E1A33',
+        'on-surface-variant': '#A1A1B5',
+        'outline': '#8A8AA6',
+        'outline-variant': '#3D2E6B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    html { scroll-behavior: smooth; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    main { animation: pageFadeIn 200ms cubic-bezier(0.2, 0, 0, 1); will-change: opacity, transform; }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; will-change: auto; } }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes breatheGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .ambient-violet-glow {
+      background:
+        radial-gradient(62% 52% at 50% 38%, rgba(124, 58, 237, 0.24) 0%, rgba(124, 58, 237, 0) 70%),
+        radial-gradient(40% 38% at 88% 88%, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0) 70%);
+      animation: breatheGlow 12s ease-in-out infinite;
+      will-change: opacity;
+      transform: translateZ(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-violet-glow { animation: none; opacity: 0.85; will-change: auto; }
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -8px rgba(124, 58, 237, 0.16);
+      transform: translateZ(0);
+    }
+    .glass-panel-active {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px -8px rgba(124, 58, 237, 0.26);
+      transform: translateZ(0);
+    }
+    .btn-primary-glow {
+      box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.45);
+    }
+    .btn-violet-gradient {
+      background: linear-gradient(90deg, #7C3AED 0%, #9333EA 100%);
+    }
+    .btn-3d {
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+        0 8px 20px -4px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn-3d-rose {
+      background: linear-gradient(145deg, #E11D48 0%, #BE123C 100%);
+    }
+    .btn-3d-emerald {
+      background: linear-gradient(145deg, #34D399 0%, #059669 100%);
+    }
+    .btn-3d-blue {
+      background: linear-gradient(145deg, #38BDF8 0%, #2563EB 100%);
+    }
+    .icon-3d {
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+        0 6px 14px -3px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .icon-3d-xerox-bw {
+      background: linear-gradient(145deg, #38BDF8 0%, #2563EB 55%, #1E40AF 100%);
+    }
+    .icon-3d-colour {
+      background: linear-gradient(145deg, #FB7185 0%, #EC4899 55%, #BE185D 100%);
+    }
+    .icon-3d-photo {
+      background: linear-gradient(145deg, #FBBF24 0%, #F97316 55%, #C2410C 100%);
+    }
+    .icon-3d-lamination {
+      background: linear-gradient(145deg, #34D399 0%, #10B981 55%, #047857 100%);
+    }
+    .icon-3d-online {
+      background: linear-gradient(145deg, #C084FC 0%, #8B5CF6 55%, #5B21B6 100%);
+    }
+  </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script></head>
+<body class="bg-surface text-on-surface font-body antialiased relative overflow-x-hidden">
+  <!-- Ambient Breathing Violet Glow -->
+  <div aria-hidden="true" class="ambient-violet-glow fixed inset-0 pointer-events-none z-0"></div>
+
+  <div class="min-h-[1024px] flex flex-col relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Customer Header -->
+    <header class="sticky top-0 z-20 glass-panel rounded-none border-x-0 border-t-0 px-page-margin py-gutter-sm">
+      <div class="w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-md text-on-surface-variant leading-none" data-design-text-token="body-md">PDC</span>
+          <span aria-hidden="true" class="text-outline-variant font-body text-body-md">|</span>
+          <span class="font-body text-body-md text-on-surface-variant leading-none" data-design-text-token="body-md">Build Connections</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div id="shop-status-badge" title="Shop Status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-success/50 text-success font-label text-label-sm">
+            <span id="shop-status-dot" class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="shop-status-text" data-design-text-token="label-sm">Shop Open</span>
+          </div>
+          <button type="button" id="customer-profile-btn" title="Edit Profile &amp; Address" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container border border-outline-variant text-on-secondary-container hover:bg-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+            <img id="customer-badge-avatar" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgcng9IjgiIGZpbGw9IiNlOGVhZWQiLz48cGF0aCBkPSJNMTcwIDEzMCBsMzAgNDAgbDIwLTE1IGw0MCA1NSBIMTQweiIgZmlsbD0iI2JkYzFjNiIvPjxjaXJjbGUgY3g9IjI1MCIgY3k9IjEyMCIgcj0iMTgiIGZpbGw9IiNiZGMxYzYiLz48L3N2Zz4=" alt="Customer profile photo" class="w-5 h-5 rounded-full object-cover border border-outline-variant hidden">
+            <span id="customer-badge-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+            <span id="customer-badge-phone" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Customer Name</span>
+            <span class="material-symbols-outlined text-[14px] opacity-75" aria-hidden="true">edit</span>
+          </button>
+          <a id="customer-logout-btn" href="../login/Login.html" class="btn-3d btn-3d-rose inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-primary font-label text-label-sm hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-sm">Logout</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 w-full w-full mx-auto px-page-margin pt-gutter-md pb-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left Column: Services & Order History Buttons -->
+      <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+        <div class="p-1 rounded-lg glass-panel flex flex-col gap-1">
+          <button id="services-only-btn" type="button" aria-pressed="false" class="w-full inline-flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg transition-all duration-state-change ease-state-change">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apps</span>
+              <span data-design-text-token="label-lg">Services</span>
+            </span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">17</span>
+          </button>
+          <button id="custom-service-btn" type="button" aria-pressed="true" class="w-full btn-3d btn-violet-gradient inline-flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-primary font-label text-label-lg btn-primary-glow transition-all duration-state-change ease-state-change">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-lg">Custom  Online  Service</span>
+            </span>
+            <span id="custom-service-count" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0</span>
+          </button>
+          <button id="order-history-btn" type="button" aria-pressed="false" class="w-full inline-flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg transition-all duration-state-change ease-state-change">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="label-lg">Order History</span>
+            </span>
+            <span id="order-history-count" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0</span>
+          </button>
+          <button id="notifications-btn" type="button" aria-pressed="false" class="w-full inline-flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg transition-all duration-state-change ease-state-change">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-lg">Notification</span>
+            </span>
+            <span id="notifications-count" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right 9 Columns: Fair Price Banner + Search + All Services Grid -->
+      <section id="services-section" class="lg:col-span-9 flex flex-col gap-gutter-md" hidden>
+        <!-- Fair Price Notice Banner -->
+        <div class="glass-panel rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary-partner" aria-hidden="true">price_check</span>
+            <div class="flex flex-col">
+              <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">All Services &amp; Fair Price</h1>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Transparent fixed counter rates — no bargaining, no discount. Tap any service to raise a request.</p>
+            </div>
+          </div>
+          <span class="px-gutter-md py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Fixed Rate Policy</span>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="glass-panel rounded-lg p-gutter-sm flex flex-wrap items-center gap-gutter-sm">
+          <label class="relative flex-1 w-full sm:w-auto sm:min-w-[220px]">
+            <span class="sr-only">Search services</span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="service-search" type="search" placeholder="Search Xerox, Admit Card Print, lamination, PAN Card, passport photo..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+          </label>
+          <span class="font-body text-body-sm text-on-surface-variant px-gutter-sm" data-design-text-token="body-sm">Tap any service to raise</span>
+        </div>
+
+        <!-- Service Grid -->
+        <div id="service-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-gutter-md items-stretch"><div data-service-id="xerox-bw" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-xerox-bw text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">content_copy</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹2</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Xerox</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per page / sheet</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="admit-card-print" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-xerox-bw text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_ind</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹10</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Admit Card Print</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per page • Photos &amp; PDF</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="print-col-a4" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-colour text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">palette</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹10</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Colour Print (A4)</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per page</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="print-col-photo" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-colour text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_prints</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹30</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Colour Photo Paper</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per sheet</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="passport-3" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-photo text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹30</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Passport Photo (3 Copies)</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per set</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="passport-6" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-photo text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">portrait</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹40</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Passport Photo (6 Copies)</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per set</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="passport-12" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-photo text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹60</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Passport Photo (12 Copies)</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per set</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="lam-id" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-lamination text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹10</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">ID Card Lamination</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per card</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="lam-aadhaar" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-lamination text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">credit_card</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹15</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Aadhaar Card Lamination</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per card</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="lam-admit" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-lamination text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_ind</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹20</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Admit Card Lamination</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per card</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="lam-a4" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-lamination text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹30</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">A4 Lamination</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per sheet</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="lam-legal" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-lamination text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹40</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Legal Size Lamination</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per sheet</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="income-cert" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-online text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹50</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Income Certificate</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per service</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="farmer-id" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-online text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹50</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Farmer ID Card</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per card</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="bdo-income" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-online text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹60</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">BDO Income</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per service</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="voter-card" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-online text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_vote</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹100</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">Voter Card</h2><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per service</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div><div data-service-id="pan-card" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full"><div class="flex items-start justify-between gap-gutter-sm"><div class="w-10 h-10 rounded-lg icon-3d icon-3d-online text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">credit_card</span></div><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹200</span></div><div class="flex flex-col gap-gutter-xs"><h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">PAN Card</h2><div class="grid grid-cols-2 gap-gutter-xs mt-1"><button type="button" data-pan-variant="match" class="px-1.5 py-1 rounded text-label-sm font-label border transition-colors bg-primary-container border-primary-partner text-on-primary-container">All Docs Match</button><button type="button" data-pan-variant="mismatch" class="px-1.5 py-1 rounded text-label-sm font-label border transition-colors bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:text-on-surface">Doc Mismatch (+₹50)</button></div><div class="flex items-center justify-between gap-gutter-xs pt-1"><span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per application</span><span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span></div></div></div></div>
+      </section>
+
+      <!-- Right 9 Columns: Customer Order History -->
+      <section id="customer-orders-section" class="lg:col-span-9 flex flex-col gap-gutter-md" hidden>
+        <div class="glass-panel rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary-partner" aria-hidden="true">receipt_long</span>
+            <div class="flex flex-col">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">My Order History</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">All paid service requests sent to PDC counter</p>
+            </div>
+          </div>
+          <span class="px-gutter-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Live Status</span>
+        </div>
+
+        <div id="customer-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"><div class="col-span-full glass-panel rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-sm"><span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">receipt_long</span><p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No orders yet</p><p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Raise a service request and complete UPI payment to see your order history here.</p></div></div>
+      </section>
+
+      <!-- Right 9 Columns: Custom Online Service (Ask Price & Pay from PDC Reply) -->
+      <section id="custom-service-section" class="lg:col-span-9 flex flex-col gap-gutter-md">
+        <div class="glass-panel rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary-partner" aria-hidden="true">support_agent</span>
+            <div class="flex flex-col">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Custom Online Service</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Write any service name to ask PDC staff for the price, then pay directly from their reply</p>
+            </div>
+          </div>
+          <span class="px-gutter-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Ask &amp; Pay</span>
+        </div>
+
+        <form id="custom-req-form" class="glass-panel-active rounded-xl p-gutter-md flex flex-col gap-gutter-sm" novalidate>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end">
+            <label class="md:col-span-5 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Service Name</span>
+              <input id="custom-req-name" type="text" required placeholder="e.g., Passport Renewal, Ration Card, Caste Cert..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+            </label>
+            <label class="md:col-span-5 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Details / Question (Optional)</span>
+              <input id="custom-req-note" type="text" placeholder="Mention what you need or documents you have" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+            </label>
+            <div class="md:col-span-2">
+              <button id="custom-req-submit-btn" type="submit" class="w-full btn-3d btn-violet-gradient btn-primary-glow inline-flex items-center justify-center gap-1 px-gutter-md py-gutter-sm min-h-10 rounded-md text-on-primary font-label text-label-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+                <span data-design-text-token="label-sm">Ask Price</span>
+              </button>
+            </div>
+          </div>
+          <p id="custom-req-feedback" role="status" hidden class="font-body text-body-sm text-success" data-design-text-token="body-sm"></p>
+        </form>
+
+        <div id="custom-req-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch"><div class="md:col-span-2 glass-panel rounded-xl p-gutter-lg text-center flex flex-col items-center gap-gutter-xs"><span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">support_agent</span><p class="font-title text-title-md text-on-surface">No custom service requests yet</p><p class="font-body text-body-sm text-on-surface-variant">Write any service name above to ask PDC staff for the price.</p></div></div>
+      </section>
+
+      <!-- Right 9 Columns: Notifications (Order Done Alerts from PDC Staff) -->
+      <section id="notifications-section" class="lg:col-span-9 flex flex-col gap-gutter-md" hidden>
+        <div class="glass-panel rounded-lg px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary-partner" aria-hidden="true">notifications_active</span>
+            <div class="flex flex-col">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Notifications</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Alerts when PDC staff marks your order Done or replies to your Custom Online Service</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <button id="notif-sound-toggle-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-sm">
+              <span id="notif-sound-icon" class="material-symbols-outlined text-[15px] text-primary-partner" aria-hidden="true">volume_up</span>
+              <span id="notif-sound-label">Sound On</span>
+            </button>
+            <button id="mark-all-notif-read-btn" type="button" hidden class="px-gutter-sm py-1 rounded-full bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high font-label text-label-sm">Mark all read</button>
+            <span class="px-gutter-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Order Alerts</span>
+          </div>
+        </div>
+
+        <div id="notifications-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch"><div class="col-span-full glass-panel rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-sm"><span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">notifications_none</span><p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No notifications yet</p><p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">When PDC staff marks your order Done or replies to a Custom Online Service, you will get a notification here.</p></div></div>
+      </section>
+    </main>
+
+    <!-- Quantity Popup Modal -->
+    <div id="qty-modal-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-surface/80 backdrop-blur-sm" hidden>
+      <div role="dialog" aria-modal="true" aria-labelledby="qty-modal-title" class="glass-panel-active w-full max-w-md rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="qty-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Farmer ID Card</h2>
+            <p id="qty-modal-meta" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹50 per card • Fair Price</p>
+          </div>
+          <button id="qty-modal-close" type="button" aria-label="Close quantity popup" class="p-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          
+
+          <!-- Quick Quantity Presets -->
+          
+
+          <!-- Xerox Side Options (only for Xerox) -->
+          <div id="qty-xerox-options" class="flex flex-col gap-gutter-sm pt-1" hidden>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Print Side</span>
+              <div class="grid grid-cols-2 gap-gutter-xs" role="group" aria-label="Xerox side option">
+                <button type="button" data-xerox-side="Single Side" aria-pressed="true" class="xerox-side-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-2 rounded-md border font-label text-label-sm transition-colors bg-primary-container border-primary-partner text-on-primary-container">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+                  <span>Single Side</span>
+                </button>
+                <button type="button" data-xerox-side="Both Side" aria-pressed="false" class="xerox-side-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-2 rounded-md border font-label text-label-sm transition-colors bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_stories</span>
+                  <span>Both Side</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Message Box (Available for Every Service) -->
+          <label class="flex flex-col gap-gutter-xs pt-1">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Order Message (Optional)</span>
+            <textarea id="qty-xerox-message" rows="2" placeholder="Type any message or instructions for this order..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner resize-none"></textarea>
+          </label>
+
+          <!-- General File / Photo / Word Upload (Xerox, Prints, Passport Photo, Lamination) -->
+          <div id="qty-general-upload" class="flex flex-col gap-gutter-xs pt-1" hidden>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span id="qty-general-title" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Upload Files, Photos or Word File</span>
+              <span id="qty-general-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PDF, JPG, PNG, DOC/DOCX</span>
+            </div>
+            <label class="cursor-pointer rounded-md border border-dashed border-outline-variant hover:border-primary-partner bg-surface-container-lowest px-gutter-md py-gutter-sm flex items-center justify-center gap-gutter-xs text-on-secondary-container transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span id="qty-general-btn-label" class="font-label text-label-sm" data-design-text-token="label-sm">Choose Files, Photos or Word Doc</span>
+              <input id="qty-general-files" type="file" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr-only">
+            </label>
+            <p id="pdf-page-summary" class="px-gutter-sm py-1 rounded bg-surface-container-lowest border border-success/40 font-body text-body-sm text-success" hidden></p>
+            <div id="qty-copies-row" hidden class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded bg-surface-container-lowest border border-outline-variant">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Copies / Sets</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button id="pdf-copies-dec" type="button" aria-label="Decrease copies" class="w-8 h-8 rounded border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                </button>
+                <span id="pdf-copies-val" class="w-8 text-center font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">1</span>
+                <button id="pdf-copies-inc" type="button" aria-label="Increase copies" class="w-8 h-8 rounded border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+            <div id="qty-general-file-list" class="flex flex-col gap-1"></div>
+          </div>
+
+          <!-- Income Certificate Upload (Max 3 Photos: Aadhaar, Passport Photo, Optional Member Certificate) -->
+          <div id="qty-income-upload" hidden class="flex flex-col gap-gutter-xs pt-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Upload Photos (Max 3 Photos)</span>
+              <span id="income-photo-count" class="font-mono text-mono-sm text-on-secondary-container tabular-nums" data-design-text-token="mono-sm">0 / 3</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <!-- 1. Aadhaar Card Photo Copy -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">Aadhaar Card Photo Copy <span class="text-error">*</span></span>
+                  <span id="income-aadhaar-name" class="font-body text-body-sm text-on-surface-variant truncate">Required photo</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="income-aadhaar-file" type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+
+              <!-- 2. Passport Size Photo -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">Passport Size Photo <span class="text-error">*</span></span>
+                  <span id="income-passport-name" class="font-body text-body-sm text-on-surface-variant truncate">Required photo</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="income-passport-file" type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+
+              <!-- 3. Member Certificate (Optional) -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">Member Certificate <span class="text-on-surface-variant">(Optional)</span></span>
+                  <span id="income-member-name" class="font-body text-body-sm text-on-surface-variant truncate">Optional photo</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="income-member-file" type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- BDO Income Upload (3 Required Files: Passport Photo, Aadhaar Card, Panchayat Income Certificate - Image or PDF only) -->
+          <div id="qty-bdo-upload" hidden class="flex flex-col gap-gutter-xs pt-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Required 3 Files (Image or PDF)</span>
+              <span id="bdo-file-count" class="font-mono text-mono-sm text-on-secondary-container tabular-nums" data-design-text-token="mono-sm">0 / 3</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <!-- 1. Passport Size Photo -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">1. Passport Size Photo <span class="text-error">*</span></span>
+                  <span id="bdo-passport-name" class="font-body text-body-sm text-on-surface-variant truncate">Required (Image or PDF)</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="bdo-passport-file" type="file" accept=".pdf,image/*,application/pdf" class="sr-only">
+                </label>
+              </div>
+
+              <!-- 2. Aadhaar Card -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">2. Aadhaar Card <span class="text-error">*</span></span>
+                  <span id="bdo-aadhaar-name" class="font-body text-body-sm text-on-surface-variant truncate">Required (Image or PDF)</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="bdo-aadhaar-file" type="file" accept=".pdf,image/*,application/pdf" class="sr-only">
+                </label>
+              </div>
+
+              <!-- 3. Income Certificate from Panchayat -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">3. Income Certificate from Panchayat <span class="text-error">*</span></span>
+                  <span id="bdo-panchayat-name" class="font-body text-body-sm text-on-surface-variant truncate">Required (Image or PDF)</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="bdo-panchayat-file" type="file" accept=".pdf,image/*,application/pdf" class="sr-only">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAN Card Upload (Doc Match: 5 items; Doc Mismatch if no Digital Voter Card: 4 items) -->
+          <div id="qty-pan-upload" hidden class="flex flex-col gap-gutter-xs pt-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span id="pan-mode-badge" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">All Docs Match • 5 Required</span>
+              <span id="pan-doc-count" class="font-mono text-mono-sm text-on-secondary-container tabular-nums" data-design-text-token="mono-sm">0 / 5</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <!-- 1. Passport Size Photo -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">1. Passport Size Photo <span class="text-error">*</span></span>
+                  <span id="pan-passport-name" class="font-body text-body-sm text-on-surface-variant truncate">Required (Image or PDF)</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="pan-passport-file" type="file" accept=".pdf,image/*,application/pdf" class="sr-only">
+                </label>
+              </div>
+
+              <!-- 2. Signature -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">2. Signature <span class="text-error">*</span></span>
+                  <span id="pan-signature-name" class="font-body text-body-sm text-on-surface-variant truncate">Required (Image or PDF)</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="pan-signature-file" type="file" accept=".pdf,image/*,application/pdf" class="sr-only">
+                </label>
+              </div>
+
+              <!-- 3. Aadhaar Card -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">3. Aadhaar Card <span class="text-error">*</span></span>
+                  <span id="pan-aadhaar-name" class="font-body text-body-sm text-on-surface-variant truncate">Required (Image or PDF)</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="pan-aadhaar-file" type="file" accept=".pdf,image/*,application/pdf" class="sr-only">
+                </label>
+              </div>
+
+              <!-- 4. Phone Number for OTP -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex flex-col gap-1">
+                <label for="pan-otp-phone" class="font-label text-label-sm text-on-surface">4. Phone Number for OTP <span class="text-error">*</span></label>
+                <input id="pan-otp-phone" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number for OTP" class="w-full rounded border border-outline-variant bg-surface-container px-gutter-sm py-1.5 font-mono text-mono-sm text-on-surface placeholder:text-on-surface-variant tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+              </div>
+
+              <!-- 5. Digital Voter Card (optional if customer shifts to Doc Mismatch) -->
+              <div id="pan-voter-row" class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-label text-label-sm text-on-surface">5. Digital Voter Card <span id="pan-voter-req-star" class="text-error">*</span></span>
+                    <span id="pan-voter-name" class="font-body text-body-sm text-on-surface-variant truncate">Required for Doc Match (Image or PDF)</span>
+                  </div>
+                  <label id="pan-voter-upload-lbl" class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                    <span>Upload</span>
+                    <input id="pan-voter-file" type="file" accept=".pdf,image/*,application/pdf" class="sr-only">
+                  </label>
+                </div>
+                <label class="inline-flex items-center gap-2 cursor-pointer pt-1 border-t border-outline-variant/50">
+                  <input id="pan-no-voter-check" type="checkbox" class="rounded border-outline-variant bg-surface-container text-primary-partner focus:ring-primary-partner">
+                  <span class="font-body text-body-sm text-on-surface-variant">I don&#39;t have Digital Voter Card (auto-shift to Doc Mismatch +₹50)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Voter Card Upload (3 required items: Passport Size Photo, DOB Proof, Phone Number) -->
+          <div id="qty-voter-upload" hidden class="flex flex-col gap-gutter-xs pt-1">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Required Documents (3 Required)</span>
+              <span id="voter-doc-count" class="font-mono text-mono-sm text-on-secondary-container tabular-nums" data-design-text-token="mono-sm">0 / 3</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <!-- 1. Passport Size Photo -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">1. Passport Size Photo <span class="text-error">*</span></span>
+                  <span id="voter-passport-name" class="font-body text-body-sm text-on-surface-variant truncate">Required (Image or PDF)</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="voter-passport-file" type="file" accept=".pdf,image/*,application/pdf" class="sr-only">
+                </label>
+              </div>
+
+              <!-- 2. Date of Birth Proof -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-on-surface">2. Date of Birth Proof <span class="text-error">*</span></span>
+                  <span id="voter-dob-name" class="font-body text-body-sm text-on-surface-variant truncate">Birth Certificate or Madhyamik Admit (Image or PDF)</span>
+                </div>
+                <label class="cursor-pointer shrink-0 px-2.5 py-1 rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-label text-label-sm hover:border-primary-partner">
+                  <span>Upload</span>
+                  <input id="voter-dob-file" type="file" accept=".pdf,image/*,application/pdf" class="sr-only">
+                </label>
+              </div>
+
+              <!-- 3. Phone Number -->
+              <div class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-sm py-2 flex flex-col gap-1">
+                <label for="voter-phone-input" class="font-label text-label-sm text-on-surface">3. Phone Number <span class="text-error">*</span></label>
+                <input id="voter-phone-input" type="tel" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" class="w-full rounded border border-outline-variant bg-surface-container px-gutter-sm py-1.5 font-mono text-mono-sm text-on-surface placeholder:text-on-surface-variant tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-partner focus:border-primary-partner">
+              </div>
+            </div>
+          </div>
+
+          <p id="qty-upload-error" hidden class="px-gutter-sm py-1.5 rounded bg-error-container/60 border border-error/40 font-body text-body-sm text-on-error-container"></p>
+
+          <div class="px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Fixed Fair Price</span>
+            <span id="qty-modal-total" class="font-mono text-mono-lg text-on-primary-container tabular-nums" data-design-text-token="mono-lg">₹50.00</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            <button id="qty-modal-cancel" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-11 rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button id="qty-modal-ok" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="btn-primary-glow inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-11 rounded-md btn-violet-gradient text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              <span data-design-text-token="label-lg">OK</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Raise Service Request Summary Modal -->
+    <div id="request-modal-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-surface/80 backdrop-blur-sm" hidden>
+      <div role="dialog" aria-modal="true" aria-labelledby="request-modal-title" class="glass-panel-active w-full max-w-lg rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 id="request-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Your Service Request</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Fixed fair price — no discount applied</p>
+          </div>
+          <button id="request-modal-close" type="button" aria-label="Close request summary" class="p-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div id="request-items-list" class="flex flex-col gap-gutter-xs divide-y divide-outline-variant/40"><p class="py-gutter-md text-center font-body text-body-md text-on-surface-variant">No services added yet. Tap any service to raise a request.</p></div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Instructions / Note (Optional)</span>
+          <input id="request-note" type="text" placeholder="e.g. Print double-sided, spiral bind, urgent..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+        </label>
+
+        <div class="px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Total Fair Price</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No discount • Counter rate</span>
+          </div>
+          <span id="request-modal-total" class="font-mono text-mono-lg text-on-primary-container tabular-nums" data-design-text-token="mono-lg">₹0.00</span>
+        </div>
+
+        <p id="request-success-msg" hidden class="px-gutter-md py-gutter-sm rounded bg-secondary-container border border-outline-variant text-on-secondary-container font-body text-body-sm" data-design-text-token="body-sm"></p>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="request-clear-btn" type="button" class="btn-3d btn-3d-rose inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-11 rounded-md text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Clear List</span>
+          </button>
+          <button id="request-submit-btn" type="button" class="btn-3d btn-3d-emerald btn-primary-glow inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-11 rounded-md text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Raise Request</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Profile Edit Modal -->
+    <div id="profile-modal-overlay" class="fixed inset-0 z-50 bg-surface/80 backdrop-blur-sm flex items-center justify-center p-page-margin" hidden>
+      <div role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" class="glass-panel-active bg-surface-container-low/95 rounded-xl w-full max-w-md max-h-[921px] flex flex-col overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+        <header class="px-gutter-lg py-gutter-md bg-surface-container border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 id="profile-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Edit Profile</h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Your name, number  &amp; address are shared with PDC staff on orders and requests.<br></span>
+          </div>
+          <button type="button" id="close-profile-modal-btn" aria-label="Close profile editor" class="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface flex items-center justify-center hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form id="profile-edit-form" class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-md">
+          
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Full Name</span>
+            <input id="profile-name-input" type="text" placeholder="Enter your full name" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-partner focus:border-primary-partner">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Mobile Number</span>
+            <input id="profile-phone-input" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-partner focus:border-primary-partner">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Address</span>
+            <textarea id="profile-address-input" rows="3" placeholder="House / Street, Landmark, Town, PIN Code" class="w-full px-gutter-md py-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-partner focus:border-primary-partner resize-none"></textarea>
+          </label>
+
+          <p id="profile-save-feedback" hidden class="font-body text-body-sm text-success flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span>Profile updated and synced for PDC orders.</span>
+          </p>
+
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <button type="button" id="cancel-profile-btn" class="px-gutter-md py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-high">
+              Cancel
+            </button>
+            <button type="button" id="save-profile-btn" class="btn-3d btn-3d-emerald inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md text-on-primary font-label text-label-lg hover:opacity-95">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+              <span>Save Profile</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Bottom-Right Raise Request Bubble Button -->
+    <button type="button" id="open-request-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="fixed bottom-32 right-6 z-30 btn-3d btn-violet-gradient btn-primary-glow inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-12 rounded-full text-on-primary font-label text-label-lg hover:scale-105 hover:opacity-95 transition-transform duration-state-change ease-state-change">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+      <span data-design-text-token="label-lg">Raise Request (<span id="request-count">0</span> • <span id="request-total" class="tabular-nums">₹0</span>)</span>
+    </button>
+    <a id="customer-payment-nav-link" href="../customer-payment/CustomerUpiPayment.html" hidden>Proceed to UPI Payment</a>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const savedPhone = sessionStorage.getItem('pdc_login_phone');
+        if (savedPhone) {
+          document.getElementById('customer-badge-phone').textContent = '+91 ' + savedPhone;
+        }
+      } catch (_) {}
+
+      const SERVICES = [
+        { id: 'xerox-bw', name: 'Xerox', unit: 'per page / sheet', price: 2, hasSideOptions: true, autoPdfPages: true, uploadMode: 'general', category: 'xerox-bw', icon: 'content_copy' },
+        { id: 'admit-card-print', name: 'Admit Card Print', unit: 'per page • Photos & PDF', price: 10, autoPdfPages: true, uploadMode: 'general', category: 'xerox-bw', icon: 'assignment_ind' },
+        { id: 'print-col-a4', name: 'Colour Print (A4)', unit: 'per page', price: 10, autoPdfPages: true, uploadMode: 'general', category: 'colour', icon: 'palette' },
+        { id: 'print-col-photo', name: 'Colour Photo Paper', unit: 'per sheet', price: 30, autoPdfPages: true, uploadMode: 'general', category: 'colour', icon: 'photo_prints' },
+        { id: 'passport-3', name: 'Passport Photo (3 Copies)', unit: 'per set', price: 30, autoPdfPages: true, photoAndPdfOnly: true, uploadMode: 'general', category: 'photo', icon: 'badge' },
+        { id: 'passport-6', name: 'Passport Photo (6 Copies)', unit: 'per set', price: 40, autoPdfPages: true, photoAndPdfOnly: true, uploadMode: 'general', category: 'photo', icon: 'portrait' },
+        { id: 'passport-12', name: 'Passport Photo (12 Copies)', unit: 'per set', price: 60, autoPdfPages: true, photoAndPdfOnly: true, uploadMode: 'general', category: 'photo', icon: 'photo_library' },
+        { id: 'lam-id', name: 'ID Card Lamination', unit: 'per card', price: 10, autoPdfPages: true, photoAndPdfOnly: true, uploadMode: 'general', category: 'lamination', icon: 'badge' },
+        { id: 'lam-aadhaar', name: 'Aadhaar Card Lamination', unit: 'per card', price: 15, autoPdfPages: true, photoAndPdfOnly: true, uploadMode: 'general', category: 'lamination', icon: 'credit_card' },
+        { id: 'lam-admit', name: 'Admit Card Lamination', unit: 'per card', price: 20, autoPdfPages: true, photoAndPdfOnly: true, uploadMode: 'general', category: 'lamination', icon: 'assignment_ind' },
+        { id: 'lam-a4', name: 'A4 Lamination', unit: 'per sheet', price: 30, autoPdfPages: true, photoAndPdfOnly: true, uploadMode: 'general', category: 'lamination', icon: 'layers' },
+        { id: 'lam-legal', name: 'Legal Size Lamination', unit: 'per sheet', price: 40, autoPdfPages: true, photoAndPdfOnly: true, uploadMode: 'general', category: 'lamination', icon: 'description' },
+        { id: 'income-cert', name: 'Income Certificate', unit: 'per service', price: 50, uploadMode: 'income', category: 'online', icon: 'description' },
+        { id: 'farmer-id', name: 'Farmer ID Card', unit: 'per card', price: 50, category: 'online', icon: 'badge' },
+        { id: 'bdo-income', name: 'BDO Income', unit: 'per service', price: 60, uploadMode: 'bdo-income', category: 'online', icon: 'assignment' },
+        { id: 'voter-card', name: 'Voter Card', unit: 'per service', price: 100, uploadMode: 'voter-card', category: 'online', icon: 'how_to_vote' },
+        {
+          id: 'pan-card',
+          name: 'PAN Card',
+          unit: 'per application',
+          price: 200,
+          uploadMode: 'pan-card',
+          category: 'online',
+          icon: 'credit_card',
+          variants: [
+            { id: 'match', label: 'All Docs Match', price: 200 },
+            { id: 'mismatch', label: 'Doc Mismatch (+₹50)', price: 250 }
+          ],
+          selectedVariant: 'match'
+        }
+      ];
+
+      let activeCategory = 'all';
+      let searchTerm = '';
+      let requestCart = [];
+
+      const serviceGrid = document.getElementById('service-grid');
+      const searchInput = document.getElementById('service-search');
+      const requestCountEl = document.getElementById('request-count');
+      const requestTotalEl = document.getElementById('request-total');
+
+      function fmt(n) {
+        return Number.isInteger(n) ? '₹' + n : '₹' + n.toFixed(2);
+      }
+
+      function updateFloatingSummary() {
+        const count = requestCart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+        const total = requestCart.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
+        requestCountEl.textContent = String(count);
+        requestTotalEl.textContent = fmt(total);
+      }
+
+      function renderServices() {
+        const filtered = SERVICES.filter(function (s) {
+          const matchCat =
+            activeCategory === 'all' ||
+            (activeCategory === 'offline' ? s.category !== 'online' : s.category === activeCategory);
+          const matchSearch =
+            !searchTerm || s.name.toLowerCase().includes(searchTerm.toLowerCase());
+          return matchCat && matchSearch;
+        });
+
+        serviceGrid.innerHTML = filtered.map(function (s) {
+          const activeVariant = s.variants
+            ? s.variants.find(function (v) { return v.id === s.selectedVariant; }) || s.variants[0]
+            : null;
+          const displayPrice = activeVariant ? activeVariant.price : s.price;
+          const variantsHtml = s.variants
+            ? '<div class="grid grid-cols-2 gap-gutter-xs mt-1">' +
+                s.variants.map(function (v) {
+                  const isSel = v.id === s.selectedVariant;
+                  return (
+                    '<button type="button" data-pan-variant="' + v.id + '" class="px-1.5 py-1 rounded text-label-sm font-label border transition-colors ' +
+                    (isSel
+                      ? 'bg-primary-container border-primary-partner text-on-primary-container'
+                      : 'bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:text-on-surface') +
+                    '">' + v.label + '</button>'
+                  );
+                }).join('') +
+              '</div>'
+            : '';
+
+          return (
+            '<div data-service-id="' + s.id + '" role="button" tabindex="0" class="group service-card glass-panel hover:glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm cursor-pointer transition-all duration-state-change ease-state-change h-full">' +
+              '<div class="flex items-start justify-between gap-gutter-sm">' +
+                '<div class="w-10 h-10 rounded-lg icon-3d icon-3d-' + s.category + ' text-on-primary flex items-center justify-center shrink-0 transition-transform duration-state-change ease-state-change group-hover:-translate-y-0.5">' +
+                  '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + s.icon + '</span>' +
+                '</div>' +
+                '<span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">' + fmt(displayPrice) + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<h2 class="font-title text-title-md text-on-surface leading-snug" data-design-text-token="title-md">' + s.name + '</h2>' +
+                variantsHtml +
+                '<div class="flex items-center justify-between gap-gutter-xs pt-1">' +
+                  '<span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">' + s.unit + '</span>' +
+                  '<span class="font-label text-label-sm text-on-secondary-container" data-design-text-token="label-sm">+ Raise</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        serviceGrid.querySelectorAll('.service-card').forEach(function (card) {
+          const sid = card.getAttribute('data-service-id');
+          card.querySelectorAll('[data-pan-variant]').forEach(function (vBtn) {
+            vBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              const svc = SERVICES.find(function (x) { return x.id === sid; });
+              if (svc) {
+                svc.selectedVariant = vBtn.getAttribute('data-pan-variant');
+                renderServices();
+              }
+            });
+          });
+          card.addEventListener('click', function () {
+            openQtyModal(sid);
+          });
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openQtyModal(sid);
+            }
+          });
+        });
+      }
+
+      // Quantity Popup
+      const qtyOverlay = document.getElementById('qty-modal-overlay');
+      const qtyTitle = document.getElementById('qty-modal-title');
+      const qtyMeta = document.getElementById('qty-modal-meta');
+      const qtyInput = document.getElementById('qty-modal-input');
+      const qtyTotal = document.getElementById('qty-modal-total');
+      const qtyGeneralUpload = document.getElementById('qty-general-upload');
+      const qtyXeroxOptions = document.getElementById('qty-xerox-options');
+      const qtyXeroxMessage = document.getElementById('qty-xerox-message');
+      const qtyGeneralFilesInput = document.getElementById('qty-general-files');
+      const qtyGeneralFileList = document.getElementById('qty-general-file-list');
+      const pdfPageSummary = document.getElementById('pdf-page-summary');
+      const qtyIncomeUpload = document.getElementById('qty-income-upload');
+      const incomePhotoCount = document.getElementById('income-photo-count');
+      const incomeAadhaarInput = document.getElementById('income-aadhaar-file');
+      const incomePassportInput = document.getElementById('income-passport-file');
+      const incomeMemberInput = document.getElementById('income-member-file');
+      const incomeAadhaarName = document.getElementById('income-aadhaar-name');
+      const incomePassportName = document.getElementById('income-passport-name');
+      const incomeMemberName = document.getElementById('income-member-name');
+      const qtyBdoUpload = document.getElementById('qty-bdo-upload');
+      const bdoFileCount = document.getElementById('bdo-file-count');
+      const bdoPassportInput = document.getElementById('bdo-passport-file');
+      const bdoAadhaarInput = document.getElementById('bdo-aadhaar-file');
+      const bdoPanchayatInput = document.getElementById('bdo-panchayat-file');
+      const bdoPassportName = document.getElementById('bdo-passport-name');
+      const bdoAadhaarName = document.getElementById('bdo-aadhaar-name');
+      const bdoPanchayatName = document.getElementById('bdo-panchayat-name');
+      const qtyPanUpload = document.getElementById('qty-pan-upload');
+      const panModeBadge = document.getElementById('pan-mode-badge');
+      const panDocCount = document.getElementById('pan-doc-count');
+      const panPassportInput = document.getElementById('pan-passport-file');
+      const panSignatureInput = document.getElementById('pan-signature-file');
+      const panAadhaarInput = document.getElementById('pan-aadhaar-file');
+      const panVoterInput = document.getElementById('pan-voter-file');
+      const panOtpPhoneInput = document.getElementById('pan-otp-phone');
+      const panNoVoterCheck = document.getElementById('pan-no-voter-check');
+      const panPassportName = document.getElementById('pan-passport-name');
+      const panSignatureName = document.getElementById('pan-signature-name');
+      const panAadhaarName = document.getElementById('pan-aadhaar-name');
+      const panVoterName = document.getElementById('pan-voter-name');
+      const panVoterReqStar = document.getElementById('pan-voter-req-star');
+      const panVoterUploadLbl = document.getElementById('pan-voter-upload-lbl');
+      const qtyVoterUpload = document.getElementById('qty-voter-upload');
+      const voterDocCount = document.getElementById('voter-doc-count');
+      const voterPassportInput = document.getElementById('voter-passport-file');
+      const voterDobInput = document.getElementById('voter-dob-file');
+      const voterPhoneInput = document.getElementById('voter-phone-input');
+      const voterPassportName = document.getElementById('voter-passport-name');
+      const voterDobName = document.getElementById('voter-dob-name');
+      const qtyUploadError = document.getElementById('qty-upload-error');
+
+      let pendingService = null;
+      let selectedXeroxSide = 'Single Side';
+      let generalFiles = [];
+      let incomeFiles = { aadhaar: null, passport: null, member: null };
+      let incomeFileData = { aadhaar: null, passport: null, member: null };
+      let bdoFiles = { passport: null, aadhaar: null, panchayat: null };
+      let bdoFileData = { passport: null, aadhaar: null, panchayat: null };
+      let panFiles = { passport: null, signature: null, aadhaar: null, voter: null };
+      let panFileData = { passport: null, signature: null, aadhaar: null, voter: null };
+      let voterFiles = { passport: null, dob: null };
+      let voterFileData = { passport: null, dob: null };
+
+      function readFilePreview(file) {
+        return new Promise(function (resolve) {
+          if (!file || file.size > 512 * 1024) {
+            resolve(null);
+            return;
+          }
+          try {
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              resolve(String(ev.target && ev.target.result ? ev.target.result : '') || null);
+            };
+            reader.onerror = function () { resolve(null); };
+            reader.readAsDataURL(file);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      function updateXeroxSideButtons() {
+        document.querySelectorAll('.xerox-side-btn').forEach(function (btn) {
+          const isSel = btn.getAttribute('data-xerox-side') === selectedXeroxSide;
+          btn.setAttribute('aria-pressed', String(isSel));
+          btn.className = 'xerox-side-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-2 rounded-md border font-label text-label-sm transition-colors ' + (
+            isSel
+              ? 'bg-primary-container border-primary-partner text-on-primary-container'
+              : 'bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:text-on-surface'
+          );
+        });
+      }
+
+      document.querySelectorAll('.xerox-side-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedXeroxSide = btn.getAttribute('data-xerox-side') || 'Single Side';
+          updateXeroxSideButtons();
+          syncAutoPdfPages();
+        });
+      });
+
+      let currentQty = 1;
+
+      function getMinQty() {
+        return pendingService && pendingService.minQty ? pendingService.minQty : 1;
+      }
+
+      function getMaxQty() {
+        return pendingService && pendingService.maxQty ? pendingService.maxQty : null;
+      }
+
+      function clampQty(val) {
+        const minQ = getMinQty();
+        const maxQ = getMaxQty();
+        let q = Math.max(minQ, parseInt(val, 10) || minQ);
+        if (maxQ !== null) q = Math.min(maxQ, q);
+        return q;
+      }
+
+      function setCurrentQty(val) {
+        currentQty = clampQty(val);
+        if (qtyInput) qtyInput.value = String(currentQty);
+      }
+
+      function getCurrentQty() {
+        return qtyInput ? clampQty(qtyInput.value) : clampQty(currentQty);
+      }
+
+      function updateQtyTotal() {
+        if (!pendingService) return;
+        const q = getCurrentQty();
+        qtyTotal.textContent = '₹' + (pendingService.price * q).toFixed(2);
+      }
+
+      async function countPdfPages(file) {
+        try {
+          const buf = await file.arrayBuffer();
+          if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
+            try {
+              if (window.pdfjsLib.GlobalWorkerOptions) {
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+              }
+              const pdf = await window.pdfjsLib.getDocument({ data: buf.slice(0) }).promise;
+              if (pdf && pdf.numPages) return pdf.numPages;
+            } catch (_) {}
+          }
+          const text = new TextDecoder('latin1').decode(new Uint8Array(buf));
+          const pageMatches = text.match(/\/Type\s*\/Page\b(?!s)/g);
+          if (pageMatches && pageMatches.length) return pageMatches.length;
+          const countMatch = text.match(/\/Count\s+(\d+)/);
+          if (countMatch) return Math.max(1, parseInt(countMatch[1], 10));
+        } catch (_) {}
+        return 1;
+      }
+
+      function syncAutoPdfPages() {
+        const copiesRow = document.getElementById('qty-copies-row');
+        if (copiesRow) copiesRow.hidden = true;
+        if (!pendingService || !pendingService.autoPdfPages) {
+          return;
+        }
+        if (generalFiles.length > 0) {
+          const isBothSide = Boolean(pendingService.hasSideOptions && selectedXeroxSide === 'Both Side');
+          let totalRawPages = 0;
+          let totalEffectivePages = 0;
+          generalFiles.forEach(function (f) {
+            const rawPgs = f.pages || 1;
+            const copies = Math.max(1, f.copies || 1);
+            const perCopyPgs = isBothSide ? Math.ceil(rawPgs / 2) : rawPgs;
+            totalRawPages += rawPgs * copies;
+            totalEffectivePages += perCopyPgs * copies;
+          });
+          const finalQty = clampQty(totalEffectivePages);
+          setCurrentQty(finalQty);
+          updateQtyTotal();
+          if (pdfPageSummary) {
+            if (isBothSide) {
+              pdfPageSummary.textContent = 'Both Side (2-in-1): ' + totalRawPages + (totalRawPages === 1 ? ' pg' : ' pgs') + ' → ' + finalQty + (finalQty === 1 ? ' page' : ' pages') + ' across ' + generalFiles.length + (generalFiles.length === 1 ? ' file' : ' files');
+            } else {
+              pdfPageSummary.textContent = 'Auto-counted: ' + finalQty + (finalQty === 1 ? ' page' : ' pages') + ' across ' + generalFiles.length + (generalFiles.length === 1 ? ' file' : ' files');
+            }
+            pdfPageSummary.hidden = false;
+          }
+        } else {
+          setCurrentQty(getMinQty());
+          updateQtyTotal();
+          if (pdfPageSummary) {
+            pdfPageSummary.hidden = true;
+            pdfPageSummary.textContent = '';
+          }
+        }
+      }
+
+      let pdfCopies = 1;
+      const pdfCopiesDec = document.getElementById('pdf-copies-dec');
+      const pdfCopiesInc = document.getElementById('pdf-copies-inc');
+      if (pdfCopiesDec) {
+        pdfCopiesDec.addEventListener('click', function () {
+          pdfCopies = Math.max(1, pdfCopies - 1);
+          syncAutoPdfPages();
+        });
+      }
+      if (pdfCopiesInc) {
+        pdfCopiesInc.addEventListener('click', function () {
+          pdfCopies = pdfCopies + 1;
+          syncAutoPdfPages();
+        });
+      }
+
+      function renderGeneralFileList() {
+        if (!generalFiles.length) {
+          qtyGeneralFileList.innerHTML = '';
+          if (pdfPageSummary) {
+            pdfPageSummary.hidden = true;
+            pdfPageSummary.textContent = '';
+          }
+          return;
+        }
+        qtyGeneralFileList.innerHTML = generalFiles.map(function (f, idx) {
+          const pgs = f.pages || 1;
+          const copies = Math.max(1, f.copies || 1);
+          const pageBadge = '<span class="px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-mono text-mono-sm shrink-0">' + pgs + (pgs === 1 ? ' pg' : ' pgs') + '</span>';
+          return (
+            '<div class="flex flex-col gap-1.5 px-gutter-sm py-2 rounded bg-surface-container-lowest border border-outline-variant/60">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-1.5 min-w-0">' +
+                  '<span class="font-body text-body-sm text-on-surface truncate">' + f.name + '</span>' +
+                  pageBadge +
+                '</div>' +
+                '<button type="button" data-remove-gen-file="' + idx + '" aria-label="Delete file" title="Delete file" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-on-surface-variant hover:text-error hover:bg-error/10 transition-colors shrink-0">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>' +
+                  '<span class="font-label text-label-sm">Delete</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="flex items-center justify-between gap-2 pt-1 border-t border-outline-variant/40">' +
+                '<span class="font-label text-label-sm text-on-surface-variant">Copies / Sets</span>' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<button type="button" data-dec-gen-file="' + idx + '" aria-label="Decrease copies" class="w-7 h-7 rounded border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center justify-center">' +
+                    '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">remove</span>' +
+                  '</button>' +
+                  '<span class="w-7 text-center font-mono text-mono-sm text-on-surface tabular-nums">' + copies + '</span>' +
+                  '<button type="button" data-inc-gen-file="' + idx + '" aria-label="Increase copies" class="w-7 h-7 rounded border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high flex items-center justify-center">' +
+                    '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        qtyGeneralFileList.querySelectorAll('[data-dec-gen-file]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = parseInt(btn.getAttribute('data-dec-gen-file'), 10);
+            if (generalFiles[idx]) {
+              generalFiles[idx].copies = Math.max(1, (generalFiles[idx].copies || 1) - 1);
+              renderGeneralFileList();
+              syncAutoPdfPages();
+            }
+          });
+        });
+        qtyGeneralFileList.querySelectorAll('[data-inc-gen-file]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = parseInt(btn.getAttribute('data-inc-gen-file'), 10);
+            if (generalFiles[idx]) {
+              generalFiles[idx].copies = (generalFiles[idx].copies || 1) + 1;
+              renderGeneralFileList();
+              syncAutoPdfPages();
+            }
+          });
+        });
+        qtyGeneralFileList.querySelectorAll('[data-remove-gen-file]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = parseInt(btn.getAttribute('data-remove-gen-file'), 10);
+            generalFiles.splice(idx, 1);
+            renderGeneralFileList();
+            syncAutoPdfPages();
+          });
+        });
+      }
+
+      function updateIncomeUploadUI() {
+        const count = (incomeFiles.aadhaar ? 1 : 0) + (incomeFiles.passport ? 1 : 0) + (incomeFiles.member ? 1 : 0);
+        incomePhotoCount.textContent = count + ' / 3';
+        incomeAadhaarName.textContent = incomeFiles.aadhaar ? incomeFiles.aadhaar : 'Required photo';
+        incomeAadhaarName.className = incomeFiles.aadhaar
+          ? 'font-body text-body-sm text-success truncate'
+          : 'font-body text-body-sm text-on-surface-variant truncate';
+        incomePassportName.textContent = incomeFiles.passport ? incomeFiles.passport : 'Required photo';
+        incomePassportName.className = incomeFiles.passport
+          ? 'font-body text-body-sm text-success truncate'
+          : 'font-body text-body-sm text-on-surface-variant truncate';
+        incomeMemberName.textContent = incomeFiles.member ? incomeFiles.member : 'Optional photo';
+        incomeMemberName.className = incomeFiles.member
+          ? 'font-body text-body-sm text-success truncate'
+          : 'font-body text-body-sm text-on-surface-variant truncate';
+      }
+
+      function updateBdoUploadUI() {
+        const count = (bdoFiles.passport ? 1 : 0) + (bdoFiles.aadhaar ? 1 : 0) + (bdoFiles.panchayat ? 1 : 0);
+        if (bdoFileCount) bdoFileCount.textContent = count + ' / 3';
+        if (bdoPassportName) {
+          bdoPassportName.textContent = bdoFiles.passport ? bdoFiles.passport : 'Required (Image or PDF)';
+          bdoPassportName.className = bdoFiles.passport
+            ? 'font-body text-body-sm text-success truncate'
+            : 'font-body text-body-sm text-on-surface-variant truncate';
+        }
+        if (bdoAadhaarName) {
+          bdoAadhaarName.textContent = bdoFiles.aadhaar ? bdoFiles.aadhaar : 'Required (Image or PDF)';
+          bdoAadhaarName.className = bdoFiles.aadhaar
+            ? 'font-body text-body-sm text-success truncate'
+            : 'font-body text-body-sm text-on-surface-variant truncate';
+        }
+        if (bdoPanchayatName) {
+          bdoPanchayatName.textContent = bdoFiles.panchayat ? bdoFiles.panchayat : 'Required (Image or PDF)';
+          bdoPanchayatName.className = bdoFiles.panchayat
+            ? 'font-body text-body-sm text-success truncate'
+            : 'font-body text-body-sm text-on-surface-variant truncate';
+        }
+      }
+
+      function setPanMismatchMode(isMismatch) {
+        const panSvc = SERVICES.find(function (x) { return x.id === 'pan-card'; });
+        if (panSvc) {
+          panSvc.selectedVariant = isMismatch ? 'mismatch' : 'match';
+          renderServices();
+        }
+        if (pendingService && pendingService.uploadMode === 'pan-card') {
+          pendingService.id = isMismatch ? 'pan-card-mismatch' : 'pan-card-match';
+          pendingService.name = isMismatch ? 'PAN Card (Doc Mismatch (+₹50))' : 'PAN Card (All Docs Match)';
+          pendingService.price = isMismatch ? 250 : 200;
+          qtyTitle.textContent = pendingService.name;
+          qtyMeta.textContent = fmt(pendingService.price) + ' ' + pendingService.unit + ' • Fair Price';
+          updateQtyTotal();
+        }
+        updatePanUploadUI();
+      }
+
+      function updatePanUploadUI() {
+        const isMismatch = Boolean(panNoVoterCheck && panNoVoterCheck.checked);
+        const phoneValid = Boolean(panOtpPhoneInput && /^[6-9]\d{9}$/.test(panOtpPhoneInput.value.trim()));
+        const baseCount =
+          (panFiles.passport ? 1 : 0) +
+          (panFiles.signature ? 1 : 0) +
+          (panFiles.aadhaar ? 1 : 0) +
+          (phoneValid ? 1 : 0);
+        const totalReq = isMismatch ? 4 : 5;
+        const count = baseCount + (!isMismatch && panFiles.voter ? 1 : 0);
+
+        if (panDocCount) panDocCount.textContent = count + ' / ' + totalReq;
+        if (panModeBadge) {
+          panModeBadge.textContent = isMismatch
+            ? 'Doc Mismatch (+₹50) • 4 Required'
+            : 'All Docs Match • 5 Required';
+          panModeBadge.className = isMismatch
+            ? 'font-label text-label-sm text-on-primary-container'
+            : 'font-label text-label-sm text-on-surface';
+        }
+        if (panPassportName) {
+          panPassportName.textContent = panFiles.passport ? panFiles.passport : 'Required (Image or PDF)';
+          panPassportName.className = panFiles.passport
+            ? 'font-body text-body-sm text-success truncate'
+            : 'font-body text-body-sm text-on-surface-variant truncate';
+        }
+        if (panSignatureName) {
+          panSignatureName.textContent = panFiles.signature ? panFiles.signature : 'Required (Image or PDF)';
+          panSignatureName.className = panFiles.signature
+            ? 'font-body text-body-sm text-success truncate'
+            : 'font-body text-body-sm text-on-surface-variant truncate';
+        }
+        if (panAadhaarName) {
+          panAadhaarName.textContent = panFiles.aadhaar ? panFiles.aadhaar : 'Required (Image or PDF)';
+          panAadhaarName.className = panFiles.aadhaar
+            ? 'font-body text-body-sm text-success truncate'
+            : 'font-body text-body-sm text-on-surface-variant truncate';
+        }
+        if (panVoterReqStar) panVoterReqStar.hidden = isMismatch;
+        if (panVoterUploadLbl) panVoterUploadLbl.hidden = isMismatch;
+        if (panVoterName) {
+          if (isMismatch) {
+            panVoterName.textContent = 'Skipped — shifted to Doc Mismatch (4 docs)';
+            panVoterName.className = 'font-body text-body-sm text-on-primary-container truncate';
+          } else {
+            panVoterName.textContent = panFiles.voter ? panFiles.voter : 'Required for Doc Match (Image or PDF)';
+            panVoterName.className = panFiles.voter
+              ? 'font-body text-body-sm text-success truncate'
+              : 'font-body text-body-sm text-on-surface-variant truncate';
+          }
+        }
+      }
+
+      function updateVoterUploadUI() {
+        const phoneValid = Boolean(voterPhoneInput && /^[6-9]\d{9}$/.test(voterPhoneInput.value.trim()));
+        const count =
+          (voterFiles.passport ? 1 : 0) +
+          (voterFiles.dob ? 1 : 0) +
+          (phoneValid ? 1 : 0);
+        if (voterDocCount) voterDocCount.textContent = count + ' / 3';
+        if (voterPassportName) {
+          voterPassportName.textContent = voterFiles.passport ? voterFiles.passport : 'Required (Image or PDF)';
+          voterPassportName.className = voterFiles.passport
+            ? 'font-body text-body-sm text-success truncate'
+            : 'font-body text-body-sm text-on-surface-variant truncate';
+        }
+        if (voterDobName) {
+          voterDobName.textContent = voterFiles.dob ? voterFiles.dob : 'Birth Certificate or Madhyamik Admit (Image or PDF)';
+          voterDobName.className = voterFiles.dob
+            ? 'font-body text-body-sm text-success truncate'
+            : 'font-body text-body-sm text-on-surface-variant truncate';
+        }
+      }
+
+      function openQtyModal(sid) {
+        const svc = SERVICES.find(function (x) { return x.id === sid; });
+        if (!svc) return;
+        const variant = svc.variants
+          ? svc.variants.find(function (v) { return v.id === svc.selectedVariant; }) || svc.variants[0]
+          : null;
+        const minQ = svc.minQty || 1;
+        const maxQ = svc.maxQty || null;
+        pendingService = {
+          id: svc.id + (variant ? '-' + variant.id : ''),
+          name: svc.name + (variant ? ' (' + variant.label + ')' : ''),
+          unit: svc.unit,
+          price: variant ? variant.price : svc.price,
+          minQty: minQ,
+          maxQty: maxQ,
+          hasSideOptions: Boolean(svc.hasSideOptions),
+          autoPdfPages: Boolean(svc.autoPdfPages),
+          singleImageOrPdf: Boolean(svc.singleImageOrPdf),
+          photoAndPdfOnly: Boolean(svc.photoAndPdfOnly),
+          uploadMode: svc.uploadMode || null
+        };
+        selectedXeroxSide = 'Single Side';
+        pdfCopies = 1;
+        const copiesRowInit = document.getElementById('qty-copies-row');
+        if (copiesRowInit) copiesRowInit.hidden = true;
+        if (qtyXeroxMessage) qtyXeroxMessage.value = '';
+        if (qtyXeroxOptions) qtyXeroxOptions.hidden = !pendingService.hasSideOptions;
+        updateXeroxSideButtons();
+
+        generalFiles = [];
+        incomeFiles = { aadhaar: null, passport: null, member: null };
+        incomeFileData = { aadhaar: null, passport: null, member: null };
+        bdoFiles = { passport: null, aadhaar: null, panchayat: null };
+        bdoFileData = { passport: null, aadhaar: null, panchayat: null };
+        panFiles = { passport: null, signature: null, aadhaar: null, voter: null };
+        panFileData = { passport: null, signature: null, aadhaar: null, voter: null };
+        voterFiles = { passport: null, dob: null };
+        voterFileData = { passport: null, dob: null };
+        qtyGeneralFilesInput.value = '';
+        incomeAadhaarInput.value = '';
+        incomePassportInput.value = '';
+        incomeMemberInput.value = '';
+        if (bdoPassportInput) bdoPassportInput.value = '';
+        if (bdoAadhaarInput) bdoAadhaarInput.value = '';
+        if (bdoPanchayatInput) bdoPanchayatInput.value = '';
+        if (panPassportInput) panPassportInput.value = '';
+        if (panSignatureInput) panSignatureInput.value = '';
+        if (panAadhaarInput) panAadhaarInput.value = '';
+        if (panVoterInput) panVoterInput.value = '';
+        if (panOtpPhoneInput) panOtpPhoneInput.value = '';
+        if (panNoVoterCheck) panNoVoterCheck.checked = Boolean(variant && variant.id === 'mismatch');
+        if (voterPassportInput) voterPassportInput.value = '';
+        if (voterDobInput) voterDobInput.value = '';
+        if (voterPhoneInput) voterPhoneInput.value = '';
+        qtyUploadError.hidden = true;
+        qtyUploadError.textContent = '';
+
+        const genTitle = document.getElementById('qty-general-title');
+        const genHint = document.getElementById('qty-general-hint');
+        const genBtnLbl = document.getElementById('qty-general-btn-label');
+        if (pendingService.singleImageOrPdf) {
+          qtyGeneralFilesInput.multiple = false;
+          qtyGeneralFilesInput.accept = '.pdf,image/*,application/pdf';
+          if (genTitle) genTitle.textContent = 'Upload 1 Image or 1 PDF';
+          if (genHint) genHint.textContent = 'Only 1 Image or 1 PDF';
+          if (genBtnLbl) genBtnLbl.textContent = 'Choose 1 Image or PDF';
+        } else if (pendingService.photoAndPdfOnly) {
+          qtyGeneralFilesInput.multiple = true;
+          qtyGeneralFilesInput.accept = '.pdf,.jpg,.jpeg,.png,.webp,image/*,application/pdf';
+          if (genTitle) genTitle.textContent = 'Upload Photos or PDFs';
+          if (genHint) genHint.textContent = 'Photos & PDFs';
+          if (genBtnLbl) genBtnLbl.textContent = 'Choose Photos or PDFs';
+        } else {
+          qtyGeneralFilesInput.multiple = true;
+          qtyGeneralFilesInput.accept = '.pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,image/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+          if (genTitle) genTitle.textContent = 'Upload Files, Photos or Word File';
+          if (genHint) genHint.textContent = 'PDF, JPG, PNG, DOC/DOCX';
+          if (genBtnLbl) genBtnLbl.textContent = 'Choose Files, Photos or Word Doc';
+        }
+
+        qtyGeneralUpload.hidden = pendingService.uploadMode !== 'general';
+        qtyIncomeUpload.hidden = pendingService.uploadMode !== 'income';
+        if (qtyBdoUpload) qtyBdoUpload.hidden = pendingService.uploadMode !== 'bdo-income';
+        if (qtyPanUpload) qtyPanUpload.hidden = pendingService.uploadMode !== 'pan-card';
+        if (qtyVoterUpload) qtyVoterUpload.hidden = pendingService.uploadMode !== 'voter-card';
+        renderGeneralFileList();
+        updateIncomeUploadUI();
+        updateBdoUploadUI();
+        updatePanUploadUI();
+        updateVoterUploadUI();
+
+        qtyTitle.textContent = pendingService.name;
+        qtyMeta.textContent = fmt(pendingService.price) + ' ' + pendingService.unit + ' • Fair Price';
+        if (qtyInput) {
+          qtyInput.min = String(minQ);
+          if (maxQ !== null) {
+            qtyInput.max = String(maxQ);
+          } else {
+            qtyInput.removeAttribute('max');
+          }
+        }
+        setCurrentQty(minQ);
+        document.querySelectorAll('.qty-preset-btn').forEach(function (btn) {
+          const presetVal = parseInt(btn.getAttribute('data-qty-preset'), 10);
+          const disabled = presetVal < minQ || (maxQ !== null && presetVal > maxQ);
+          btn.disabled = disabled;
+          btn.classList.toggle('opacity-40', disabled);
+          btn.classList.toggle('cursor-not-allowed', disabled);
+        });
+        updateQtyTotal();
+        qtyOverlay.hidden = false;
+        if (qtyInput) {
+          qtyInput.focus();
+          qtyInput.select();
+        }
+      }
+
+      function closeQtyModal() {
+        qtyOverlay.hidden = true;
+        pendingService = null;
+      }
+
+      qtyGeneralFilesInput.addEventListener('change', async function () {
+        const picked = Array.from(qtyGeneralFilesInput.files || []);
+        qtyGeneralFilesInput.value = '';
+        qtyUploadError.hidden = true;
+        qtyUploadError.textContent = '';
+
+        if (pendingService && pendingService.singleImageOrPdf) {
+          if (!picked.length) return;
+          const file = picked[0];
+          const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+          const isImage = (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(file.name);
+          if (!isPdf && !isImage) {
+            qtyUploadError.textContent = 'Only 1 image or 1 PDF is allowed for Passport Photo.';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          if (picked.length > 1 || generalFiles.length >= 1) {
+            qtyUploadError.textContent = 'Only 1 image or 1 PDF is allowed — replaced with the selected file.';
+            qtyUploadError.hidden = false;
+          }
+          const pages = isPdf ? await countPdfPages(file) : 1;
+          const dataUrl = await readFilePreview(file);
+          generalFiles = [{ name: file.name, pages: pages, isPdf: isPdf, dataUrl: dataUrl }];
+          renderGeneralFileList();
+          syncAutoPdfPages();
+          return;
+        }
+
+        for (let i = 0; i < picked.length; i++) {
+          const file = picked[i];
+          const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+          const isImage = (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(file.name);
+          if (pendingService && pendingService.photoAndPdfOnly && !isPdf && !isImage) {
+            qtyUploadError.textContent = 'Only photos and PDFs are allowed for Lamination.';
+            qtyUploadError.hidden = false;
+            continue;
+          }
+          const pages = isPdf ? await countPdfPages(file) : 1;
+          const dataUrl = await readFilePreview(file);
+          generalFiles.push({ name: file.name, pages: pages, copies: 1, isPdf: isPdf, dataUrl: dataUrl });
+        }
+        renderGeneralFileList();
+        syncAutoPdfPages();
+      });
+
+      incomeAadhaarInput.addEventListener('change', async function () {
+        const f = incomeAadhaarInput.files && incomeAadhaarInput.files[0];
+        if (f) {
+          incomeFiles.aadhaar = f.name;
+          incomeFileData.aadhaar = await readFilePreview(f);
+        }
+        qtyUploadError.hidden = true;
+        updateIncomeUploadUI();
+      });
+      incomePassportInput.addEventListener('change', async function () {
+        const f = incomePassportInput.files && incomePassportInput.files[0];
+        if (f) {
+          incomeFiles.passport = f.name;
+          incomeFileData.passport = await readFilePreview(f);
+        }
+        qtyUploadError.hidden = true;
+        updateIncomeUploadUI();
+      });
+      incomeMemberInput.addEventListener('change', async function () {
+        const f = incomeMemberInput.files && incomeMemberInput.files[0];
+        if (f) {
+          incomeFiles.member = f.name;
+          incomeFileData.member = await readFilePreview(f);
+        }
+        qtyUploadError.hidden = true;
+        updateIncomeUploadUI();
+      });
+
+      function isImageOrPdf(file) {
+        if (!file) return false;
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        const isImage = (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(file.name);
+        return isPdf || isImage;
+      }
+
+      if (bdoPassportInput) {
+        bdoPassportInput.addEventListener('change', async function () {
+          const f = bdoPassportInput.files && bdoPassportInput.files[0];
+          if (f && !isImageOrPdf(f)) {
+            bdoPassportInput.value = '';
+            qtyUploadError.textContent = 'Only image or PDF files are allowed for BDO Income.';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          if (f) {
+            bdoFiles.passport = f.name;
+            bdoFileData.passport = await readFilePreview(f);
+          }
+          qtyUploadError.hidden = true;
+          updateBdoUploadUI();
+        });
+      }
+      if (bdoAadhaarInput) {
+        bdoAadhaarInput.addEventListener('change', async function () {
+          const f = bdoAadhaarInput.files && bdoAadhaarInput.files[0];
+          if (f && !isImageOrPdf(f)) {
+            bdoAadhaarInput.value = '';
+            qtyUploadError.textContent = 'Only image or PDF files are allowed for BDO Income.';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          if (f) {
+            bdoFiles.aadhaar = f.name;
+            bdoFileData.aadhaar = await readFilePreview(f);
+          }
+          qtyUploadError.hidden = true;
+          updateBdoUploadUI();
+        });
+      }
+      if (bdoPanchayatInput) {
+        bdoPanchayatInput.addEventListener('change', async function () {
+          const f = bdoPanchayatInput.files && bdoPanchayatInput.files[0];
+          if (f && !isImageOrPdf(f)) {
+            bdoPanchayatInput.value = '';
+            qtyUploadError.textContent = 'Only image or PDF files are allowed for BDO Income.';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          if (f) {
+            bdoFiles.panchayat = f.name;
+            bdoFileData.panchayat = await readFilePreview(f);
+          }
+          qtyUploadError.hidden = true;
+          updateBdoUploadUI();
+        });
+      }
+
+      [
+        { el: panPassportInput, key: 'passport' },
+        { el: panSignatureInput, key: 'signature' },
+        { el: panAadhaarInput, key: 'aadhaar' },
+        { el: panVoterInput, key: 'voter' }
+      ].forEach(function (entry) {
+        if (!entry.el) return;
+        entry.el.addEventListener('change', async function () {
+          const f = entry.el.files && entry.el.files[0];
+          if (f && !isImageOrPdf(f)) {
+            entry.el.value = '';
+            qtyUploadError.textContent = 'Only image or PDF files are allowed for PAN Card.';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          if (f) {
+            panFiles[entry.key] = f.name;
+            panFileData[entry.key] = await readFilePreview(f);
+            if (entry.key === 'voter' && panNoVoterCheck && panNoVoterCheck.checked) {
+              panNoVoterCheck.checked = false;
+              setPanMismatchMode(false);
+            }
+          }
+          qtyUploadError.hidden = true;
+          updatePanUploadUI();
+        });
+      });
+
+      if (panOtpPhoneInput) {
+        panOtpPhoneInput.addEventListener('input', function () {
+          qtyUploadError.hidden = true;
+          updatePanUploadUI();
+        });
+      }
+      if (panNoVoterCheck) {
+        panNoVoterCheck.addEventListener('change', function () {
+          qtyUploadError.hidden = true;
+          setPanMismatchMode(panNoVoterCheck.checked);
+        });
+      }
+
+      [
+        { el: voterPassportInput, key: 'passport' },
+        { el: voterDobInput, key: 'dob' }
+      ].forEach(function (entry) {
+        if (!entry.el) return;
+        entry.el.addEventListener('change', async function () {
+          const f = entry.el.files && entry.el.files[0];
+          if (f && !isImageOrPdf(f)) {
+            entry.el.value = '';
+            qtyUploadError.textContent = 'Only image or PDF files are allowed for Voter Card.';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          if (f) {
+            voterFiles[entry.key] = f.name;
+            voterFileData[entry.key] = await readFilePreview(f);
+          }
+          qtyUploadError.hidden = true;
+          updateVoterUploadUI();
+        });
+      });
+
+      if (voterPhoneInput) {
+        voterPhoneInput.addEventListener('input', function () {
+          qtyUploadError.hidden = true;
+          updateVoterUploadUI();
+        });
+      }
+
+      document.getElementById('qty-modal-close').addEventListener('click', closeQtyModal);
+      document.getElementById('qty-modal-cancel').addEventListener('click', closeQtyModal);
+      const qtyDecBtn = document.getElementById('qty-modal-dec');
+      const qtyIncBtn = document.getElementById('qty-modal-inc');
+      if (qtyDecBtn) {
+        qtyDecBtn.addEventListener('click', function () {
+          setCurrentQty(getCurrentQty() - 1);
+          updateQtyTotal();
+        });
+      }
+      if (qtyIncBtn) {
+        qtyIncBtn.addEventListener('click', function () {
+          setCurrentQty(getCurrentQty() + 1);
+          updateQtyTotal();
+        });
+      }
+      if (qtyInput) {
+        qtyInput.addEventListener('input', updateQtyTotal);
+        qtyInput.addEventListener('blur', function () {
+          setCurrentQty(qtyInput.value);
+          updateQtyTotal();
+        });
+      }
+      document.querySelectorAll('.qty-preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          setCurrentQty(btn.getAttribute('data-qty-preset'));
+          updateQtyTotal();
+        });
+      });
+
+      document.getElementById('qty-modal-ok').addEventListener('click', function () {
+        if (!pendingService) return;
+        let attached = [];
+        let attachedData = [];
+        if (pendingService.uploadMode === 'general') {
+          attached = generalFiles.map(function (f) {
+            const pgs = f.pages || 1;
+            const copies = Math.max(1, f.copies || 1);
+            const pgPart = f.isPdf && pgs ? pgs + (pgs === 1 ? ' page' : ' pages') : '';
+            const copyPart = copies > 1 ? copies + ' copies/sets' : '';
+            const meta = [pgPart, copyPart].filter(Boolean).join(', ');
+            return meta ? f.name + ' (' + meta + ')' : f.name;
+          });
+          attachedData = generalFiles.map(function (f) {
+            return { name: f.name, dataUrl: f.dataUrl || '' };
+          });
+        } else if (pendingService.uploadMode === 'income') {
+          if (!incomeFiles.aadhaar || !incomeFiles.passport) {
+            qtyUploadError.textContent = 'Please upload Aadhaar Card Photo Copy and Passport Size Photo (Member Certificate is optional).';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          attached.push('Aadhaar: ' + incomeFiles.aadhaar);
+          attachedData.push({ name: incomeFiles.aadhaar, dataUrl: incomeFileData.aadhaar || '' });
+          attached.push('Passport Photo: ' + incomeFiles.passport);
+          attachedData.push({ name: incomeFiles.passport, dataUrl: incomeFileData.passport || '' });
+          if (incomeFiles.member) {
+            attached.push('Member Cert: ' + incomeFiles.member);
+            attachedData.push({ name: incomeFiles.member, dataUrl: incomeFileData.member || '' });
+          }
+        } else if (pendingService.uploadMode === 'bdo-income') {
+          if (!bdoFiles.passport || !bdoFiles.aadhaar || !bdoFiles.panchayat) {
+            qtyUploadError.textContent = 'Please upload all 3 required files: Passport Size Photo, Aadhaar Card, and Income Certificate from Panchayat.';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          attached.push('Passport Size Photo: ' + bdoFiles.passport);
+          attachedData.push({ name: bdoFiles.passport, dataUrl: bdoFileData.passport || '' });
+          attached.push('Aadhaar Card: ' + bdoFiles.aadhaar);
+          attachedData.push({ name: bdoFiles.aadhaar, dataUrl: bdoFileData.aadhaar || '' });
+          attached.push('Panchayat Income Cert: ' + bdoFiles.panchayat);
+          attachedData.push({ name: bdoFiles.panchayat, dataUrl: bdoFileData.panchayat || '' });
+        } else if (pendingService.uploadMode === 'pan-card') {
+          const otpPhone = panOtpPhoneInput ? panOtpPhoneInput.value.trim() : '';
+          const isMismatch = Boolean(panNoVoterCheck && panNoVoterCheck.checked);
+          if (!panFiles.passport || !panFiles.signature || !panFiles.aadhaar || !/^[6-9]\d{9}$/.test(otpPhone)) {
+            qtyUploadError.textContent = 'Please upload Passport Size Photo, Signature, Aadhaar Card, and enter a valid 10-digit Phone Number for OTP.';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          if (!isMismatch && !panFiles.voter) {
+            qtyUploadError.textContent = 'Upload Digital Voter Card for All Docs Match, or check "I don\'t have Digital Voter Card" to auto-shift to Doc Mismatch (+₹50).';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          attached.push('Passport Size Photo: ' + panFiles.passport);
+          attachedData.push({ name: panFiles.passport, dataUrl: panFileData.passport || '' });
+          attached.push('Signature: ' + panFiles.signature);
+          attachedData.push({ name: panFiles.signature, dataUrl: panFileData.signature || '' });
+          attached.push('Aadhaar Card: ' + panFiles.aadhaar);
+          attachedData.push({ name: panFiles.aadhaar, dataUrl: panFileData.aadhaar || '' });
+          attached.push('OTP Phone: +91 ' + otpPhone);
+          attachedData.push({ name: 'OTP Phone', dataUrl: '' });
+          if (!isMismatch && panFiles.voter) {
+            attached.push('Digital Voter Card: ' + panFiles.voter);
+            attachedData.push({ name: panFiles.voter, dataUrl: panFileData.voter || '' });
+          } else {
+            attached.push('Mode: Doc Mismatch (4 docs, no Digital Voter Card)');
+            attachedData.push({ name: 'Doc Mismatch', dataUrl: '' });
+          }
+        } else if (pendingService.uploadMode === 'voter-card') {
+          const voterPhone = voterPhoneInput ? voterPhoneInput.value.trim() : '';
+          if (!voterFiles.passport || !voterFiles.dob || !/^[6-9]\d{9}$/.test(voterPhone)) {
+            qtyUploadError.textContent = 'Please upload Passport Size Photo, Date of Birth Proof (Birth Certificate or Madhyamik Admit), and enter a valid 10-digit Phone Number.';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          attached.push('Passport Size Photo: ' + voterFiles.passport);
+          attachedData.push({ name: voterFiles.passport, dataUrl: voterFileData.passport || '' });
+          attached.push('DOB Proof (Birth Cert / Madhyamik Admit): ' + voterFiles.dob);
+          attachedData.push({ name: voterFiles.dob, dataUrl: voterFileData.dob || '' });
+          attached.push('Phone: +91 ' + voterPhone);
+          attachedData.push({ name: 'Phone', dataUrl: '' });
+        }
+
+        const maxQ = getMaxQty();
+        const qty = getCurrentQty();
+        let itemId = pendingService.id;
+        let itemName = pendingService.name;
+        const itemMsg = qtyXeroxMessage ? qtyXeroxMessage.value.trim() : '';
+        if (pendingService.hasSideOptions) {
+          const sideSlug = selectedXeroxSide === 'Both Side' ? 'both' : 'single';
+          itemId = pendingService.id + '-' + sideSlug;
+          itemName = 'Xerox (' + selectedXeroxSide + ')';
+        }
+
+        const existing = requestCart.find(function (item) { return item.id === itemId; });
+        if (existing) {
+          if (maxQ !== null && existing.qty + qty > maxQ) {
+            qtyUploadError.textContent = 'Maximum ' + maxQ + ' copies allowed for ' + itemName + '.';
+            qtyUploadError.hidden = false;
+            return;
+          }
+          existing.qty += qty;
+          if (attached.length) {
+            existing.files = (existing.files || []).concat(attached);
+            existing.fileData = (existing.fileData || []).concat(attachedData);
+          }
+          if (itemMsg) {
+            existing.message = existing.message ? existing.message + '; ' + itemMsg : itemMsg;
+          }
+        } else {
+          requestCart.push({
+            id: itemId,
+            name: itemName,
+            price: pendingService.price,
+            qty: qty,
+            files: attached,
+            fileData: attachedData,
+            message: itemMsg
+          });
+        }
+        updateFloatingSummary();
+        closeQtyModal();
+      });
+
+      // Request Summary Modal
+      const reqOverlay = document.getElementById('request-modal-overlay');
+      const reqList = document.getElementById('request-items-list');
+      const reqTotal = document.getElementById('request-modal-total');
+      const reqSuccess = document.getElementById('request-success-msg');
+
+      function renderRequestModal() {
+        reqSuccess.hidden = true;
+        if (!requestCart.length) {
+          reqList.innerHTML = '<p class="py-gutter-md text-center font-body text-body-md text-on-surface-variant">No services added yet. Tap any service to raise a request.</p>';
+          reqTotal.textContent = '₹0.00';
+          return;
+        }
+        reqList.innerHTML = requestCart.map(function (item, idx) {
+          const filesLine = item.files && item.files.length
+            ? '<span class="font-body text-body-sm text-on-secondary-container">Files: ' + item.files.join(', ') + '</span>'
+            : '';
+          const msgLine = item.message
+            ? '<span class="font-body text-body-sm text-on-surface-variant">Message: ' + item.message + '</span>'
+            : '';
+          return (
+            '<div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">' +
+              '<div class="flex flex-col">' +
+                '<span class="font-title text-title-md text-on-surface">' + item.name + '</span>' +
+                '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">' + fmt(item.price) + ' × ' + item.qty + '</span>' +
+                msgLine +
+                filesLine +
+              '</div>' +
+              '<div class="flex items-center gap-gutter-sm">' +
+                '<span class="font-mono text-mono-md text-on-surface tabular-nums">' + fmt(item.price * item.qty) + '</span>' +
+                '<button type="button" data-remove-req="' + idx + '" aria-label="Remove item" class="p-1 rounded text-on-surface-variant hover:text-error">' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        const total = requestCart.reduce(function (sum, item) { return sum + item.price * item.qty; }, 0);
+        reqTotal.textContent = '₹' + total.toFixed(2);
+
+        reqList.querySelectorAll('[data-remove-req]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = parseInt(btn.getAttribute('data-remove-req'), 10);
+            requestCart.splice(idx, 1);
+            updateFloatingSummary();
+            renderRequestModal();
+          });
+        });
+      }
+
+      document.getElementById('open-request-btn').addEventListener('click', function () {
+        renderRequestModal();
+        reqOverlay.hidden = false;
+      });
+      document.getElementById('request-modal-close').addEventListener('click', function () {
+        reqOverlay.hidden = true;
+      });
+      document.getElementById('request-clear-btn').addEventListener('click', function () {
+        requestCart = [];
+        updateFloatingSummary();
+        renderRequestModal();
+      });
+      document.getElementById('request-submit-btn').addEventListener('click', function () {
+        if (!requestCart.length) return;
+        const noteInput = document.getElementById('request-note');
+        const itemNotes = requestCart
+          .filter(function (it) { return it.message; })
+          .map(function (it) { return it.name + ': ' + it.message; });
+        const mainNote = noteInput ? noteInput.value.trim() : '';
+        const combinedNote = [mainNote].concat(itemNotes).filter(Boolean).join(' • ');
+        const fullPayload = JSON.stringify({
+          items: requestCart,
+          note: combinedNote
+        });
+        const lightItems = requestCart.map(function (it) {
+          return {
+            id: it.id,
+            name: it.name,
+            price: it.price,
+            qty: it.qty,
+            files: Array.isArray(it.files) ? it.files.slice() : [],
+            fileData: [],
+            message: it.message || ''
+          };
+        });
+        const lightPayload = JSON.stringify({
+          items: lightItems,
+          note: combinedNote
+        });
+        try {
+          sessionStorage.setItem('pdc_customer_request', fullPayload);
+        } catch (_) {
+          try {
+            sessionStorage.setItem('pdc_customer_request', lightPayload);
+          } catch (_) {}
+        }
+        try {
+          localStorage.setItem('pdc_customer_request_backup', lightPayload);
+        } catch (_) {}
+        const payNav = document.getElementById('customer-payment-nav-link');
+        if (payNav) payNav.click();
+      });
+
+      // Services, Order History, Custom Service & Notification Tab Switching
+      const servicesOnlyBtn = document.getElementById('services-only-btn');
+      const orderHistoryBtn = document.getElementById('order-history-btn');
+      const customServiceBtn = document.getElementById('custom-service-btn');
+      const notificationsBtn = document.getElementById('notifications-btn');
+      const servicesSection = document.getElementById('services-section');
+      const customerOrdersSection = document.getElementById('customer-orders-section');
+      const customServiceSection = document.getElementById('custom-service-section');
+      const notificationsSection = document.getElementById('notifications-section');
+      const customerOrdersList = document.getElementById('customer-orders-list');
+      const orderHistoryCount = document.getElementById('order-history-count');
+      const customServiceCount = document.getElementById('custom-service-count');
+      const notificationsCount = document.getElementById('notifications-count');
+      const notificationsList = document.getElementById('notifications-list');
+      const markAllNotifReadBtn = document.getElementById('mark-all-notif-read-btn');
+      const customReqForm = document.getElementById('custom-req-form');
+      const customReqName = document.getElementById('custom-req-name');
+      const customReqNote = document.getElementById('custom-req-note');
+      const customReqFeedback = document.getElementById('custom-req-feedback');
+      const customReqList = document.getElementById('custom-req-list');
+
+      const activeNavClass = 'w-full btn-3d btn-violet-gradient inline-flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-primary font-label text-label-lg btn-primary-glow transition-all duration-state-change ease-state-change';
+      const inactiveNavClass = 'w-full inline-flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg transition-all duration-state-change ease-state-change';
+
+      let loggedCustomerName = '';
+      let loggedCustomerPhone = '';
+      let loggedCustomerAddress = '';
+      let loggedCustomerPhoto = '';
+      let draftProfilePhoto = '';
+
+      const profileBtn = document.getElementById('customer-profile-btn');
+      const badgeEl = document.getElementById('customer-badge-phone');
+      const badgeAvatar = document.getElementById('customer-badge-avatar');
+      const badgeIcon = document.getElementById('customer-badge-icon');
+
+      const profileModalOverlay = document.getElementById('profile-modal-overlay');
+      const closeProfileModalBtn = document.getElementById('close-profile-modal-btn');
+      const cancelProfileBtn = document.getElementById('cancel-profile-btn');
+      const profileEditForm = document.getElementById('profile-edit-form');
+      const profilePhotoInput = document.getElementById('profile-photo-input');
+      const profilePhotoPreview = document.getElementById('profile-photo-preview');
+      const profilePhotoFallback = document.getElementById('profile-photo-fallback');
+      const profilePhotoRemove = document.getElementById('profile-photo-remove');
+      const profileNameInput = document.getElementById('profile-name-input');
+      const profilePhoneInput = document.getElementById('profile-phone-input');
+      const profileAddressInput = document.getElementById('profile-address-input');
+      const profileSaveFeedback = document.getElementById('profile-save-feedback');
+
+      function syncCustomerBadge() {
+        const displayName = (loggedCustomerName && loggedCustomerName !== 'Customer') ? loggedCustomerName : '';
+        if (badgeEl) {
+          badgeEl.textContent = displayName || 'Customer Name';
+        }
+        if (badgeAvatar && badgeIcon) {
+          if (loggedCustomerPhoto) {
+            badgeAvatar.src = loggedCustomerPhoto;
+            badgeAvatar.classList.remove('hidden');
+            badgeIcon.classList.add('hidden');
+          } else {
+            badgeAvatar.src = '';
+            badgeAvatar.classList.add('hidden');
+            badgeIcon.classList.remove('hidden');
+          }
+        }
+      }
+
+      function syncModalPhotoPreview(photoDataUrl) {
+        if (!profilePhotoPreview || !profilePhotoFallback || !profilePhotoRemove) return;
+        if (photoDataUrl) {
+          profilePhotoPreview.src = photoDataUrl;
+          profilePhotoPreview.classList.remove('hidden');
+          profilePhotoFallback.classList.add('hidden');
+          profilePhotoRemove.hidden = false;
+        } else {
+          profilePhotoPreview.src = '';
+          profilePhotoPreview.classList.add('hidden');
+          profilePhotoFallback.classList.remove('hidden');
+          profilePhotoRemove.hidden = true;
+        }
+      }
+
+      function loadCustomerProfile() {
+        try {
+          const rawSession = localStorage.getItem('pdc_customer_session');
+          const parsedSession = rawSession ? JSON.parse(rawSession) : null;
+          loggedCustomerName = (parsedSession && parsedSession.name) || localStorage.getItem('pdc_login_name') || sessionStorage.getItem('pdc_login_name') || '';
+          const rawPhone = (parsedSession && parsedSession.phone) || localStorage.getItem('pdc_login_phone') || sessionStorage.getItem('pdc_login_phone') || '';
+          loggedCustomerPhone = String(rawPhone).replace(/\D/g, '').slice(-10);
+          loggedCustomerAddress = (parsedSession && parsedSession.address) || localStorage.getItem('pdc_login_address') || sessionStorage.getItem('pdc_login_address') || '';
+          loggedCustomerPhoto = (parsedSession && parsedSession.photo) || localStorage.getItem('pdc_login_photo') || sessionStorage.getItem('pdc_login_photo') || '';
+
+          if (loggedCustomerPhone) {
+            const accountsRaw = localStorage.getItem('pdc_customer_accounts');
+            const accounts = accountsRaw ? JSON.parse(accountsRaw) : {};
+            let savedAcct = accounts && accounts[loggedCustomerPhone];
+            if (!savedAcct) {
+              const directRaw = localStorage.getItem('pdc_profile_' + loggedCustomerPhone);
+              if (directRaw) savedAcct = JSON.parse(directRaw);
+            }
+            if (savedAcct) {
+              if ((!loggedCustomerName || loggedCustomerName === 'Customer') && savedAcct.name) {
+                loggedCustomerName = savedAcct.name;
+              }
+              if (!loggedCustomerAddress && savedAcct.address) {
+                loggedCustomerAddress = savedAcct.address;
+              }
+              if (!loggedCustomerPhoto && savedAcct.photo) {
+                loggedCustomerPhoto = savedAcct.photo;
+              }
+            }
+          }
+        } catch (_) {}
+        syncCustomerBadge();
+      }
+
+      function openProfileModal() {
+        if (!profileModalOverlay) return;
+        draftProfilePhoto = loggedCustomerPhoto || '';
+        if (profileNameInput) {
+          profileNameInput.value = (loggedCustomerName && loggedCustomerName !== 'Customer') ? loggedCustomerName : '';
+        }
+        if (profilePhoneInput) profilePhoneInput.value = loggedCustomerPhone || '';
+        if (profileAddressInput) profileAddressInput.value = loggedCustomerAddress || '';
+        if (profileSaveFeedback) profileSaveFeedback.hidden = true;
+        syncModalPhotoPreview(draftProfilePhoto);
+        profileModalOverlay.hidden = false;
+      }
+
+      function closeProfileModal() {
+        if (!profileModalOverlay) return;
+        profileModalOverlay.hidden = true;
+      }
+
+      if (profileBtn) profileBtn.addEventListener('click', openProfileModal);
+      if (closeProfileModalBtn) closeProfileModalBtn.addEventListener('click', closeProfileModal);
+      if (cancelProfileBtn) cancelProfileBtn.addEventListener('click', closeProfileModal);
+      if (profileModalOverlay) {
+        profileModalOverlay.addEventListener('click', function (e) {
+          if (e.target === profileModalOverlay) closeProfileModal();
+        });
+      }
+
+      if (profilePhotoInput) {
+        profilePhotoInput.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const rawDataUrl = String(ev.target && ev.target.result ? ev.target.result : '');
+            if (!rawDataUrl) return;
+            const img = new Image();
+            img.onload = function () {
+              try {
+                const maxSide = 160;
+                const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                const w = Math.max(1, Math.round(img.width * scale));
+                const h = Math.max(1, Math.round(img.height * scale));
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (ctx) {
+                  ctx.drawImage(img, 0, 0, w, h);
+                  draftProfilePhoto = canvas.toDataURL('image/jpeg', 0.82);
+                } else {
+                  draftProfilePhoto = rawDataUrl;
+                }
+              } catch (_) {
+                draftProfilePhoto = rawDataUrl;
+              }
+              syncModalPhotoPreview(draftProfilePhoto);
+            };
+            img.onerror = function () {
+              draftProfilePhoto = rawDataUrl;
+              syncModalPhotoPreview(draftProfilePhoto);
+            };
+            img.src = rawDataUrl;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (profilePhotoRemove) {
+        profilePhotoRemove.addEventListener('click', function () {
+          draftProfilePhoto = '';
+          if (profilePhotoInput) profilePhotoInput.value = '';
+          syncModalPhotoPreview('');
+        });
+      }
+
+      const saveProfileBtn = document.getElementById('save-profile-btn');
+
+      function saveCustomerProfile() {
+        const newName = profileNameInput ? profileNameInput.value.trim() : '';
+        const newPhone = profilePhoneInput ? profilePhoneInput.value.replace(/\D/g, '').slice(-10) : '';
+        const newAddress = profileAddressInput ? profileAddressInput.value.trim() : '';
+
+        loggedCustomerName = newName || 'Customer';
+        loggedCustomerPhone = newPhone || loggedCustomerPhone;
+        loggedCustomerAddress = newAddress;
+        loggedCustomerPhoto = draftProfilePhoto || '';
+
+        const profileRecord = {
+          name: loggedCustomerName,
+          phone: loggedCustomerPhone,
+          address: loggedCustomerAddress,
+          photo: loggedCustomerPhoto,
+          updatedAt: new Date().toISOString()
+        };
+
+        function writeProfileStorage() {
+          if (loggedCustomerPhone) {
+            localStorage.setItem('pdc_profile_' + loggedCustomerPhone, JSON.stringify(profileRecord));
+            const accountsRaw = localStorage.getItem('pdc_customer_accounts');
+            const accounts = accountsRaw ? JSON.parse(accountsRaw) : {};
+            accounts[loggedCustomerPhone] = profileRecord;
+            localStorage.setItem('pdc_customer_accounts', JSON.stringify(accounts));
+          }
+          const rawSession = localStorage.getItem('pdc_customer_session');
+          const parsedSession = rawSession ? JSON.parse(rawSession) : {};
+          const nextSession = Object.assign({}, parsedSession || {}, {
+            name: loggedCustomerName,
+            phone: loggedCustomerPhone,
+            address: loggedCustomerAddress,
+            photo: loggedCustomerPhoto
+          });
+          localStorage.setItem('pdc_customer_session', JSON.stringify(nextSession));
+          localStorage.setItem('pdc_login_name', loggedCustomerName);
+          localStorage.setItem('pdc_login_phone', loggedCustomerPhone);
+          localStorage.setItem('pdc_login_address', loggedCustomerAddress);
+          localStorage.setItem('pdc_login_photo', loggedCustomerPhoto);
+        }
+
+        function trimOrderFileData(storageKey) {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return;
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            const light = arr.map(function (ord) {
+              return Object.assign({}, ord, {
+                services: (ord.services || []).map(function (s) {
+                  return Object.assign({}, s, { fileData: [] });
+                })
+              });
+            });
+            localStorage.setItem(storageKey, JSON.stringify(light));
+          }
+        }
+
+        try {
+          writeProfileStorage();
+        } catch (_) {
+          try {
+            trimOrderFileData('pdc_customer_order_history');
+            trimOrderFileData('pdc_online_orders');
+            writeProfileStorage();
+          } catch (_) {}
+        }
+
+        // Sync updated name, photo, and address to existing PDC orders for this phone
+        if (loggedCustomerPhone) {
+          ['pdc_online_orders', 'pdc_customer_order_history'].forEach(function (key) {
+            try {
+              const raw = localStorage.getItem(key);
+              const list = raw ? JSON.parse(raw) : null;
+              if (Array.isArray(list)) {
+                let changed = false;
+                const updated = list.map(function (ord) {
+                  const ordDigits = String(ord.phone || '').replace(/\D/g, '').slice(-10);
+                  if (ordDigits === loggedCustomerPhone) {
+                    changed = true;
+                    return Object.assign({}, ord, {
+                      customer: loggedCustomerName,
+                      address: loggedCustomerAddress,
+                      photo: loggedCustomerPhoto
+                    });
+                  }
+                  return ord;
+                });
+                if (changed) {
+                  localStorage.setItem(key, JSON.stringify(updated));
+                }
+              }
+            } catch (_) {}
+          });
+        }
+
+        try {
+          sessionStorage.setItem('pdc_login_name', loggedCustomerName);
+          sessionStorage.setItem('pdc_login_phone', loggedCustomerPhone);
+          sessionStorage.setItem('pdc_login_address', loggedCustomerAddress);
+          sessionStorage.setItem('pdc_login_photo', loggedCustomerPhoto);
+        } catch (_) {}
+
+        syncCustomerBadge();
+        if (profileSaveFeedback) profileSaveFeedback.hidden = false;
+        setTimeout(closeProfileModal, 550);
+      }
+
+      if (saveProfileBtn) {
+        saveProfileBtn.addEventListener('click', saveCustomerProfile);
+      }
+      if (profileEditForm) {
+        profileEditForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          saveCustomerProfile();
+        });
+      }
+
+      loadCustomerProfile();
+
+      function getCustomerOrders() {
+        let hist = [];
+        try {
+          const histRaw = localStorage.getItem('pdc_customer_order_history');
+          const parsedHist = histRaw ? JSON.parse(histRaw) : [];
+          if (Array.isArray(parsedHist)) hist = parsedHist;
+
+          // Also include any orders in pdc_online_orders for this customer not yet in hist
+          const onlineRaw = localStorage.getItem('pdc_online_orders');
+          const parsedOnline = onlineRaw ? JSON.parse(onlineRaw) : [];
+          if (Array.isArray(parsedOnline)) {
+            parsedOnline.forEach(function (o) {
+              if (!hist.some(function (h) { return h.id === o.id; })) {
+                hist.push(o);
+              }
+            });
+          }
+        } catch (_) {}
+        if (loggedCustomerPhone) {
+          const normalizedTarget = loggedCustomerPhone.replace(/\D/g, '').slice(-10);
+          return hist.filter(function (o) {
+            const orderDigits = String(o.phone || '').replace(/\D/g, '').slice(-10);
+            return orderDigits === normalizedTarget;
+          });
+        }
+        return [];
+      }
+
+      function renderCustomerOrders() {
+        const myOrders = getCustomerOrders();
+        if (orderHistoryCount) orderHistoryCount.textContent = String(myOrders.length);
+        if (!customerOrdersList) return;
+        if (!myOrders.length) {
+          customerOrdersList.innerHTML =
+            '<div class="col-span-full glass-panel rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">' +
+              '<span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">receipt_long</span>' +
+              '<p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No orders yet</p>' +
+              '<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Raise a service request and complete UPI payment to see your order history here.</p>' +
+            '</div>';
+          return;
+        }
+        customerOrdersList.innerHTML = myOrders.map(function (o) {
+          const svcs = Array.isArray(o.services) ? o.services : [];
+          const isCompleted = o.status === 'Completed';
+          const statusClass = isCompleted
+            ? 'bg-surface-container-lowest border-success/50 text-success'
+            : 'bg-primary-container border-primary-partner text-on-primary-container';
+          const statusLabel = isCompleted ? 'Completed' : 'Processing';
+          const svcsHtml = svcs.map(function (s) {
+            const files = Array.isArray(s.files) && s.files.length
+              ? '<span class="font-body text-body-sm text-on-secondary-container">Files: ' + s.files.join(', ') + '</span>'
+              : '';
+            return (
+              '<li class="flex flex-col">' +
+                '<span class="font-body text-body-sm text-on-surface font-semibold">• ' + s.name + ' × ' + s.qty + '</span>' +
+                files +
+              '</li>'
+            );
+          }).join('');
+          const noteHtml = o.note
+            ? '<p class="font-body text-body-sm text-on-surface-variant italic">Note: ' + o.note + '</p>'
+            : '';
+          const utrHtml = o.utr
+            ? '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">UTR: ' + o.utr + '</span>'
+            : '';
+
+          return (
+            '<article class="glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">' +
+              '<div class="flex items-start justify-between gap-gutter-sm">' +
+                '<div class="flex flex-col">' +
+                  '<span class="font-mono text-mono-md text-on-surface tabular-nums">#' + o.id + '</span>' +
+                  '<span class="font-body text-body-sm text-on-surface-variant">' + (o.paymentTime || '') + '</span>' +
+                '</div>' +
+                '<span class="px-gutter-sm py-0.5 rounded-full border font-label text-label-sm ' + statusClass + '">' + statusLabel + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col gap-gutter-xs py-gutter-xs border-y border-outline-variant/60">' +
+                '<ul class="flex flex-col gap-1.5">' + svcsHtml + '</ul>' +
+                noteHtml +
+              '</div>' +
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                utrHtml +
+                '<span class="font-mono text-mono-md text-on-primary-container tabular-nums">₹' + Number(o.amount || 0).toFixed(2) + '</span>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function escCustomHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      const CUSTOM_REQ_KEY = 'pdc_custom_service_requests';
+
+      function getCustomRequests() {
+        try {
+          const raw = localStorage.getItem(CUSTOM_REQ_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveCustomRequests(list) {
+        try {
+          localStorage.setItem(CUSTOM_REQ_KEY, JSON.stringify(list));
+        } catch (_) {}
+      }
+
+      function getMyCustomRequests() {
+        const all = getCustomRequests();
+        if (!loggedCustomerPhone) return all;
+        return all.filter(function (r) {
+          return !r.customerPhone || r.customerPhone === loggedCustomerPhone;
+        });
+      }
+
+      function renderCustomRequests() {
+        const mine = getMyCustomRequests();
+        if (customServiceCount) {
+          customServiceCount.textContent = String(mine.length);
+        }
+        if (!customReqList) return;
+        if (!mine.length) {
+          customReqList.innerHTML =
+            '<div class="md:col-span-2 glass-panel rounded-xl p-gutter-lg text-center flex flex-col items-center gap-gutter-xs">' +
+              '<span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">support_agent</span>' +
+              '<p class="font-title text-title-md text-on-surface">No custom service requests yet</p>' +
+              '<p class="font-body text-body-sm text-on-surface-variant">Write any service name above to ask PDC staff for the price.</p>' +
+            '</div>';
+          return;
+        }
+        customReqList.innerHTML = mine.map(function (r) {
+          const isReplied = r.status === 'replied';
+          const isPaid = r.status === 'paid';
+          const badgeClass = isPaid
+            ? 'bg-secondary-container border-outline-variant text-on-secondary-container'
+            : isReplied
+              ? 'bg-primary-container border-primary-partner text-on-primary-container'
+              : 'bg-surface-container-lowest border-outline-variant text-on-surface-variant';
+          const badgeText = isPaid ? 'Ordered & Paid' : isReplied ? 'Price Replied' : 'Waiting for PDC Reply';
+          const noteHtml = r.note
+            ? '<p class="font-body text-body-sm text-on-surface-variant">Your note: ' + escCustomHtml(r.note) + '</p>'
+            : '';
+          let replyBlock = '';
+          if (isReplied || isPaid) {
+            const hasPrice = Number(r.quotedPrice || 0) > 0;
+            const quoted = Number(r.quotedPrice || 0).toFixed(2);
+            const payBtnHtml = isReplied && hasPrice
+              ? '<button type="button" data-pay-custom-req="' + escCustomHtml(r.id) + '" class="btn-3d btn-3d-emerald btn-primary-glow inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded-md text-on-primary font-label text-label-sm hover:opacity-95">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">payments</span>' +
+                  '<span>Pay ₹' + quoted + ' &amp; Order</span>' +
+                '</button>'
+              : isPaid
+                ? '<span class="inline-flex items-center gap-1 font-label text-label-sm text-success"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>Order Sent to PDC</span>'
+                : '';
+            const priceTagHtml = hasPrice
+              ? '<span class="font-mono text-mono-md text-on-primary-container tabular-nums">₹' + quoted + '</span>'
+              : '<span class="font-label text-label-sm text-on-surface-variant">Message</span>';
+            replyBlock =
+              '<div class="rounded-lg bg-surface-container-lowest border border-primary-partner/40 p-gutter-sm flex flex-col gap-gutter-xs">' +
+                '<div class="flex items-center justify-between gap-gutter-xs">' +
+                  '<span class="font-label text-label-sm text-primary-partner">PDC Staff Reply</span>' +
+                  priceTagHtml +
+                '</div>' +
+                '<p class="font-body text-body-sm text-on-surface">' + escCustomHtml(r.pdcReply || 'Price quoted by PDC staff.') + '</p>' +
+                (payBtnHtml ? '<div class="pt-1 flex justify-end">' + payBtnHtml + '</div>' : '') +
+              '</div>';
+          } else {
+            replyBlock =
+              '<div class="rounded-lg bg-surface-container-lowest border border-outline-variant/70 p-gutter-sm flex items-center gap-gutter-xs text-on-surface-variant">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">hourglass_top</span>' +
+                '<span class="font-body text-body-sm">Sent to PDC Online Order desk. You will see the price &amp; reply here.</span>' +
+              '</div>';
+          }
+          return (
+            '<article class="glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">' +
+              '<div class="flex items-start justify-between gap-gutter-sm">' +
+                '<div class="flex flex-col min-w-0">' +
+                  '<h3 class="font-title text-title-md text-on-surface truncate">' + escCustomHtml(r.serviceName) + '</h3>' +
+                  '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">' + escCustomHtml(r.createdAt || '') + '</span>' +
+                '</div>' +
+                '<span class="px-gutter-sm py-0.5 rounded-full border font-label text-label-sm shrink-0 ' + badgeClass + '">' + badgeText + '</span>' +
+              '</div>' +
+              noteHtml +
+              replyBlock +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      if (customReqForm) {
+        customReqForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const serviceName = customReqName ? customReqName.value.trim() : '';
+          const note = customReqNote ? customReqNote.value.trim() : '';
+          if (!serviceName) {
+            if (customReqFeedback) {
+              customReqFeedback.textContent = 'Please enter the service name first.';
+              customReqFeedback.className = 'font-body text-body-sm text-error';
+              customReqFeedback.hidden = false;
+            }
+            if (customReqName) customReqName.focus();
+            return;
+          }
+          const now = new Date();
+          const timeLabel = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          const req = {
+            id: 'CREQ-' + Math.floor(10000 + Math.random() * 90000),
+            customerName: loggedCustomerName || 'Customer',
+            customerPhone: loggedCustomerPhone || '',
+            serviceName: serviceName,
+            note: note,
+            status: 'pending',
+            quotedPrice: null,
+            pdcReply: '',
+            createdAt: timeLabel,
+            repliedAt: ''
+          };
+          const list = getCustomRequests();
+          list.unshift(req);
+          saveCustomRequests(list);
+          if (customReqName) customReqName.value = '';
+          if (customReqNote) customReqNote.value = '';
+          if (customReqFeedback) {
+            customReqFeedback.textContent = 'Request sent to PDC Online Order desk. Check back here for the price reply.';
+            customReqFeedback.className = 'font-body text-body-sm text-success';
+            customReqFeedback.hidden = false;
+          }
+          renderCustomRequests();
+        });
+      }
+
+      function payCustomRequestById(reqId) {
+        const list = getCustomRequests();
+        const req = list.find(function (r) { return r.id === reqId; });
+        if (!req || !req.quotedPrice || Number(req.quotedPrice) <= 0) return;
+        const payload = JSON.stringify({
+          items: [
+            {
+              id: 'custom-' + req.id,
+              name: req.serviceName + ' (Custom Online Service)',
+              price: Number(req.quotedPrice),
+              qty: 1,
+              files: [],
+              fileData: [],
+              message: req.pdcReply || req.note || ''
+            }
+          ],
+          note: req.note || ('PDC Quoted Reply: ' + (req.pdcReply || ''))
+        });
+        req.status = 'paid';
+        saveCustomRequests(list);
+        renderCustomRequests();
+        renderNotifications();
+        try {
+          sessionStorage.setItem('pdc_customer_request', payload);
+        } catch (_) {}
+        try {
+          localStorage.setItem('pdc_customer_request_backup', payload);
+        } catch (_) {}
+        const payNav = document.getElementById('customer-payment-nav-link');
+        if (payNav) payNav.click();
+      }
+
+      if (customReqList) {
+        customReqList.addEventListener('click', function (e) {
+          const payBtn = e.target.closest('[data-pay-custom-req]');
+          if (!payBtn) return;
+          payCustomRequestById(payBtn.getAttribute('data-pay-custom-req'));
+        });
+      }
+
+      const NOTIF_KEY = 'pdc_customer_notifications';
+      const NOTIF_READ_KEY = 'pdc_customer_notifications_read';
+
+      function getReadNotifIds() {
+        try {
+          const raw = localStorage.getItem(NOTIF_READ_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function markNotifIdsRead(ids) {
+        try {
+          const existing = getReadNotifIds();
+          ids.forEach(function (id) {
+            if (id && existing.indexOf(id) === -1) existing.push(id);
+          });
+          localStorage.setItem(NOTIF_READ_KEY, JSON.stringify(existing));
+        } catch (_) {}
+      }
+
+      function getStoredNotifications() {
+        try {
+          const raw = localStorage.getItem(NOTIF_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveStoredNotifications(list) {
+        try {
+          localStorage.setItem(NOTIF_KEY, JSON.stringify(list));
+        } catch (_) {}
+      }
+
+      function getCustomerNotifications() {
+        const stored = getStoredNotifications();
+        const readIds = getReadNotifIds();
+        const myNotifs = loggedCustomerPhone
+          ? stored.filter(function (n) {
+              const p = String(n.customerPhone || '').replace(/\D/g, '').slice(-10);
+              return !p || p === loggedCustomerPhone;
+            })
+          : stored.slice();
+
+        const completedOrders = getCustomerOrders().filter(function (o) {
+          return o.status === 'Completed';
+        });
+        completedOrders.forEach(function (o) {
+          const exists = myNotifs.some(function (n) { return n.orderId === o.id; });
+          if (!exists) {
+            const svcs = Array.isArray(o.services)
+              ? o.services.map(function (s) { return s.name + ' × ' + s.qty; })
+              : [];
+            myNotifs.push({
+              id: 'NOTIF-' + o.id,
+              orderId: o.id,
+              customerName: o.customer || loggedCustomerName || 'Customer',
+              customerPhone: loggedCustomerPhone || '',
+              services: svcs,
+              amount: Number(o.amount || 0),
+              message: 'Your order #' + o.id + ' is done by PDC staff and ready.',
+              doneAt: o.paymentTime || '',
+              read: false,
+              derivedFromHistory: true
+            });
+          }
+        });
+        const repliedCustom = getMyCustomRequests().filter(function (r) {
+          return r.status === 'replied' || r.status === 'paid';
+        });
+        repliedCustom.forEach(function (r) {
+          const notifId = 'CREQ-NOTIF-' + r.id;
+          const exists = myNotifs.some(function (n) { return n.id === notifId || n.reqId === r.id; });
+          if (!exists) {
+            myNotifs.push({
+              id: notifId,
+              type: 'custom-reply',
+              reqId: r.id,
+              orderId: r.id,
+              serviceName: r.serviceName,
+              customerName: r.customerName || loggedCustomerName || 'Customer',
+              customerPhone: loggedCustomerPhone || '',
+              services: [r.serviceName + ' (Custom Online Service)'],
+              amount: Number(r.quotedPrice || 0),
+              message: r.pdcReply || ('Service charge is ₹' + Number(r.quotedPrice || 0).toFixed(2) + '.'),
+              doneAt: r.repliedAt || r.createdAt || '',
+              read: r.status === 'paid',
+              derivedFromHistory: true
+            });
+          }
+        });
+        return myNotifs.map(function (n) {
+          if (readIds.indexOf(n.id) !== -1) {
+            return Object.assign({}, n, { read: true });
+          }
+          return n;
+        });
+      }
+
+      const NOTIF_SOUND_KEY = 'pdc_notif_sound_enabled';
+      const notifSoundToggleBtn = document.getElementById('notif-sound-toggle-btn');
+      const notifSoundIcon = document.getElementById('notif-sound-icon');
+      const notifSoundLabel = document.getElementById('notif-sound-label');
+      let notifAudioCtx = null;
+      let hasInitializedNotifs = false;
+      let knownUnreadNotifKeys = {};
+
+      function isNotifSoundEnabled() {
+        try {
+          return localStorage.getItem(NOTIF_SOUND_KEY) !== '0';
+        } catch (_) {
+          return true;
+        }
+      }
+
+      function syncNotifSoundUI() {
+        const enabled = isNotifSoundEnabled();
+        if (notifSoundToggleBtn) notifSoundToggleBtn.setAttribute('aria-pressed', String(enabled));
+        if (notifSoundIcon) {
+          notifSoundIcon.textContent = enabled ? 'volume_up' : 'volume_off';
+          notifSoundIcon.className = enabled
+            ? 'material-symbols-outlined text-[15px] text-primary-partner'
+            : 'material-symbols-outlined text-[15px] text-on-surface-variant';
+        }
+        if (notifSoundLabel) notifSoundLabel.textContent = enabled ? 'Sound On' : 'Muted';
+      }
+
+      function ensureNotifAudioCtx() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!notifAudioCtx) notifAudioCtx = new AudioCtx();
+          if (notifAudioCtx.state === 'suspended') {
+            notifAudioCtx.resume().catch(function () {});
+          }
+          return notifAudioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playNotificationSound() {
+        if (!isNotifSoundEnabled()) return;
+        const ctx = ensureNotifAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          [880, 1174.66].forEach(function (freq, idx) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const start = now + idx * 0.11;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.26);
+          });
+        } catch (_) {}
+      }
+
+      ['pointerdown', 'keydown'].forEach(function (evtName) {
+        window.addEventListener(evtName, function () {
+          ensureNotifAudioCtx();
+        }, { once: true, passive: true });
+      });
+
+      if (notifSoundToggleBtn) {
+        notifSoundToggleBtn.addEventListener('click', function () {
+          const next = !isNotifSoundEnabled();
+          try {
+            localStorage.setItem(NOTIF_SOUND_KEY, next ? '1' : '0');
+          } catch (_) {}
+          syncNotifSoundUI();
+          if (next) playNotificationSound();
+        });
+      }
+      syncNotifSoundUI();
+
+      function renderNotifications() {
+        const list = getCustomerNotifications();
+        const customList = getCustomRequests();
+        const unreadCount = list.filter(function (n) { return !n.read; }).length;
+        const nextUnreadKeys = {};
+        let hasNewUnread = false;
+        list.forEach(function (n) {
+          if (!n.read) {
+            const k = String(n.id) + '|' + String(n.doneAt || '') + '|' + String(n.message || '');
+            nextUnreadKeys[k] = true;
+            if (hasInitializedNotifs && !knownUnreadNotifKeys[k]) {
+              hasNewUnread = true;
+            }
+          }
+        });
+        knownUnreadNotifKeys = nextUnreadKeys;
+        if (!hasInitializedNotifs) {
+          hasInitializedNotifs = true;
+        } else if (hasNewUnread) {
+          playNotificationSound();
+        }
+        if (notificationsCount) {
+          notificationsCount.textContent = String(unreadCount > 0 ? unreadCount : list.length);
+        }
+        if (markAllNotifReadBtn) {
+          markAllNotifReadBtn.hidden = unreadCount === 0;
+        }
+        if (!notificationsList) return;
+        if (!list.length) {
+          notificationsList.innerHTML =
+            '<div class="col-span-full glass-panel rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">' +
+              '<span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">notifications_none</span>' +
+              '<p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No notifications yet</p>' +
+              '<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">When PDC staff marks your order Done or replies to a Custom Online Service, you will get a notification here.</p>' +
+            '</div>';
+          return;
+        }
+        notificationsList.innerHTML = list.map(function (n) {
+          const isUnread = !n.read;
+          const isCustomReply = n.type === 'custom-reply';
+          const linkedReq = isCustomReply
+            ? customList.find(function (r) { return r.id === (n.reqId || n.orderId); })
+            : null;
+          const canPayDirect = Boolean(
+            isCustomReply &&
+            Number(n.amount || 0) > 0 &&
+            (!linkedReq || linkedReq.status === 'replied')
+          );
+          const badgeClass = isUnread
+            ? 'bg-primary-container border-primary-partner text-on-primary-container'
+            : 'bg-surface-container-lowest border-success/50 text-success';
+          const badgeText = isUnread ? (isCustomReply ? 'PDC Reply' : 'New') : (isCustomReply ? 'Replied' : 'Done');
+          const iconName = isCustomReply ? 'support_agent' : 'task_alt';
+          const iconBoxClass = isCustomReply
+            ? 'w-9 h-9 rounded-lg bg-primary-container border border-primary-partner text-on-primary-container flex items-center justify-center shrink-0'
+            : 'w-9 h-9 rounded-lg bg-surface-container-lowest border border-success/50 text-success flex items-center justify-center shrink-0';
+          const titleText = isCustomReply
+            ? 'Reply: ' + (n.serviceName || 'Custom Online Service')
+            : 'Order #' + n.orderId + ' Done';
+          const svcsList = Array.isArray(n.services) && n.services.length
+            ? '<p class="font-body text-body-sm text-on-secondary-container">' + escCustomHtml(n.services.join(', ')) + '</p>'
+            : '';
+          const msgPrefix = isCustomReply
+            ? '<span class="font-label text-label-sm text-primary-partner">PDC Staff Reply: </span>'
+            : '';
+          const amtText = Number(n.amount || 0) > 0 ? '₹' + Number(n.amount).toFixed(2) : '';
+          const markReadBtn = isUnread
+            ? '<button type="button" data-mark-notif-read="' + escCustomHtml(n.id) + '" class="px-gutter-sm py-1 rounded border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high font-label text-label-sm">Mark Read</button>'
+            : '';
+          const payDirectBtn = canPayDirect
+            ? '<button type="button" data-notif-pay-custom="' + escCustomHtml(n.reqId || n.orderId) + '" class="btn-3d btn-3d-emerald px-gutter-sm py-1 rounded text-on-primary font-label text-label-sm hover:opacity-95">Pay ₹' + Number(n.amount).toFixed(2) + '</button>'
+            : '';
+          const actionBtn = isCustomReply
+            ? '<button type="button" data-view-custom-reply="1" class="px-gutter-sm py-1 rounded bg-primary-container border border-primary-partner text-on-primary-container font-label text-label-sm hover:opacity-95">View Request</button>'
+            : '<button type="button" data-view-notif-order="1" class="px-gutter-sm py-1 rounded bg-primary-container border border-primary-partner text-on-primary-container font-label text-label-sm hover:opacity-95">View Order</button>';
+          return (
+            '<article class="glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">' +
+              '<div class="flex items-start justify-between gap-gutter-sm">' +
+                '<div class="flex items-center gap-gutter-sm min-w-0">' +
+                  '<div class="' + iconBoxClass + '">' +
+                    '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + iconName + '</span>' +
+                  '</div>' +
+                  '<div class="flex flex-col min-w-0">' +
+                    '<span class="font-title text-title-md text-on-surface truncate">' + escCustomHtml(titleText) + '</span>' +
+                    '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">' + escCustomHtml(n.doneAt || '') + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="px-gutter-sm py-0.5 rounded-full border font-label text-label-sm shrink-0 ' + badgeClass + '">' + badgeText + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col gap-1 py-gutter-xs border-y border-outline-variant/60">' +
+                '<p class="font-body text-body-sm text-on-surface">' + msgPrefix + escCustomHtml(n.message || 'Your order request is completed by PDC staff.') + '</p>' +
+                svcsList +
+              '</div>' +
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<span class="font-mono text-mono-md text-on-primary-container tabular-nums">' + amtText + '</span>' +
+                '<div class="flex flex-wrap items-center justify-end gap-gutter-xs">' +
+                  markReadBtn +
+                  payDirectBtn +
+                  actionBtn +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      if (notificationsList) {
+        notificationsList.addEventListener('click', function (e) {
+          const readBtn = e.target.closest('[data-mark-notif-read]');
+          const payCustomBtn = e.target.closest('[data-notif-pay-custom]');
+          const viewBtn = e.target.closest('[data-view-notif-order]');
+          const viewCustomBtn = e.target.closest('[data-view-custom-reply]');
+          if (readBtn) {
+            const nid = readBtn.getAttribute('data-mark-notif-read');
+            const stored = getStoredNotifications();
+            stored.forEach(function (n) {
+              if (n.id === nid) n.read = true;
+            });
+            saveStoredNotifications(stored);
+            markNotifIdsRead([nid]);
+            renderNotifications();
+          } else if (payCustomBtn) {
+            payCustomRequestById(payCustomBtn.getAttribute('data-notif-pay-custom'));
+          } else if (viewCustomBtn) {
+            setCustomerTab('custom');
+          } else if (viewBtn) {
+            setCustomerTab('orders');
+          }
+        });
+      }
+
+      if (markAllNotifReadBtn) {
+        markAllNotifReadBtn.addEventListener('click', function () {
+          const stored = getStoredNotifications();
+          stored.forEach(function (n) {
+            const p = String(n.customerPhone || '').replace(/\D/g, '').slice(-10);
+            if (!loggedCustomerPhone || !p || p === loggedCustomerPhone) {
+              n.read = true;
+            }
+          });
+          saveStoredNotifications(stored);
+          const allIds = getCustomerNotifications().map(function (n) { return n.id; });
+          markNotifIdsRead(allIds);
+          renderNotifications();
+        });
+      }
+
+      function setCustomerTab(tab) {
+        const isOrders = tab === 'orders';
+        const isCustom = tab === 'custom';
+        const isNotifications = tab === 'notifications';
+        const isServices = !isOrders && !isCustom && !isNotifications;
+        if (servicesSection) servicesSection.hidden = !isServices;
+        if (customerOrdersSection) customerOrdersSection.hidden = !isOrders;
+        if (customServiceSection) customServiceSection.hidden = !isCustom;
+        if (notificationsSection) notificationsSection.hidden = !isNotifications;
+        if (servicesOnlyBtn) {
+          servicesOnlyBtn.setAttribute('aria-pressed', String(isServices));
+          servicesOnlyBtn.className = isServices ? activeNavClass : inactiveNavClass;
+        }
+        if (orderHistoryBtn) {
+          orderHistoryBtn.setAttribute('aria-pressed', String(isOrders));
+          orderHistoryBtn.className = isOrders ? activeNavClass : inactiveNavClass;
+        }
+        if (customServiceBtn) {
+          customServiceBtn.setAttribute('aria-pressed', String(isCustom));
+          customServiceBtn.className = isCustom ? activeNavClass : inactiveNavClass;
+        }
+        if (notificationsBtn) {
+          notificationsBtn.setAttribute('aria-pressed', String(isNotifications));
+          notificationsBtn.className = isNotifications ? activeNavClass : inactiveNavClass;
+        }
+        if (isOrders) renderCustomerOrders();
+        if (isCustom) renderCustomRequests();
+        if (isNotifications) renderNotifications();
+      }
+
+      if (servicesOnlyBtn) {
+        servicesOnlyBtn.addEventListener('click', function () {
+          activeCategory = 'all';
+          searchTerm = '';
+          searchInput.value = '';
+          setCustomerTab('services');
+          renderServices();
+        });
+      }
+      if (orderHistoryBtn) {
+        orderHistoryBtn.addEventListener('click', function () {
+          setCustomerTab('orders');
+        });
+      }
+      if (customServiceBtn) {
+        customServiceBtn.addEventListener('click', function () {
+          setCustomerTab('custom');
+        });
+      }
+      if (notificationsBtn) {
+        notificationsBtn.addEventListener('click', function () {
+          setCustomerTab('notifications');
+        });
+      }
+
+      searchInput.addEventListener('input', function () {
+        searchTerm = searchInput.value;
+        renderServices();
+      });
+
+      const logoutBtn = document.getElementById('customer-logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          try {
+            localStorage.removeItem('pdc_customer_session');
+            localStorage.removeItem('pdc_login_role');
+            localStorage.removeItem('pdc_login_name');
+            localStorage.removeItem('pdc_login_phone');
+            localStorage.removeItem('pdc_login_address');
+            localStorage.removeItem('pdc_login_photo');
+            localStorage.removeItem('pdc_customer_request_backup');
+            localStorage.setItem('pdc_customer_logged_out', '1');
+            sessionStorage.removeItem('pdc_login_role');
+            sessionStorage.removeItem('pdc_login_name');
+            sessionStorage.removeItem('pdc_login_phone');
+            sessionStorage.removeItem('pdc_login_address');
+            sessionStorage.removeItem('pdc_login_photo');
+            sessionStorage.removeItem('pdc_customer_request');
+            sessionStorage.removeItem('pdc_customer_active_tab');
+          } catch (_) {}
+        });
+      }
+
+      const shopBadge = document.getElementById('shop-status-badge');
+      const shopDot = document.getElementById('shop-status-dot');
+      const shopText = document.getElementById('shop-status-text');
+      function renderShopStatus(status) {
+        const isClosed = status === 'closed';
+        if (shopBadge) {
+          shopBadge.className = isClosed
+            ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-error/50 text-error font-label text-label-sm'
+            : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-success/50 text-success font-label text-label-sm';
+        }
+        if (shopDot) {
+          shopDot.className = isClosed
+            ? 'w-2 h-2 rounded-full bg-error'
+            : 'w-2 h-2 rounded-full bg-success';
+        }
+        if (shopText) {
+          shopText.textContent = isClosed ? 'Shop Close' : 'Shop Open';
+        }
+      }
+      function syncShopStatusFromStorage() {
+        let status = 'open';
+        try {
+          const savedShopStatus = localStorage.getItem('pdc_shop_status');
+          if (savedShopStatus === 'closed' || savedShopStatus === 'open') {
+            status = savedShopStatus;
+          }
+        } catch (_) {}
+        renderShopStatus(status);
+      }
+      syncShopStatusFromStorage();
+      window.addEventListener('storage', function (e) {
+        if (e.key === 'pdc_shop_status') {
+          syncShopStatusFromStorage();
+        } else if (e.key === CUSTOM_REQ_KEY) {
+          renderCustomRequests();
+          renderNotifications();
+        } else if (e.key === NOTIF_KEY || e.key === NOTIF_READ_KEY || e.key === 'pdc_customer_order_history') {
+          renderCustomerOrders();
+          renderNotifications();
+        }
+      });
+      function refreshCustomerLiveSync() {
+        syncShopStatusFromStorage();
+        renderCustomerOrders();
+        renderCustomRequests();
+        renderNotifications();
+      }
+      window.addEventListener('focus', refreshCustomerLiveSync);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) refreshCustomerLiveSync();
+      });
+
+      renderServices();
+      updateFloatingSummary();
+      renderCustomerOrders();
+      renderCustomRequests();
+      renderNotifications();
+
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const wantedTab = urlParams.get('tab') || sessionStorage.getItem('pdc_customer_active_tab');
+        if (wantedTab === 'orders') {
+          sessionStorage.removeItem('pdc_customer_active_tab');
+          setCustomerTab('orders');
+        } else if (wantedTab === 'custom') {
+          sessionStorage.removeItem('pdc_customer_active_tab');
+          setCustomerTab('custom');
+        } else if (wantedTab === 'notifications') {
+          sessionStorage.removeItem('pdc_customer_active_tab');
+          setCustomerTab('notifications');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

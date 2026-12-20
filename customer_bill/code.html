@@ -1,0 +1,696 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Bill — PAIRA DOT COM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-partner': '#A855F7',
+        'primary-container': '#5B21B6',
+        'on-primary-container': '#EDE9FE',
+        'secondary': '#A1A1B5',
+        'on-secondary': '#07070F',
+        'secondary-container': '#241942',
+        'on-secondary-container': '#E9D5FF',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'background': '#07070F',
+        'on-background': '#FFFFFF',
+        'surface': '#07070F',
+        'surface-container-lowest': '#0B0B15',
+        'surface-container-low': '#0F0F1C',
+        'surface-container': '#141424',
+        'surface-container-high': '#1B1B2E',
+        'on-surface': '#FFFFFF',
+        'surface-variant': '#1E1A33',
+        'on-surface-variant': '#A1A1B5',
+        'outline': '#8A8AA6',
+        'outline-variant': '#3D2E6B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    html { scroll-behavior: smooth; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    main { animation: pageFadeIn 200ms cubic-bezier(0.2, 0, 0, 1); will-change: opacity, transform; }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; will-change: auto; } }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes breatheGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .ambient-violet-glow {
+      background:
+        radial-gradient(62% 52% at 50% 38%, rgba(124, 58, 237, 0.24) 0%, rgba(124, 58, 237, 0) 70%),
+        radial-gradient(40% 38% at 88% 88%, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0) 70%);
+      animation: breatheGlow 12s ease-in-out infinite;
+      will-change: opacity;
+      transform: translateZ(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-violet-glow { animation: none; opacity: 0.85; will-change: auto; }
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -8px rgba(124, 58, 237, 0.16);
+      transform: translateZ(0);
+    }
+    .glass-panel-active {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px -8px rgba(124, 58, 237, 0.26);
+      transform: translateZ(0);
+    }
+    .btn-primary-glow {
+      box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.45);
+    }
+    .btn-violet-gradient {
+      background: linear-gradient(90deg, #7C3AED 0%, #9333EA 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased relative overflow-x-hidden">
+  <!-- Ambient Breathing Violet Glow -->
+  <div aria-hidden="true" class="ambient-violet-glow fixed inset-0 pointer-events-none z-0"></div>
+
+  <div class="min-h-[1024px] flex flex-col relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-20 glass-panel rounded-none border-x-0 border-t-0 px-page-margin py-gutter-sm">
+      <div class="w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../create-bill/CreateCustomerBill.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to Services</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-on-surface leading-tight" data-design-text-token="headline-md">Customer Bill</h1>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PAIRA DOT COM • Counter 01</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-primary-container tabular-nums" data-design-text-token="mono-sm">#INV-2049</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Customer Bill Workspace -->
+    <main class="flex-1 w-full w-full mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left Column: Customer Info, Editable Itemized Lines & Discount -->
+      <section aria-label="Bill items and customer details" class="lg:col-span-7 glass-panel-active rounded-xl overflow-hidden flex flex-col">
+        <header class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Order Items</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-primary-container tabular-nums" data-design-text-token="mono-sm">#INV-2049</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">16 Dec 2026 • 10:55 PM</span>
+          </div>
+          <button id="clear-bill-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container hover:text-on-error-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_sweep</span>
+            <span data-design-text-token="label-lg">Clear</span>
+          </button>
+        </header>
+
+        <!-- Customer Info -->
+        <div class="px-gutter-md py-gutter-md border-b border-outline-variant">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Customer name or mobile (for WhatsApp bill)</span>
+            <input id="customer-input" type="text" value="Rahul Sharma • 98765 43210" placeholder="Walk-in customer or phone" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+          </label>
+        </div>
+
+        <!-- Itemized Bill Lines (typeable copy count) -->
+        <div id="bill-items" class="px-gutter-md py-gutter-sm divide-y divide-outline-variant">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Discount Presets -->
+        <div class="px-gutter-md py-gutter-md bg-surface-container-low border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Quick Discount</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" data-discount="0" class="discount-chip px-gutter-sm py-1 rounded-full border border-primary-partner bg-secondary-container text-on-secondary-container font-body text-body-sm">
+              <span data-design-text-token="body-sm">None</span>
+            </button>
+            <button type="button" data-discount="10" class="discount-chip px-gutter-sm py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-body text-body-sm">
+              <span data-design-text-token="body-sm">₹10 Off</span>
+            </button>
+            <button type="button" data-discount="20" class="discount-chip px-gutter-sm py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-body text-body-sm">
+              <span data-design-text-token="body-sm">₹20 Off</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Payment Method, Totals & Actions -->
+      <aside aria-label="Payment and bill total" class="lg:col-span-5 glass-panel rounded-xl overflow-hidden flex flex-col">
+        <!-- Payment Method Selector -->
+        <div class="px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Payment Method</span>
+            <span id="payment-status-badge" class="font-body text-body-sm text-on-primary-container" data-design-text-token="body-sm">UPI / QR Selected</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-xs" role="radiogroup" aria-label="Payment method">
+            <button type="button" data-payment="UPI / QR" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="true" class="payment-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded border border-primary-partner bg-secondary-container text-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-lg">UPI</span>
+            </button>
+            <button type="button" data-payment="Cash" data-component-id="chip-with-icon-unselected" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="payment-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-lg">Cash</span>
+            </button>
+            <button type="button" data-payment="Card" data-component-id="chip-with-icon-unselected" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="payment-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">credit_card</span>
+              <span data-design-text-token="label-lg">Card</span>
+            </button>
+            <button type="button" data-payment="Pay Later" data-component-id="chip-with-icon-unselected" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="payment-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-lg">Due</span>
+            </button>
+          </div>
+
+          <!-- UPI Direct Bill Amount QR -->
+          <div id="upi-qr-box" class="flex items-center justify-between gap-gutter-md p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-16 h-16 rounded-sm bg-on-surface p-1.5 shrink-0 flex items-center justify-center" aria-label="UPI QR code for bill amount">
+                <svg viewBox="0 0 21 21" class="w-full h-full" fill="#07070F" aria-hidden="true">
+                  <path d="M0,0h7v7h-7z M1,1v5h5v-5z M2,2h3v3h-3z M14,0h7v7h-7z M15,1v5h5v-5z M16,2h3v3h-3z M0,14h7v7h-7z M1,15v5h5v-5z M2,16h3v3h-3z"></path>
+                  <rect x="8" y="1" width="2" height="2"></rect>
+                  <rect x="11" y="2" width="2" height="1"></rect>
+                  <rect x="9" y="4" width="2" height="2"></rect>
+                  <rect x="8" y="7" width="3" height="2"></rect>
+                  <rect x="12" y="7" width="2" height="2"></rect>
+                  <rect x="1" y="9" width="2" height="2"></rect>
+                  <rect x="4" y="8" width="2" height="3"></rect>
+                  <rect x="8" y="10" width="2" height="2"></rect>
+                  <rect x="11" y="10" width="3" height="2"></rect>
+                  <rect x="15" y="9" width="2" height="2"></rect>
+                  <rect x="18" y="8" width="3" height="2"></rect>
+                  <rect x="16" y="12" width="2" height="2"></rect>
+                  <rect x="19" y="12" width="2" height="3"></rect>
+                  <rect x="9" y="14" width="2" height="2"></rect>
+                  <rect x="12" y="13" width="2" height="3"></rect>
+                  <rect x="15" y="15" width="3" height="2"></rect>
+                  <rect x="8" y="17" width="2" height="2"></rect>
+                  <rect x="11" y="18" width="2" height="3"></rect>
+                  <rect x="14" y="18" width="2" height="2"></rect>
+                  <rect x="17" y="18" width="4" height="3"></rect>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Scan &amp; Pay via UPI</span>
+                <span id="upi-qr-amount" class="font-mono text-mono-lg text-on-primary-container tabular-nums" data-design-text-token="mono-lg">₹190.00</span>
+                <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">PAIRA DOT COM • Auto-filled</span>
+              </div>
+            </div>
+            <a href="../upi-payment/UpiQrPayment.html" class="px-gutter-sm py-1.5 rounded border border-primary-partner bg-secondary-container text-on-secondary-container font-body text-body-sm hover:bg-surface-variant shrink-0">
+              <span data-design-text-token="body-sm">Full QR</span>
+            </a>
+          </div>
+
+          <!-- Cash Tender Helper -->
+          <div id="cash-tender-box" hidden class="flex flex-col gap-gutter-sm p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant">
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-gutter-xs" role="group" aria-label="Quick cash denominations">
+              <button type="button" data-cash-note="10" class="cash-note-btn px-1 py-1.5 rounded border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary-partner hover:bg-secondary-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">₹10</button>
+              <button type="button" data-cash-note="20" class="cash-note-btn px-1 py-1.5 rounded border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary-partner hover:bg-secondary-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">₹20</button>
+              <button type="button" data-cash-note="50" class="cash-note-btn px-1 py-1.5 rounded border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary-partner hover:bg-secondary-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">₹50</button>
+              <button type="button" data-cash-note="100" class="cash-note-btn px-1 py-1.5 rounded border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary-partner hover:bg-secondary-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">₹100</button>
+              <button type="button" data-cash-note="200" class="cash-note-btn px-1 py-1.5 rounded border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary-partner hover:bg-secondary-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">₹200</button>
+              <button type="button" data-cash-note="500" class="cash-note-btn px-1 py-1.5 rounded border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary-partner hover:bg-secondary-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change">₹500</button>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label class="flex items-center gap-gutter-xs">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cash (₹):</span>
+                <input id="cash-given" type="number" min="0" placeholder="500" class="w-24 rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-1 font-mono text-mono-sm text-on-surface tabular-nums">
+              </label>
+              <div class="flex items-center gap-gutter-xs">
+                <span id="cash-change-label" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Return:</span>
+                <span id="cash-change" class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">₹0.00</span>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+                <input id="cash-whatsapp-toggle" type="checkbox" checked class="rounded border-outline-variant bg-surface-container-low text-primary focus:ring-primary-partner">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Auto-send on WhatsApp</span>
+              </label>
+              <a href="../cash-payment/CashPayment.html" class="px-gutter-sm py-1 rounded border border-primary-partner bg-secondary-container text-on-secondary-container font-body text-body-sm hover:bg-surface-variant">
+                <span data-design-text-token="body-sm">Cash Screen</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Totals & Primary Print Action -->
+        <div class="px-gutter-md py-gutter-md bg-surface-container-low border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Subtotal (<span id="item-count">8</span> items)</span>
+            <span id="subtotal-amount" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹190.00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Discount</span>
+            <span id="discount-amount" class="font-mono text-mono-md text-on-primary-container tabular-nums" data-design-text-token="mono-md">-₹0.00</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-baseline justify-between">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Grand Total</span>
+            <span id="grand-total" class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">₹190.00</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+            <button id="save-draft-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="col-span-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm min-h-11 rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Hold</span>
+            </button>
+            <button id="print-bill-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="btn-primary-glow col-span-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-md btn-violet-gradient text-on-primary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-partner transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+              <span data-design-text-token="label-lg">Print &amp; Save Bill</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Thermal Receipt Print Preview Modal -->
+    <div id="receipt-modal" hidden class="fixed inset-0 z-50 bg-surface/80 backdrop-blur-sm flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+      <div class="w-full max-w-md rounded-xl glass-panel-active overflow-hidden flex flex-col">
+        <header class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+          <h3 id="receipt-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Receipt Preview</h3>
+          <button id="close-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="p-gutter-lg bg-surface-container-low flex flex-col gap-gutter-md">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm font-mono">
+            <div class="text-center border-b border-dashed border-outline-variant pb-gutter-sm">
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">PAIRA DOT COM</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Bill #INV-2049 • 16 Dec 2026</p>
+              <p id="receipt-customer" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Rahul Sharma • 98765 43210</p>
+            </div>
+
+            <div id="receipt-lines" class="flex flex-col gap-gutter-xs text-body-sm border-b border-dashed border-outline-variant pb-gutter-sm">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">TOTAL PAID</span>
+              <span id="receipt-total" class="font-mono text-mono-lg text-on-primary-container tabular-nums" data-design-text-token="mono-lg">₹190.00</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Payment Mode</span>
+              <span id="receipt-payment" class="px-gutter-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg" data-design-text-token="label-lg">UPI / QR</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Send Bill to Customer WhatsApp</span>
+            <div class="flex items-center gap-gutter-xs">
+              <input id="whatsapp-phone" type="tel" inputmode="numeric" value="98765 43210" placeholder="Customer WhatsApp number" class="flex-1 rounded border border-outline-variant bg-surface-container-low px-gutter-sm py-1.5 font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+              <button id="send-whatsapp-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded border border-primary-partner bg-secondary-container text-on-secondary-container font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">WhatsApp</span>
+              </button>
+            </div>
+            <span id="whatsapp-sent-status" hidden class="font-body text-body-sm text-success" data-design-text-token="body-sm">Bill sent to customer on WhatsApp!</span>
+          </div>
+
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button id="modal-edit-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg hover:bg-surface-container-high">
+              <span data-design-text-token="label-lg">Back to Edit</span>
+            </button>
+            <button id="modal-confirm-btn" type="button" class="btn-primary-glow inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md btn-violet-gradient text-on-primary font-label text-label-lg hover:opacity-95">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-lg">Confirm &amp; New Bill</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_ITEMS = [
+        { id: 'print-col-a4', name: 'Colour Print (A4)', price: 10, qty: 4 },
+        { id: 'lam-a4', name: 'A4 Lamination', price: 30, qty: 2 },
+        { id: 'passport-6', name: 'Passport Photo (6 Copies)', price: 40, qty: 1 },
+        { id: 'online-form', name: 'Online Form / Govt Portal', price: 50, qty: 1 }
+      ];
+
+      let billItems = DEFAULT_ITEMS.slice();
+      try {
+        const saved = localStorage.getItem('paira_bill_items');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) billItems = parsed;
+        }
+      } catch (e) {}
+
+      let discountAmount = 0;
+      let paymentMethod = 'UPI / QR';
+
+      const billItemsEl = document.getElementById('bill-items');
+      const subtotalEl = document.getElementById('subtotal-amount');
+      const discountEl = document.getElementById('discount-amount');
+      const grandTotalEl = document.getElementById('grand-total');
+      const itemCountEl = document.getElementById('item-count');
+      const cashTenderBox = document.getElementById('cash-tender-box');
+      const cashGivenInput = document.getElementById('cash-given');
+      const cashChangeEl = document.getElementById('cash-change');
+      const paymentBadge = document.getElementById('payment-status-badge');
+
+      function saveBill() {
+        try {
+          localStorage.setItem('paira_bill_items', JSON.stringify(billItems));
+        } catch (e) {}
+      }
+
+      function formatCurrency(val) {
+        return '₹' + Number(val).toFixed(2);
+      }
+
+      function formatPrice(val) {
+        return Number.isInteger(val) ? '₹' + val : '₹' + Number(val).toFixed(2);
+      }
+
+      function updateTotals() {
+        const subtotal = billItems.reduce(function (acc, item) { return acc + item.price * item.qty; }, 0);
+        const totalQty = billItems.reduce(function (acc, item) { return acc + item.qty; }, 0);
+        const appliedDiscount = Math.min(discountAmount, subtotal);
+        const grandTotal = Math.max(0, subtotal - appliedDiscount);
+
+        itemCountEl.textContent = totalQty;
+        subtotalEl.textContent = formatCurrency(subtotal);
+        discountEl.textContent = '-' + formatCurrency(appliedDiscount);
+        grandTotalEl.textContent = formatCurrency(grandTotal);
+
+        const upiQrAmountEl = document.getElementById('upi-qr-amount');
+        if (upiQrAmountEl) upiQrAmountEl.textContent = formatCurrency(grandTotal);
+
+        const cashChangeLabelEl = document.getElementById('cash-change-label');
+        const rawCash = cashGivenInput.value.trim();
+        if (rawCash === '') {
+          if (cashChangeLabelEl) cashChangeLabelEl.textContent = 'Return:';
+          cashChangeEl.textContent = '₹0.00';
+          cashChangeEl.className = 'font-mono text-mono-md text-success tabular-nums';
+        } else {
+          const cashGiven = Number(rawCash);
+          const diff = cashGiven - grandTotal;
+          if (diff < 0) {
+            if (cashChangeLabelEl) cashChangeLabelEl.textContent = 'Short:';
+            cashChangeEl.textContent = formatCurrency(Math.abs(diff));
+            cashChangeEl.className = 'font-mono text-mono-md text-error tabular-nums';
+          } else {
+            if (cashChangeLabelEl) cashChangeLabelEl.textContent = 'Return:';
+            cashChangeEl.textContent = formatCurrency(diff);
+            cashChangeEl.className = 'font-mono text-mono-md text-success tabular-nums';
+          }
+        }
+      }
+
+      function renderBill() {
+        if (billItems.length === 0) {
+          billItemsEl.innerHTML = '<div class="py-gutter-lg text-center"><p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">No items in bill. Go back to Services to add items.</p></div>';
+        } else {
+          billItemsEl.innerHTML = billItems.map(function (item, idx) {
+            const lineTotal = item.price * item.qty;
+            return (
+              '<div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">' +
+                '<div class="flex flex-col min-w-0 flex-1">' +
+                  '<span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">' + item.name + '</span>' +
+                  '<span data-unit-qty="' + idx + '" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + formatPrice(item.price) + ' × ' + item.qty + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-gutter-xs shrink-0">' +
+                  '<button type="button" data-dec="' + idx + '" aria-label="Decrease quantity" class="w-8 h-8 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container flex items-center justify-center">' +
+                    '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>' +
+                  '</button>' +
+                  '<input type="number" min="1" step="1" value="' + item.qty + '" data-qty-input="' + idx + '" aria-label="Copy count for ' + item.name + '" class="w-14 rounded border border-outline-variant bg-surface-container-lowest px-1 py-1 text-center font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">' +
+                  '<button type="button" data-inc="' + idx + '" aria-label="Increase quantity" class="w-8 h-8 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container flex items-center justify-center">' +
+                    '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>' +
+                  '</button>' +
+                '</div>' +
+                '<div class="flex items-center gap-gutter-xs shrink-0 w-24 justify-end">' +
+                  '<span data-line-total="' + idx + '" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">' + formatPrice(lineTotal) + '</span>' +
+                  '<button type="button" data-del="' + idx + '" aria-label="Remove item" class="text-on-surface-variant hover:text-error">' +
+                    '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>' +
+                  '</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+        saveBill();
+        updateTotals();
+      }
+
+      billItemsEl.addEventListener('click', function (e) {
+        const decBtn = e.target.closest('[data-dec]');
+        const incBtn = e.target.closest('[data-inc]');
+        const delBtn = e.target.closest('[data-del]');
+        if (decBtn) {
+          const i = Number(decBtn.getAttribute('data-dec'));
+          if (billItems[i].qty > 1) billItems[i].qty -= 1;
+          else billItems.splice(i, 1);
+          renderBill();
+        } else if (incBtn) {
+          const i = Number(incBtn.getAttribute('data-inc'));
+          billItems[i].qty += 1;
+          renderBill();
+        } else if (delBtn) {
+          const i = Number(delBtn.getAttribute('data-del'));
+          billItems.splice(i, 1);
+          renderBill();
+        }
+      });
+
+      billItemsEl.addEventListener('input', function (e) {
+        const qtyInput = e.target.closest('[data-qty-input]');
+        if (!qtyInput) return;
+        const i = Number(qtyInput.getAttribute('data-qty-input'));
+        const parsed = parseInt(qtyInput.value, 10);
+        const validQty = isNaN(parsed) || parsed < 1 ? 0 : parsed;
+        billItems[i].qty = validQty;
+        const unitQtyEl = billItemsEl.querySelector('[data-unit-qty="' + i + '"]');
+        const lineTotalEl = billItemsEl.querySelector('[data-line-total="' + i + '"]');
+        if (unitQtyEl) unitQtyEl.textContent = formatPrice(billItems[i].price) + ' × ' + validQty;
+        if (lineTotalEl) lineTotalEl.textContent = formatPrice(billItems[i].price * validQty);
+        saveBill();
+        updateTotals();
+      });
+
+      billItemsEl.addEventListener('change', function (e) {
+        const qtyInput = e.target.closest('[data-qty-input]');
+        if (!qtyInput) return;
+        const i = Number(qtyInput.getAttribute('data-qty-input'));
+        if (!billItems[i] || billItems[i].qty < 1) {
+          billItems[i].qty = 1;
+          renderBill();
+        }
+      });
+
+      document.querySelectorAll('.discount-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          discountAmount = Number(chip.getAttribute('data-discount'));
+          document.querySelectorAll('.discount-chip').forEach(function (c) {
+            c.className = 'discount-chip px-gutter-sm py-1 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-body text-body-sm';
+          });
+          chip.className = 'discount-chip px-gutter-sm py-1 rounded-full border border-primary-partner bg-secondary-container text-on-secondary-container font-body text-body-sm';
+          renderBill();
+        });
+      });
+
+      const upiQrBox = document.getElementById('upi-qr-box');
+      document.querySelectorAll('.payment-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          paymentMethod = chip.getAttribute('data-payment');
+          paymentBadge.textContent = paymentMethod + ' Selected';
+          document.querySelectorAll('.payment-chip').forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.className = 'payment-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change';
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.className = 'payment-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded border border-primary-partner bg-secondary-container text-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change';
+          if (paymentMethod === 'UPI / QR') {
+            upiQrBox.removeAttribute('hidden');
+            cashTenderBox.setAttribute('hidden', '');
+          } else if (paymentMethod === 'Cash') {
+            upiQrBox.setAttribute('hidden', '');
+            cashTenderBox.removeAttribute('hidden');
+          } else {
+            upiQrBox.setAttribute('hidden', '');
+            cashTenderBox.setAttribute('hidden', '');
+          }
+        });
+      });
+
+      document.querySelectorAll('.cash-note-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          cashGivenInput.value = btn.getAttribute('data-cash-note');
+          document.querySelectorAll('.cash-note-btn').forEach(function (b) {
+            b.className = 'cash-note-btn px-1 py-1.5 rounded border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary-partner hover:bg-secondary-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change';
+          });
+          btn.className = 'cash-note-btn px-1 py-1.5 rounded border border-primary-partner bg-secondary-container text-on-secondary-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change';
+          updateTotals();
+        });
+      });
+
+      cashGivenInput.addEventListener('input', function () {
+        document.querySelectorAll('.cash-note-btn').forEach(function (b) {
+          b.className = 'cash-note-btn px-1 py-1.5 rounded border border-outline-variant bg-surface-container-low text-on-surface hover:border-primary-partner hover:bg-secondary-container font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change';
+        });
+        updateTotals();
+      });
+
+      document.getElementById('clear-bill-btn').addEventListener('click', function () {
+        billItems = [];
+        discountAmount = 0;
+        renderBill();
+      });
+
+      const receiptModal = document.getElementById('receipt-modal');
+      const whatsappPhoneInput = document.getElementById('whatsapp-phone');
+      const whatsappSentStatus = document.getElementById('whatsapp-sent-status');
+      const cashWhatsappToggle = document.getElementById('cash-whatsapp-toggle');
+
+      document.getElementById('print-bill-btn').addEventListener('click', function () {
+        if (billItems.length === 0) return;
+        const customerVal = document.getElementById('customer-input').value.trim() || 'Walk-in Customer';
+        document.getElementById('receipt-customer').textContent = customerVal;
+        const phoneMatch = customerVal.match(/\d[\d\s]{8,13}\d/);
+        const phone = phoneMatch ? phoneMatch[0].trim() : '';
+        whatsappPhoneInput.value = phone;
+        if (phone && (paymentMethod === 'Cash' && cashWhatsappToggle && cashWhatsappToggle.checked)) {
+          whatsappSentStatus.textContent = 'Cash bill #INV-2049 sent to ' + phone + ' on WhatsApp!';
+          whatsappSentStatus.removeAttribute('hidden');
+        } else {
+          whatsappSentStatus.setAttribute('hidden', '');
+        }
+        document.getElementById('receipt-lines').innerHTML = billItems.map(function (item) {
+          return '<div class="flex justify-between gap-2"><span>' + item.qty + '× ' + item.name + '</span><span class="tabular-nums">₹' + (item.price * item.qty).toFixed(2) + '</span></div>';
+        }).join('');
+        document.getElementById('receipt-total').textContent = grandTotalEl.textContent;
+        document.getElementById('receipt-payment').textContent = paymentMethod;
+        receiptModal.removeAttribute('hidden');
+      });
+
+      document.getElementById('send-whatsapp-btn').addEventListener('click', function () {
+        const phone = whatsappPhoneInput.value.trim();
+        if (!phone) {
+          whatsappPhoneInput.focus();
+          return;
+        }
+        whatsappSentStatus.textContent = 'Bill #INV-2049 sent to ' + phone + ' on WhatsApp!';
+        whatsappSentStatus.removeAttribute('hidden');
+      });
+
+      function closeModal() {
+        receiptModal.setAttribute('hidden', '');
+      }
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-edit-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-confirm-btn').addEventListener('click', function () {
+        billItems = [];
+        discountAmount = 0;
+        document.getElementById('customer-input').value = '';
+        renderBill();
+        closeModal();
+      });
+
+      renderBill();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — PDC | Build Connections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-partner': '#A855F7',
+        'primary-container': '#5B21B6',
+        'on-primary-container': '#EDE9FE',
+        'secondary': '#A1A1B5',
+        'on-secondary': '#07070F',
+        'secondary-container': '#241942',
+        'on-secondary-container': '#E9D5FF',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'background': '#07070F',
+        'on-background': '#FFFFFF',
+        'surface': '#07070F',
+        'surface-container-lowest': '#0B0B15',
+        'surface-container-low': '#0F0F1C',
+        'surface-container': '#141424',
+        'surface-container-high': '#1B1B2E',
+        'on-surface': '#FFFFFF',
+        'surface-variant': '#1E1A33',
+        'on-surface-variant': '#A1A1B5',
+        'outline': '#8A8AA6',
+        'outline-variant': '#3D2E6B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    html { scroll-behavior: smooth; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    main { animation: pageFadeIn 200ms cubic-bezier(0.2, 0, 0, 1); will-change: opacity, transform; }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; will-change: auto; } }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes breatheGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .ambient-violet-glow {
+      background:
+        radial-gradient(62% 52% at 50% 38%, rgba(124, 58, 237, 0.24) 0%, rgba(124, 58, 237, 0) 70%),
+        radial-gradient(40% 38% at 88% 88%, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0) 70%);
+      animation: breatheGlow 12s ease-in-out infinite;
+      will-change: opacity;
+      transform: translateZ(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-violet-glow { animation: none; opacity: 0.85; will-change: auto; }
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -8px rgba(124, 58, 237, 0.16);
+      transform: translateZ(0);
+    }
+    .glass-panel-active {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px -8px rgba(124, 58, 237, 0.26);
+      transform: translateZ(0);
+    }
+    .btn-primary-glow {
+      box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.45);
+    }
+    .btn-violet-gradient {
+      background: linear-gradient(90deg, #7C3AED 0%, #9333EA 100%);
+    }
+    .captcha-pattern {
+      background-image:
+        repeating-linear-gradient(
+          -25deg,
+          rgba(168, 85, 247, 0.08) 0px,
+          rgba(168, 85, 247, 0.08) 6px,
+          transparent 6px,
+          transparent 14px
+        );
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased relative overflow-x-hidden">
+  <!-- Ambient Breathing Violet Glow -->
+  <div aria-hidden="true" class="ambient-violet-glow fixed inset-0 pointer-events-none z-0"></div>
+
+  <main class="min-h-[1024px] flex items-center justify-center p-page-margin relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <section aria-labelledby="signup-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="relative glass-panel-active w-full max-w-lg rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+      <a href="../welcome/Welcome.html" id="signup-back-btn" aria-label="Back to Welcome" title="Back to Welcome" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="absolute top-4 left-4 inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary-partner hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <button type="button" id="signup-reset-btn" aria-label="Reset sign up form" title="Reset form &amp; captcha" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="absolute top-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:border-primary-partner hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change cursor-pointer">
+        <span id="signup-reset-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+      </button>
+
+      <!-- Brand Header -->
+      <header class="flex flex-col gap-gutter-xs text-center items-center">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-md text-on-surface-variant leading-none" data-design-text-token="body-md">PDC</span>
+          <span aria-hidden="true" class="text-outline-variant font-body text-body-md">|</span>
+          <span class="font-body text-body-md text-on-surface-variant leading-none" data-design-text-token="body-md">Build Connections</span>
+        </div>
+        <h1 id="signup-heading" class="font-headline text-headline-lg text-on-surface mt-gutter-xs" data-design-text-token="headline-lg">Create Account</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Set your phone number &amp; password for login</p>
+      </header>
+
+      <!-- Customer Sign Up Form -->
+      <form id="signup-form" class="flex flex-col gap-gutter-md" novalidate>
+        <!-- Phone Number -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Phone Number</span>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">call</span>
+            <input id="signup-phone" type="tel" inputmode="numeric" maxlength="10" required autocomplete="tel" placeholder="10-digit mobile number" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+          </div>
+          <span id="signup-phone-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Enter your 10-digit mobile number</span>
+        </label>
+
+        <!-- Step 1: Enter Password (Letters & Numbers only) -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">1. Enter Password</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Letters &amp; numbers only</span>
+          </span>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+            <input id="signup-password" type="password" required minlength="4" autocomplete="new-password" placeholder="Letters &amp; numbers only" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-11 py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+            <button type="button" id="toggle-signup-password" aria-label="Show password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface p-1 rounded">
+              <span id="toggle-signup-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span id="signup-password-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Only A–Z, a–z, and 0–9 allowed (min 4 characters)</span>
+        </label>
+
+        <!-- Step 2: Re-enter Same Password -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">2. Re-enter Same Password</span>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock_reset</span>
+            <input id="signup-confirm-password" type="password" required minlength="4" autocomplete="new-password" placeholder="Re-enter your password" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-11 py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+            <button type="button" id="toggle-signup-confirm" aria-label="Show confirm password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface p-1 rounded">
+              <span id="toggle-signup-confirm-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span id="signup-confirm-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Re-enter the exact same password</span>
+        </label>
+
+        <!-- Last: 5-Digit Random Number Captcha -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <label for="signup-captcha" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Security Captcha</label>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">5-digit number</span>
+          </div>
+          <div class="flex items-stretch gap-gutter-xs">
+            <div class="captcha-pattern shrink-0 px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container flex items-center gap-gutter-sm select-none" aria-live="polite">
+              <span id="captcha-code" class="font-mono text-mono-lg font-bold tracking-widest text-on-surface tabular-nums">58294</span>
+              <button type="button" id="refresh-captcha-btn" aria-label="Generate new captcha" title="New 5-digit captcha" class="inline-flex items-center justify-center w-7 h-7 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:border-primary-partner transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">autorenew</span>
+              </button>
+            </div>
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">verified_user</span>
+              <input id="signup-captcha" type="text" inputmode="numeric" maxlength="5" required placeholder="Enter 5 digits" class="w-full h-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant tracking-widest tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+            </div>
+          </div>
+          <span id="signup-captcha-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Type the 5 random numbers shown on the left</span>
+        </div>
+
+        <p id="signup-error" role="alert" hidden class="px-gutter-md py-gutter-xs rounded bg-error-container text-on-error-container font-body text-body-sm" data-design-text-token="body-sm"></p>
+
+        <button type="submit" id="signup-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-primary-glow mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md btn-violet-gradient text-on-primary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-partner transition-opacity duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg">Create Account</span>
+        </button>
+      </form>
+
+      <footer class="pt-gutter-xs border-t border-outline-variant/60 flex items-center justify-center gap-gutter-xs text-center">
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Already have an account?</span>
+        <a href="../login/Login.html" class="font-label text-label-lg text-primary-partner hover:underline" data-design-text-token="label-lg">Login</a>
+      </footer>
+    </section>
+    <a id="signup-login-nav-link" href="../login/Login.html" hidden>Continue to Login</a>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('signup-form');
+      const phoneInput = document.getElementById('signup-phone');
+      const phoneHint = document.getElementById('signup-phone-hint');
+      const passInput = document.getElementById('signup-password');
+      const passHint = document.getElementById('signup-password-hint');
+      const confirmInput = document.getElementById('signup-confirm-password');
+      const confirmHint = document.getElementById('signup-confirm-hint');
+      const captchaCodeEl = document.getElementById('captcha-code');
+      const refreshCaptchaBtn = document.getElementById('refresh-captcha-btn');
+      const captchaInput = document.getElementById('signup-captcha');
+      const captchaHint = document.getElementById('signup-captcha-hint');
+      const errorEl = document.getElementById('signup-error');
+      const resetBtn = document.getElementById('signup-reset-btn');
+      const resetIcon = document.getElementById('signup-reset-icon');
+
+      const togglePassBtn = document.getElementById('toggle-signup-password');
+      const togglePassIcon = document.getElementById('toggle-signup-password-icon');
+      const toggleConfirmBtn = document.getElementById('toggle-signup-confirm');
+      const toggleConfirmIcon = document.getElementById('toggle-signup-confirm-icon');
+
+      let activeCaptcha = '';
+
+      function generateCaptcha() {
+        const digits = Math.floor(10000 + Math.random() * 90000).toString();
+        activeCaptcha = digits;
+        captchaCodeEl.textContent = digits;
+      }
+
+      function setupToggle(btn, input, icon, showLabel, hideLabel) {
+        btn.addEventListener('click', function () {
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          icon.textContent = show ? 'visibility_off' : 'visibility';
+          btn.setAttribute('aria-label', show ? hideLabel : showLabel);
+        });
+      }
+
+      setupToggle(togglePassBtn, passInput, togglePassIcon, 'Show password', 'Hide password');
+      setupToggle(toggleConfirmBtn, confirmInput, toggleConfirmIcon, 'Show confirm password', 'Hide confirm password');
+
+      function updateConfirmState() {
+        const p1 = passInput.value;
+        const p2 = confirmInput.value;
+        if (!p2) {
+          confirmHint.textContent = 'Re-enter the exact same password';
+          confirmHint.className = 'font-body text-body-sm text-on-surface-variant';
+          return;
+        }
+        if (p1 === p2) {
+          confirmHint.textContent = 'Passwords match';
+          confirmHint.className = 'font-body text-body-sm text-success';
+        } else {
+          confirmHint.textContent = 'Passwords do not match yet';
+          confirmHint.className = 'font-body text-body-sm text-error';
+        }
+      }
+
+      function sanitizeAlphanumeric(inputEl, hintEl, defaultHint) {
+        const raw = inputEl.value;
+        const cleaned = raw.replace(/[^A-Za-z0-9]/g, '');
+        if (raw !== cleaned) {
+          inputEl.value = cleaned;
+          hintEl.textContent = 'Special characters are not allowed — letters & numbers only';
+          hintEl.className = 'font-body text-body-sm text-error';
+        } else if (cleaned.length > 0 && cleaned.length < 4) {
+          hintEl.textContent = 'Enter at least 4 letters or numbers (' + cleaned.length + '/4)';
+          hintEl.className = 'font-body text-body-sm text-on-surface-variant';
+        } else if (cleaned.length >= 4) {
+          hintEl.textContent = 'Valid letters & numbers password';
+          hintEl.className = 'font-body text-body-sm text-success';
+        } else {
+          hintEl.textContent = defaultHint;
+          hintEl.className = 'font-body text-body-sm text-on-surface-variant';
+        }
+      }
+
+      phoneInput.addEventListener('input', function () {
+        const digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        phoneInput.value = digits;
+        errorEl.hidden = true;
+        if (digits.length === 10) {
+          phoneHint.textContent = 'Valid 10-digit mobile number';
+          phoneHint.className = 'font-body text-body-sm text-success';
+        } else {
+          phoneHint.textContent = 'Enter your 10-digit mobile number';
+          phoneHint.className = 'font-body text-body-sm text-on-surface-variant';
+        }
+        checkImmediateAutoCreate();
+      });
+
+      passInput.addEventListener('input', function () {
+        errorEl.hidden = true;
+        sanitizeAlphanumeric(passInput, passHint, 'Only A–Z, a–z, and 0–9 allowed (min 4 characters)');
+        updateConfirmState();
+        checkImmediateAutoCreate();
+      });
+
+      confirmInput.addEventListener('input', function () {
+        errorEl.hidden = true;
+        const raw = confirmInput.value;
+        const cleaned = raw.replace(/[^A-Za-z0-9]/g, '');
+        if (raw !== cleaned) {
+          confirmInput.value = cleaned;
+          confirmHint.textContent = 'Special characters are not allowed — letters & numbers only';
+          confirmHint.className = 'font-body text-body-sm text-error';
+          return;
+        }
+        updateConfirmState();
+        checkImmediateAutoCreate();
+      });
+
+      captchaInput.addEventListener('input', function () {
+        const digits = captchaInput.value.replace(/\D/g, '').slice(0, 5);
+        captchaInput.value = digits;
+        errorEl.hidden = true;
+        if (digits.length === 5 && digits === activeCaptcha) {
+          captchaHint.textContent = 'Captcha matched';
+          captchaHint.className = 'font-body text-body-sm text-success';
+        } else if (digits.length === 5) {
+          captchaHint.textContent = 'Captcha does not match — try again';
+          captchaHint.className = 'font-body text-body-sm text-error';
+        } else {
+          captchaHint.textContent = 'Type the 5 random numbers shown on the left';
+          captchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+        }
+        checkImmediateAutoCreate();
+      });
+
+      refreshCaptchaBtn.addEventListener('click', function () {
+        generateCaptcha();
+        captchaInput.value = '';
+        captchaHint.textContent = 'New 5-digit captcha generated';
+        captchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+        captchaInput.focus();
+      });
+
+      let accountCreated = false;
+      const submitBtn = document.getElementById('signup-submit-btn');
+
+      function isAllValid() {
+        const phone = phoneInput.value.trim();
+        const pass = passInput.value;
+        const confirm = confirmInput.value;
+        const captcha = captchaInput.value.trim();
+        return (
+          /^\d{10}$/.test(phone) &&
+          /^[A-Za-z0-9]{4,}$/.test(pass) &&
+          pass === confirm &&
+          captcha === activeCaptcha
+        );
+      }
+
+      function completeAccountCreation() {
+        if (accountCreated) return;
+        accountCreated = true;
+
+        const phone = phoneInput.value.trim();
+        const pass = passInput.value;
+
+        try {
+          const rawAccounts = localStorage.getItem('pdc_customer_accounts');
+          const accounts = rawAccounts ? JSON.parse(rawAccounts) : {};
+          accounts[phone] = {
+            phone: phone,
+            password: pass,
+            createdAt: new Date().toISOString()
+          };
+          localStorage.setItem('pdc_customer_accounts', JSON.stringify(accounts));
+          localStorage.setItem('pdc_auth_intent', 'login');
+          sessionStorage.setItem('pdc_auth_intent', 'login');
+          localStorage.setItem('pdc_just_registered', '1');
+          sessionStorage.setItem('pdc_just_registered', '1');
+          localStorage.setItem('pdc_last_registered_phone', phone);
+          sessionStorage.setItem('pdc_last_registered_phone', phone);
+        } catch (_) {}
+
+        if (submitBtn) {
+          const labelSpan = submitBtn.querySelector('span[data-design-text-token="label-lg"]');
+          if (labelSpan) labelSpan.textContent = 'Account Created! Opening Login...';
+        }
+
+        const navLink = document.getElementById('signup-login-nav-link');
+        if (navLink) navLink.click();
+      }
+
+      function checkImmediateAutoCreate() {
+        if (!accountCreated && isAllValid()) {
+          completeAccountCreation();
+        }
+      }
+
+      function resetForm() {
+        accountCreated = false;
+        phoneInput.value = '';
+        passInput.value = '';
+        confirmInput.value = '';
+        captchaInput.value = '';
+        errorEl.textContent = '';
+        errorEl.hidden = true;
+        phoneHint.textContent = 'Enter your 10-digit mobile number';
+        phoneHint.className = 'font-body text-body-sm text-on-surface-variant';
+        passHint.textContent = 'Only A–Z, a–z, and 0–9 allowed (min 4 characters)';
+        passHint.className = 'font-body text-body-sm text-on-surface-variant';
+        confirmHint.textContent = 'Re-enter the exact same password';
+        confirmHint.className = 'font-body text-body-sm text-on-surface-variant';
+        captchaHint.textContent = 'Type the 5 random numbers shown on the left';
+        captchaHint.className = 'font-body text-body-sm text-on-surface-variant';
+        if (submitBtn) {
+          const labelSpan = submitBtn.querySelector('span[data-design-text-token="label-lg"]');
+          if (labelSpan) labelSpan.textContent = 'Create Account';
+        }
+        generateCaptcha();
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          resetForm();
+          if (resetIcon && resetIcon.animate) {
+            resetIcon.animate(
+              [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
+              { duration: 360, easing: 'cubic-bezier(0.2, 0, 0, 1)' }
+            );
+          }
+          phoneInput.focus();
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        errorEl.hidden = true;
+
+        const phone = phoneInput.value.trim();
+        const pass = passInput.value;
+        const confirm = confirmInput.value;
+        const captcha = captchaInput.value.trim();
+
+        if (!/^\d{10}$/.test(phone)) {
+          errorEl.textContent = 'Please enter a valid 10-digit phone number.';
+          errorEl.hidden = false;
+          phoneInput.focus();
+          return;
+        }
+
+        if (!/^[A-Za-z0-9]{4,}$/.test(pass)) {
+          errorEl.textContent = 'Password must be at least 4 characters using only letters and numbers (no special characters).';
+          errorEl.hidden = false;
+          passInput.focus();
+          return;
+        }
+
+        if (pass !== confirm) {
+          errorEl.textContent = 'Both passwords must match. Please re-enter the same password.';
+          errorEl.hidden = false;
+          confirmInput.focus();
+          return;
+        }
+
+        if (captcha !== activeCaptcha) {
+          errorEl.textContent = 'Incorrect 5-digit captcha. Please enter the numbers shown.';
+          errorEl.hidden = false;
+          generateCaptcha();
+          captchaInput.value = '';
+          captchaInput.focus();
+          return;
+        }
+
+        completeAccountCreation();
+      });
+
+      generateCaptcha();
+    })();
+  </script>
+
+
+</body></html>

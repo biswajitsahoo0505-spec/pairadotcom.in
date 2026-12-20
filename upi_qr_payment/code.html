@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UPI QR Payment — PAIRA DOT COM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-partner': '#A855F7',
+        'primary-container': '#5B21B6',
+        'on-primary-container': '#EDE9FE',
+        'secondary': '#A1A1B5',
+        'on-secondary': '#07070F',
+        'secondary-container': '#241942',
+        'on-secondary-container': '#E9D5FF',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'background': '#07070F',
+        'on-background': '#FFFFFF',
+        'surface': '#07070F',
+        'surface-container-lowest': '#0B0B15',
+        'surface-container-low': '#0F0F1C',
+        'surface-container': '#141424',
+        'surface-container-high': '#1B1B2E',
+        'on-surface': '#FFFFFF',
+        'surface-variant': '#1E1A33',
+        'on-surface-variant': '#A1A1B5',
+        'outline': '#8A8AA6',
+        'outline-variant': '#3D2E6B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    html { scroll-behavior: smooth; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    main { animation: pageFadeIn 200ms cubic-bezier(0.2, 0, 0, 1); will-change: opacity, transform; }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; will-change: auto; } }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes breatheGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .ambient-violet-glow {
+      background:
+        radial-gradient(62% 52% at 50% 38%, rgba(124, 58, 237, 0.24) 0%, rgba(124, 58, 237, 0) 70%),
+        radial-gradient(40% 38% at 88% 88%, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0) 70%);
+      animation: breatheGlow 12s ease-in-out infinite;
+      will-change: opacity;
+      transform: translateZ(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-violet-glow { animation: none; opacity: 0.85; will-change: auto; }
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -8px rgba(124, 58, 237, 0.16);
+      transform: translateZ(0);
+    }
+    .glass-panel-active {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px -8px rgba(124, 58, 237, 0.26);
+      transform: translateZ(0);
+    }
+    .btn-primary-glow {
+      box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.45);
+    }
+    .btn-violet-gradient {
+      background: linear-gradient(90deg, #7C3AED 0%, #9333EA 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased relative overflow-x-hidden">
+  <!-- Ambient Breathing Violet Glow -->
+  <div aria-hidden="true" class="ambient-violet-glow fixed inset-0 pointer-events-none z-0"></div>
+
+  <div class="min-h-[1024px] flex flex-col relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="sticky top-0 z-20 glass-panel rounded-none border-x-0 border-t-0 px-page-margin py-gutter-sm">
+      <div class="w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../create-bill/CreateCustomerBill.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to Bill</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-on-surface leading-tight" data-design-text-token="headline-md">UPI QR Payment</h1>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PAIRA DOT COM • Counter 01</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-primary-container tabular-nums" data-design-text-token="mono-sm">#INV-2049</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Payment Focus -->
+    <main class="flex-1 w-full w-full mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left: Large Customer-Facing Scan & Pay QR Card -->
+      <section aria-label="UPI QR Code" class="lg:col-span-7 glass-panel-active rounded-xl p-gutter-xl flex flex-col items-center text-center gap-gutter-lg">
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-secondary-container border border-outline-variant font-label text-label-lg text-on-secondary-container" data-design-text-token="label-lg">PAIRA DOT COM • Merchant UPI</span>
+          <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">pairadotcom@upi</p>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Amount to Pay</span>
+          <p class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹190.00</p>
+        </div>
+
+        <!-- Scannable QR Code Container -->
+        <div class="p-gutter-md rounded-lg bg-on-surface border border-outline-variant flex items-center justify-center">
+          <svg viewBox="0 0 29 29" class="w-56 h-56" fill="#07070F" role="img" aria-label="UPI QR Code for ₹190.00">
+            <path d="M0,0h7v7h-7z M1,1v5h5v-5z M2,2h3v3h-3z M22,0h7v7h-7z M23,1v5h5v-5z M24,2h3v3h-3z M0,22h7v7h-7z M1,23v5h5v-5z M2,24h3v3h-3z"></path>
+            <rect x="8" y="1" width="2" height="2"></rect>
+            <rect x="12" y="0" width="2" height="3"></rect>
+            <rect x="15" y="1" width="3" height="2"></rect>
+            <rect x="19" y="2" width="2" height="2"></rect>
+            <rect x="9" y="4" width="3" height="2"></rect>
+            <rect x="14" y="4" width="2" height="3"></rect>
+            <rect x="18" y="5" width="3" height="2"></rect>
+            <rect x="1" y="8" width="2" height="3"></rect>
+            <rect x="4" y="9" width="3" height="2"></rect>
+            <rect x="8" y="8" width="2" height="2"></rect>
+            <rect x="12" y="8" width="3" height="2"></rect>
+            <rect x="17" y="8" width="2" height="3"></rect>
+            <rect x="21" y="9" width="3" height="2"></rect>
+            <rect x="26" y="8" width="3" height="2"></rect>
+            <rect x="0" y="12" width="3" height="2"></rect>
+            <rect x="5" y="12" width="2" height="3"></rect>
+            <rect x="9" y="12" width="2" height="2"></rect>
+            <rect x="13" y="11" width="3" height="3"></rect>
+            <rect x="18" y="12" width="2" height="2"></rect>
+            <rect x="22" y="12" width="2" height="3"></rect>
+            <rect x="26" y="11" width="2" height="2"></rect>
+            <rect x="1" y="16" width="3" height="2"></rect>
+            <rect x="6" y="16" width="2" height="2"></rect>
+            <rect x="10" y="15" width="2" height="3"></rect>
+            <rect x="14" y="16" width="3" height="2"></rect>
+            <rect x="19" y="15" width="2" height="2"></rect>
+            <rect x="23" y="16" width="3" height="2"></rect>
+            <rect x="27" y="15" width="2" height="3"></rect>
+            <rect x="0" y="19" width="2" height="2"></rect>
+            <rect x="4" y="19" width="3" height="2"></rect>
+            <rect x="8" y="19" width="3" height="2"></rect>
+            <rect x="13" y="19" width="2" height="3"></rect>
+            <rect x="17" y="19" width="3" height="2"></rect>
+            <rect x="21" y="19" width="2" height="2"></rect>
+            <rect x="25" y="19" width="4" height="2"></rect>
+            <rect x="9" y="22" width="2" height="3"></rect>
+            <rect x="13" y="23" width="3" height="2"></rect>
+            <rect x="18" y="22" width="2" height="3"></rect>
+            <rect x="22" y="22" width="3" height="2"></rect>
+            <rect x="26" y="23" width="3" height="2"></rect>
+            <rect x="8" y="26" width="3" height="3"></rect>
+            <rect x="12" y="26" width="2" height="2"></rect>
+            <rect x="16" y="26" width="3" height="3"></rect>
+            <rect x="21" y="26" width="2" height="2"></rect>
+            <rect x="25" y="26" width="4" height="3"></rect>
+          </svg>
+        </div>
+
+        <!-- Supported UPI Apps -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-xs">
+          <span class="px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Google Pay</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PhonePe</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Paytm</span>
+          <span class="px-gutter-sm py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">BHIM UPI</span>
+        </div>
+
+        <!-- Live Payment Status & Confirmation Banner -->
+        <div id="status-pending" class="w-full max-w-md p-gutter-sm rounded-md bg-surface-container-lowest border border-outline-variant flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-on-primary-container" aria-hidden="true">qr_code_scanner</span>
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Waiting for customer to scan &amp; pay...</span>
+        </div>
+
+        <div id="status-paid" hidden class="w-full max-w-md p-gutter-md rounded-md bg-surface-container-lowest border border-primary-partner flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-success" aria-hidden="true">verified</span>
+              <div class="flex flex-col text-left">
+                <span class="font-label text-label-lg text-success" data-design-text-token="label-lg">Payment Received</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Ref #UPI-98421048</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹190.00</span>
+          </div>
+          <div class="pt-gutter-xs border-t border-outline-variant flex items-center gap-gutter-xs text-left">
+            <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">send</span>
+            <span class="font-body text-body-sm text-success" data-design-text-token="body-sm">Bill #INV-2049 sent to customer WhatsApp (98765 43210)</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="w-full max-w-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <a href="../create-bill/CreateCustomerBill.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-11 rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Switch to Cash</span>
+          </a>
+          <button id="confirm-upi-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="btn-primary-glow inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-md btn-violet-gradient text-on-primary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-partner transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Mark Paid &amp; Send</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Order Summary Card -->
+      <aside aria-label="Bill summary" class="lg:col-span-5 glass-panel rounded-xl overflow-hidden flex flex-col">
+        <header class="px-gutter-md py-gutter-sm bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+          <div class="flex flex-col">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bill Summary</h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">16 Dec 2026 • 10:55 PM</span>
+          </div>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-primary-container tabular-nums" data-design-text-token="mono-sm">#INV-2049</span>
+        </header>
+
+        <div class="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Customer WhatsApp</span>
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Rahul Sharma • 98765 43210</span>
+        </div>
+
+        <div class="px-gutter-md py-gutter-sm divide-y divide-outline-variant">
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Colour Print (A4)</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹10 × 4</span>
+            </div>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹40.00</span>
+          </div>
+
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">A4 Lamination</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹30 × 2</span>
+            </div>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹60.00</span>
+          </div>
+
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Passport Photo (6 Copies)</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹40 × 1</span>
+            </div>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹40.00</span>
+          </div>
+
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Online Form / Govt Portal</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">₹50 × 1</span>
+            </div>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹50.00</span>
+          </div>
+        </div>
+
+        <footer class="px-gutter-md py-gutter-md bg-surface-container-low border-t border-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Subtotal (8 items)</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹190.00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Discount</span>
+            <span class="font-mono text-mono-md text-on-primary-container tabular-nums" data-design-text-token="mono-md">-₹0.00</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-baseline justify-between">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Total Payable</span>
+            <span class="font-mono text-mono-lg text-on-surface tabular-nums" data-design-text-token="mono-lg">₹190.00</span>
+          </div>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const confirmBtn = document.getElementById('confirm-upi-btn');
+      const statusPending = document.getElementById('status-pending');
+      const statusPaid = document.getElementById('status-paid');
+
+      confirmBtn.addEventListener('click', function () {
+        statusPending.setAttribute('hidden', '');
+        statusPaid.removeAttribute('hidden');
+        confirmBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span><span data-design-text-token="label-lg">Print Paid Receipt</span>';
+      });
+    })();
+  </script>
+
+
+</body></html>

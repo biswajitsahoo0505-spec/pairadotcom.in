@@ -1,0 +1,884 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Order — PDC | Build Connections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-partner': '#A855F7',
+        'primary-container': '#5B21B6',
+        'on-primary-container': '#EDE9FE',
+        'secondary': '#A1A1B5',
+        'on-secondary': '#07070F',
+        'secondary-container': '#241942',
+        'on-secondary-container': '#E9D5FF',
+        'tertiary': '#A855F7',
+        'on-tertiary': '#171717',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'background': '#07070F',
+        'on-background': '#FFFFFF',
+        'surface': '#07070F',
+        'surface-container-lowest': '#0B0B15',
+        'surface-container-low': '#0F0F1C',
+        'surface-container': '#141424',
+        'surface-container-high': '#1B1B2E',
+        'on-surface': '#FFFFFF',
+        'surface-variant': '#1E1A33',
+        'on-surface-variant': '#A1A1B5',
+        'outline': '#8A8AA6',
+        'outline-variant': '#3D2E6B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.56px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    @view-transition { navigation: auto; }
+    html { scroll-behavior: smooth; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    main { animation: pageFadeIn 200ms cubic-bezier(0.2, 0, 0, 1); will-change: opacity, transform; }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; will-change: auto; } }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes breatheGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .ambient-violet-glow {
+      background:
+        radial-gradient(62% 52% at 50% 38%, rgba(124, 58, 237, 0.24) 0%, rgba(124, 58, 237, 0) 70%),
+        radial-gradient(40% 38% at 88% 88%, rgba(168, 85, 247, 0.12) 0%, rgba(168, 85, 247, 0) 70%);
+      animation: breatheGlow 12s ease-in-out infinite;
+      will-change: opacity;
+      transform: translateZ(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-violet-glow { animation: none; opacity: 0.85; will-change: auto; }
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(124, 58, 237, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -8px rgba(124, 58, 237, 0.16);
+      transform: translateZ(0);
+    }
+    .glass-panel-active {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 40px -8px rgba(124, 58, 237, 0.26);
+      transform: translateZ(0);
+    }
+    .btn-primary-glow {
+      box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.45);
+    }
+    .btn-violet-gradient {
+      background: linear-gradient(90deg, #7C3AED 0%, #9333EA 100%);
+    }
+    .btn-3d {
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+        0 8px 20px -4px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn-3d-blue {
+      background: linear-gradient(145deg, #2563EB 0%, #1D4ED8 100%);
+    }
+    .btn-3d-emerald {
+      background: linear-gradient(145deg, #047857 0%, #065F46 100%);
+    }
+    .btn-3d-rose {
+      background: linear-gradient(145deg, #E11D48 0%, #BE123C 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased relative overflow-x-hidden">
+  <!-- Ambient Breathing Violet Glow -->
+  <div aria-hidden="true" class="ambient-violet-glow fixed inset-0 pointer-events-none z-0"></div>
+
+  <div class="min-h-[1024px] flex flex-col relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top PDC Online Orders Header -->
+    <header class="sticky top-0 z-20 glass-panel rounded-none border-x-0 border-t-0 px-page-margin py-gutter-sm">
+      <div class="w-full mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../create-bill/CreateCustomerBill.html" class="btn-3d btn-3d-blue inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-md text-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back to Billing</span>
+          </a>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-md text-on-surface leading-tight" data-design-text-token="headline-md">Online Order</h1>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PDC | Build Connections • Customer Raised Orders &amp; UPI Payment Time</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container border border-outline-variant text-on-secondary-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <span id="pdc-orders-role-badge" class="font-label text-label-sm" data-design-text-token="label-sm">PDC Staff Only</span>
+          </div>
+          <span id="header-orders-pill" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-outline-variant font-mono text-mono-sm text-on-primary-container tabular-nums" data-design-text-token="mono-sm">2 Orders</span>
+          <a id="pdc-orders-logout" href="../login/Login.html" class="btn-3d btn-3d-rose inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-on-primary font-label text-label-sm hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-sm">Logout</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Online Orders Workspace -->
+    <main class="flex-1 w-full w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Search & Summary Bar -->
+      <div class="glass-panel rounded-lg p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+        <label class="relative flex-1 w-full sm:w-auto sm:min-w-[240px]">
+          <span class="sr-only">Search online orders</span>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="orders-search" type="search" placeholder="Search by customer name, mobile number, order ID, or service..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">
+        </label>
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-lowest border border-outline-variant">
+          <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">payments</span>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">UPI Collected:</span>
+          <span id="orders-total-amount" class="font-mono text-mono-md text-on-primary-container tabular-nums" data-design-text-token="mono-md">₹180.00</span>
+        </div>
+      </div>
+
+      <!-- Custom Service Price Requests from Customers -->
+      <section id="custom-req-pdc-section" aria-label="Custom service price requests" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-primary-partner" aria-hidden="true">support_agent</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Custom Service Price Requests</h2>
+          </div>
+          <span id="custom-req-pdc-pill" class="px-gutter-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">0 Pending</span>
+        </div>
+        <div id="custom-req-pdc-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch"></div>
+      </section>
+
+      <!-- Orders Grid -->
+      <section aria-label="Customer online orders">
+        <div id="online-orders-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch"></div>
+      </section>
+    </main>
+
+    <!-- Uploaded Documents Modal -->
+    <div id="docs-modal-overlay" hidden class="fixed inset-0 z-50 flex items-center justify-center p-page-margin bg-surface/80 backdrop-blur-sm">
+      <div role="dialog" aria-modal="true" aria-labelledby="docs-modal-title" class="glass-panel-active bg-surface-container-low/95 w-full max-w-2xl max-h-[921px] rounded-xl p-gutter-lg flex flex-col gap-gutter-md overflow-hidden" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+        <div class="flex items-start justify-between gap-gutter-sm shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="docs-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Uploaded Documents</h2>
+            <p id="docs-modal-sub" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#ORD-48291 • Arjun Ghosh</p>
+          </div>
+          <button id="docs-modal-close" type="button" aria-label="Close documents modal" class="p-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Inline File Preview Panel -->
+        <div id="docs-preview-panel" hidden class="rounded-lg border border-outline-variant bg-surface-container-lowest p-gutter-sm flex flex-col gap-gutter-xs shrink-0">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="docs-preview-title" class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">File Preview</span>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <a id="docs-preview-open" href="#" target="_blank" rel="noopener" hidden class="btn-3d btn-3d-blue inline-flex items-center gap-1 px-2.5 py-1 rounded text-on-primary font-label text-label-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>
+                <span>Open File</span>
+              </a>
+              <button id="docs-preview-close" type="button" class="px-2 py-1 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm">
+                Hide
+              </button>
+            </div>
+          </div>
+          <div id="docs-preview-stage" class="rounded border border-outline-variant/60 bg-surface-container flex items-center justify-center overflow-hidden min-h-[180px] max-h-[280px]"></div>
+        </div>
+
+        <div id="docs-modal-body" class="flex flex-col gap-gutter-sm overflow-y-auto pr-1"></div>
+
+        <div class="flex justify-end pt-gutter-xs shrink-0">
+          <button id="docs-modal-done" type="button" class="btn-3d btn-violet-gradient px-gutter-lg py-gutter-sm rounded-md text-on-primary font-label text-label-lg hover:opacity-95">
+            <span data-design-text-token="label-lg">Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const loginRole = sessionStorage.getItem('pdc_login_role');
+        const savedPhone = sessionStorage.getItem('pdc_login_phone');
+        const badgeEl = document.getElementById('pdc-orders-role-badge');
+        if (loginRole === 'pdc' && savedPhone && badgeEl) {
+          badgeEl.textContent = 'PDC • ' + savedPhone;
+        }
+      } catch (_) {}
+
+      const logoutBtn = document.getElementById('pdc-orders-logout');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          try {
+            sessionStorage.removeItem('pdc_login_role');
+            sessionStorage.removeItem('pdc_login_phone');
+          } catch (_) {}
+        });
+      }
+
+      const DEFAULT_ONLINE_ORDERS = [
+        {
+          id: 'ORD-48291',
+          customer: 'Arjun Ghosh',
+          phone: '+91 98304 55112',
+          address: '14/B Station Road, Near Kali Mandir, Barasat - 700124',
+          photo: '',
+          services: [
+            { name: 'Xerox (Single & Both Side)', qty: 15, price: 2, files: ['notes_unit1.pdf', 'syllabus_2026.docx'] },
+            { name: 'A4 Lamination', qty: 2, price: 30, files: ['marksheet_front.jpg'] }
+          ],
+          note: 'Print double-sided for notes_unit1.pdf',
+          amount: 90,
+          paymentTime: '17 Dec • 09:08 AM',
+          notified: false
+        },
+        {
+          id: 'ORD-73915',
+          customer: 'Sneha Chatterjee',
+          phone: '+91 97481 90342',
+          address: 'Ward 4, Subhash Nagar, Habra - 743263',
+          photo: '',
+          services: [
+            { name: 'Income Certificate', qty: 1, price: 50, files: ['Aadhaar: aadhaar_sneha.jpg', 'Passport Photo: photo_sneha.jpg', 'Member Cert: ward4_cert.jpg'] },
+            { name: 'Passport Photo (6 Copies)', qty: 1, price: 40, files: ['passport_portrait.png'] }
+          ],
+          note: '',
+          amount: 90,
+          paymentTime: '17 Dec • 08:42 AM',
+          notified: false
+        }
+      ];
+
+      let orders = DEFAULT_ONLINE_ORDERS.slice();
+      try {
+        const saved = localStorage.getItem('pdc_online_orders');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) {
+            orders = parsed;
+          }
+        }
+      } catch (_) {}
+
+      let searchTerm = '';
+      const gridEl = document.getElementById('online-orders-grid');
+      const pillEl = document.getElementById('header-orders-pill');
+      const totalEl = document.getElementById('orders-total-amount');
+      const searchInput = document.getElementById('orders-search');
+      const docsOverlay = document.getElementById('docs-modal-overlay');
+      const docsSub = document.getElementById('docs-modal-sub');
+      const docsBody = document.getElementById('docs-modal-body');
+      const docsPreviewPanel = document.getElementById('docs-preview-panel');
+      const docsPreviewTitle = document.getElementById('docs-preview-title');
+      const docsPreviewOpen = document.getElementById('docs-preview-open');
+      const docsPreviewStage = document.getElementById('docs-preview-stage');
+      const docsPreviewClose = document.getElementById('docs-preview-close');
+
+      function normalizeServices(order) {
+        if (Array.isArray(order.services) && order.services.length) {
+          return order.services;
+        }
+        return (order.items || []).map(function (line) {
+          return { name: line, qty: 1, files: [], fileData: [] };
+        });
+      }
+
+      function saveOrders() {
+        try {
+          localStorage.setItem('pdc_online_orders', JSON.stringify(orders));
+        } catch (_) {}
+      }
+
+      function hideDocPreview() {
+        if (docsPreviewPanel) docsPreviewPanel.hidden = true;
+        if (docsPreviewStage) docsPreviewStage.innerHTML = '';
+        if (docsPreviewOpen) {
+          docsPreviewOpen.hidden = true;
+          docsPreviewOpen.setAttribute('href', '#');
+        }
+      }
+
+      function showDocPreview(fileLabel, dataUrl) {
+        if (!docsPreviewPanel || !docsPreviewStage || !docsPreviewTitle) return;
+        docsPreviewTitle.textContent = fileLabel;
+        docsPreviewStage.innerHTML = '';
+
+        const isImageUrl = Boolean(dataUrl && /^data:image\//i.test(dataUrl));
+        const isPdfUrl = Boolean(dataUrl && /^data:application\/pdf/i.test(dataUrl));
+
+        if (docsPreviewOpen) {
+          if (dataUrl) {
+            docsPreviewOpen.href = dataUrl;
+            docsPreviewOpen.hidden = false;
+          } else {
+            docsPreviewOpen.hidden = true;
+            docsPreviewOpen.href = '#';
+          }
+        }
+
+        if (isImageUrl) {
+          docsPreviewStage.innerHTML = '<img src="' + dataUrl + '" alt="' + fileLabel + '" class="max-h-[260px] w-auto object-contain rounded" />';
+        } else if (isPdfUrl) {
+          docsPreviewStage.innerHTML = '<iframe src="' + dataUrl + '" title="' + fileLabel + '" class="w-full h-[260px] border-0 rounded bg-surface-container-lowest"></iframe>';
+        } else if (dataUrl) {
+          docsPreviewStage.innerHTML =
+            '<div class="p-gutter-md text-center flex flex-col items-center gap-gutter-xs">' +
+              '<span class="material-symbols-outlined text-[32px] text-primary-partner" aria-hidden="true">description</span>' +
+              '<span class="font-body text-body-sm text-on-surface">' + fileLabel + '</span>' +
+              '<span class="font-body text-body-sm text-on-surface-variant">Click "Open File" above to view or save this file in a new tab.</span>' +
+            '</div>';
+        } else {
+          docsPreviewStage.innerHTML =
+            '<div class="p-gutter-md text-center flex flex-col items-center gap-gutter-xs">' +
+              '<span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">draft</span>' +
+              '<span class="font-body text-body-sm text-on-surface">' + fileLabel + '</span>' +
+              '<span class="font-body text-body-sm text-on-surface-variant">Sample order file — live uploads from Customer Services include full image &amp; PDF preview.</span>' +
+            '</div>';
+        }
+
+        docsPreviewPanel.hidden = false;
+      }
+
+      if (docsPreviewClose) {
+        docsPreviewClose.addEventListener('click', hideDocPreview);
+      }
+
+      let activeModalOrder = null;
+
+      function openDocsModal(order, focusSvcIdx, focusFileIdx) {
+        activeModalOrder = order;
+        hideDocPreview();
+        const svcs = normalizeServices(order);
+        docsSub.textContent = '#' + order.id + ' • ' + order.customer + ' (' + order.phone + ')';
+        docsBody.innerHTML = svcs.map(function (s, sIdx) {
+          const files = s.files || [];
+          const fileDataArr = Array.isArray(s.fileData) ? s.fileData : [];
+          const filesHtml = files.length
+            ? files.map(function (f, fIdx) {
+                const fd = fileDataArr[fIdx] || null;
+                const dataUrl = fd && fd.dataUrl ? fd.dataUrl : '';
+                const openLinkHtml = dataUrl
+                  ? '<a href="' + dataUrl + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary-partner font-label text-label-sm shrink-0">' +
+                      '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">open_in_new</span>' +
+                      '<span>Open</span>' +
+                    '</a>'
+                  : '';
+                return (
+                  '<div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-1.5 rounded bg-surface-container-lowest border border-outline-variant/60">' +
+                    '<span class="inline-flex items-center gap-1.5 min-w-0">' +
+                      '<span class="material-symbols-outlined text-[16px] text-on-secondary-container shrink-0" aria-hidden="true">attach_file</span>' +
+                      '<span class="font-body text-body-sm text-on-surface truncate">' + f + '</span>' +
+                    '</span>' +
+                    '<div class="flex items-center gap-1.5 shrink-0">' +
+                      '<button type="button" data-preview-svc="' + sIdx + '" data-preview-file="' + fIdx + '" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-primary-container border border-primary-partner text-on-primary-container font-label text-label-sm hover:opacity-95">' +
+                        '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility</span>' +
+                        '<span>View</span>' +
+                      '</button>' +
+                      openLinkHtml +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('')
+            : '<p class="font-body text-body-sm text-on-surface-variant">No files uploaded for this service.</p>';
+
+          return (
+            '<div class="rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm flex flex-col gap-gutter-xs">' +
+              '<div class="flex items-center justify-between gap-gutter-sm">' +
+                '<span class="font-title text-title-md text-on-surface">' + s.name + '</span>' +
+                '<span class="font-mono text-mono-sm text-on-primary-container tabular-nums">Qty: ' + s.qty + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col gap-1">' + filesHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+        docsOverlay.hidden = false;
+
+        if (typeof focusSvcIdx === 'number' && typeof focusFileIdx === 'number') {
+          const targetSvc = svcs[focusSvcIdx];
+          if (targetSvc && targetSvc.files && targetSvc.files[focusFileIdx]) {
+            const fd = Array.isArray(targetSvc.fileData) ? targetSvc.fileData[focusFileIdx] : null;
+            showDocPreview(targetSvc.files[focusFileIdx], fd && fd.dataUrl ? fd.dataUrl : '');
+          }
+        }
+      }
+
+      docsBody.addEventListener('click', function (e) {
+        const previewBtn = e.target.closest('[data-preview-file]');
+        if (!previewBtn || !activeModalOrder) return;
+        const sIdx = Number(previewBtn.getAttribute('data-preview-svc'));
+        const fIdx = Number(previewBtn.getAttribute('data-preview-file'));
+        const svcs = normalizeServices(activeModalOrder);
+        const targetSvc = svcs[sIdx];
+        if (!targetSvc || !targetSvc.files || !targetSvc.files[fIdx]) return;
+        const fd = Array.isArray(targetSvc.fileData) ? targetSvc.fileData[fIdx] : null;
+        showDocPreview(targetSvc.files[fIdx], fd && fd.dataUrl ? fd.dataUrl : '');
+      });
+
+      document.getElementById('docs-modal-close').addEventListener('click', function () {
+        docsOverlay.hidden = true;
+        hideDocPreview();
+      });
+      document.getElementById('docs-modal-done').addEventListener('click', function () {
+        docsOverlay.hidden = true;
+        hideDocPreview();
+      });
+
+      function renderOrders() {
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = orders.filter(function (o) {
+          if (!q) return true;
+          const svcs = normalizeServices(o);
+          return (
+            o.customer.toLowerCase().includes(q) ||
+            o.phone.toLowerCase().includes(q) ||
+            o.id.toLowerCase().includes(q) ||
+            svcs.some(function (s) {
+              return s.name.toLowerCase().includes(q) ||
+                (s.files || []).some(function (f) { return f.toLowerCase().includes(q); });
+            })
+          );
+        });
+
+        const totalAmt = orders.reduce(function (sum, o) { return sum + Number(o.amount || 0); }, 0);
+        pillEl.textContent = orders.length + (orders.length === 1 ? ' Order' : ' Orders');
+        totalEl.textContent = '₹' + totalAmt.toFixed(2);
+        saveOrders();
+
+        if (!filtered.length) {
+          gridEl.innerHTML =
+            '<div class="col-span-full glass-panel rounded-xl p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">' +
+              '<span class="material-symbols-outlined text-[32px] text-success" aria-hidden="true">task_alt</span>' +
+              '<p class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No matching online orders</p>' +
+              '<p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">New customer orders paid via Business UPI will appear here automatically.</p>' +
+            '</div>';
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map(function (o) {
+          const origIdx = orders.indexOf(o);
+          const svcs = normalizeServices(o);
+          const totalDocs = svcs.reduce(function (sum, s) { return sum + (s.files ? s.files.length : 0); }, 0);
+
+          const servicesHtml = svcs.map(function (s, sIdx) {
+            const files = s.files || [];
+            const fileChips = files.length
+              ? '<div class="flex flex-wrap gap-1 mt-1">' +
+                  files.map(function (f, fIdx) {
+                    return (
+                      '<button type="button" data-order-chip="' + origIdx + '" data-order-chip-svc="' + sIdx + '" data-order-chip-file="' + fIdx + '" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest border border-outline-variant/70 hover:border-primary-partner font-body text-body-sm text-on-secondary-container cursor-pointer transition-colors">' +
+                        '<span class="material-symbols-outlined text-[13px]" aria-hidden="true">attach_file</span>' +
+                        '<span class="truncate max-w-[180px]">' + f + '</span>' +
+                      '</button>'
+                    );
+                  }).join('') +
+                '</div>'
+              : '';
+            return (
+              '<li class="flex flex-col">' +
+                '<span class="font-body text-body-sm text-on-surface font-semibold" data-design-text-token="body-sm">• ' + s.name + ' × ' + s.qty + '</span>' +
+                fileChips +
+              '</li>'
+            );
+          }).join('');
+
+          const noteHtml = o.note
+            ? '<p class="font-body text-body-sm text-on-surface-variant italic" data-design-text-token="body-sm">Note: ' + o.note + '</p>'
+            : '';
+
+          const avatarHtml = o.photo
+            ? '<img src="' + o.photo + '" alt="' + o.customer + ' photo" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" />'
+            : '<div class="w-10 h-10 rounded-full bg-secondary-container border border-outline-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px] text-on-secondary-container" aria-hidden="true">person</span></div>';
+
+          const addressHtml = o.address
+            ? '<div class="flex items-start gap-1 text-on-surface-variant mt-0.5">' +
+                '<span class="material-symbols-outlined text-[14px] shrink-0 mt-0.5" aria-hidden="true">location_on</span>' +
+                '<span class="font-body text-body-sm leading-snug" data-design-text-token="body-sm">' + o.address + '</span>' +
+              '</div>'
+            : '';
+
+          return (
+            '<article class="glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">' +
+              '<div class="flex items-start justify-between gap-gutter-sm">' +
+                '<div class="flex items-start gap-gutter-sm min-w-0">' +
+                  avatarHtml +
+                  '<div class="flex flex-col min-w-0">' +
+                    '<span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">' + o.customer + '</span>' +
+                    '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + o.phone + '</span>' +
+                    addressHtml +
+                  '</div>' +
+                '</div>' +
+                '<span class="px-gutter-sm py-0.5 rounded-full bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-primary-container tabular-nums shrink-0" data-design-text-token="mono-sm">#' + o.id + '</span>' +
+              '</div>' +
+              '<div class="flex flex-col gap-gutter-xs py-gutter-xs border-y border-outline-variant/60">' +
+                '<span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Order Raised &amp; Uploaded Docs</span>' +
+                '<ul class="flex flex-col gap-2">' + servicesHtml + '</ul>' +
+                noteHtml +
+              '</div>' +
+              '<div class="flex items-center justify-between gap-gutter-xs">' +
+                '<div class="flex items-center gap-1 text-success">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>' +
+                  '<span class="font-body text-body-sm" data-design-text-token="body-sm">UPI Paid • ' + o.paymentTime + '</span>' +
+                '</div>' +
+                '<span class="font-mono text-mono-md text-on-primary-container tabular-nums" data-design-text-token="mono-md">₹' + Number(o.amount).toFixed(2) + '</span>' +
+              '</div>' +
+              '<div class="grid grid-cols-3 gap-gutter-xs pt-gutter-xs border-t border-outline-variant">' +
+                '<button type="button" data-order-docs="' + origIdx + '" class="btn-3d btn-violet-gradient inline-flex items-center justify-center gap-1 px-2 py-2 rounded-md text-on-primary font-label text-label-sm hover:opacity-95">' +
+                  '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">folder_open</span>' +
+                  '<span data-design-text-token="label-sm">Docs (' + totalDocs + ')</span>' +
+                '</button>' +
+                '<button type="button" data-order-wa="' + origIdx + '" class="btn-3d btn-3d-blue inline-flex items-center justify-center gap-1 px-2 py-2 rounded-md text-on-primary font-label text-label-sm hover:opacity-95">' +
+                  '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">send</span>' +
+                  '<span data-design-text-token="label-sm">' + (o.notified ? 'Notified' : 'WhatsApp') + '</span>' +
+                '</button>' +
+                '<button type="button" data-order-done="' + origIdx + '" class="btn-3d btn-3d-emerald inline-flex items-center justify-center gap-1 px-2 py-2 rounded-md text-on-primary font-label text-label-sm hover:opacity-95">' +
+                  '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">task_alt</span>' +
+                  '<span data-design-text-token="label-sm">Done</span>' +
+                '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      gridEl.addEventListener('click', function (e) {
+        const chipBtn = e.target.closest('[data-order-chip]');
+        const docsBtn = e.target.closest('[data-order-docs]');
+        const waBtn = e.target.closest('[data-order-wa]');
+        const doneBtn = e.target.closest('[data-order-done]');
+        if (chipBtn) {
+          const i = Number(chipBtn.getAttribute('data-order-chip'));
+          const sIdx = Number(chipBtn.getAttribute('data-order-chip-svc'));
+          const fIdx = Number(chipBtn.getAttribute('data-order-chip-file'));
+          if (orders[i]) openDocsModal(orders[i], sIdx, fIdx);
+        } else if (docsBtn) {
+          const i = Number(docsBtn.getAttribute('data-order-docs'));
+          if (orders[i]) openDocsModal(orders[i]);
+        } else if (waBtn) {
+          const i = Number(waBtn.getAttribute('data-order-wa'));
+          if (orders[i]) {
+            orders[i].notified = true;
+            renderOrders();
+          }
+        } else if (doneBtn) {
+          const i = Number(doneBtn.getAttribute('data-order-done'));
+          const doneOrder = orders[i];
+          if (doneOrder) {
+            try {
+              const histRaw = localStorage.getItem('pdc_customer_order_history');
+              const hist = histRaw ? JSON.parse(histRaw) : [];
+              if (Array.isArray(hist)) {
+                hist.forEach(function (h) {
+                  if (h.id === doneOrder.id) h.status = 'Completed';
+                });
+                localStorage.setItem('pdc_customer_order_history', JSON.stringify(hist));
+              }
+            } catch (_) {}
+            try {
+              const notifRaw = localStorage.getItem('pdc_customer_notifications');
+              const notifs = notifRaw ? JSON.parse(notifRaw) : [];
+              const list = Array.isArray(notifs) ? notifs : [];
+              const phoneDigits = String(doneOrder.phone || '').replace(/\D/g, '').slice(-10);
+              const svcs = normalizeServices(doneOrder).map(function (s) {
+                return s.name + ' × ' + s.qty;
+              });
+              const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+              const notifId = 'NOTIF-' + doneOrder.id;
+              if (!list.some(function (n) { return n.id === notifId; })) {
+                list.unshift({
+                  id: notifId,
+                  orderId: doneOrder.id,
+                  customerName: doneOrder.customer || 'Customer',
+                  customerPhone: phoneDigits,
+                  services: svcs,
+                  amount: Number(doneOrder.amount || 0),
+                  message: 'Your order #' + doneOrder.id + ' is done by PDC staff and ready.',
+                  doneAt: nowTime,
+                  read: false
+                });
+                localStorage.setItem('pdc_customer_notifications', JSON.stringify(list));
+              }
+            } catch (_) {}
+          }
+          orders.splice(i, 1);
+          renderOrders();
+        }
+      });
+
+      const CUSTOM_REQ_KEY = 'pdc_custom_service_requests';
+      const customReqPdcGrid = document.getElementById('custom-req-pdc-grid');
+      const customReqPdcPill = document.getElementById('custom-req-pdc-pill');
+
+      function escPdcHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getPdcCustomRequests() {
+        try {
+          const raw = localStorage.getItem(CUSTOM_REQ_KEY);
+          const list = raw ? JSON.parse(raw) : [];
+          return Array.isArray(list) ? list : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function savePdcCustomRequests(list) {
+        try {
+          localStorage.setItem(CUSTOM_REQ_KEY, JSON.stringify(list));
+        } catch (_) {}
+      }
+
+      function renderPdcCustomRequests() {
+        const list = getPdcCustomRequests();
+        const pendingCount = list.filter(function (r) { return r.status === 'pending'; }).length;
+        if (customReqPdcPill) {
+          customReqPdcPill.textContent = pendingCount + ' Pending • ' + list.length + ' Total';
+        }
+        if (!customReqPdcGrid) return;
+        const term = searchTerm.trim().toLowerCase();
+        const filtered = list.filter(function (r) {
+          if (!term) return true;
+          return (
+            String(r.serviceName || '').toLowerCase().includes(term) ||
+            String(r.customerName || '').toLowerCase().includes(term) ||
+            String(r.customerPhone || '').toLowerCase().includes(term) ||
+            String(r.id || '').toLowerCase().includes(term)
+          );
+        });
+        if (!filtered.length) {
+          customReqPdcGrid.innerHTML =
+            '<div class="col-span-full glass-panel rounded-xl p-gutter-md flex items-center justify-between gap-gutter-sm">' +
+              '<span class="font-body text-body-sm text-on-surface-variant">No custom service price requests from customers yet.</span>' +
+              '<span class="font-label text-label-sm text-on-secondary-container">Live Sync</span>' +
+            '</div>';
+          return;
+        }
+        customReqPdcGrid.innerHTML = filtered.map(function (r) {
+          const isPaid = r.status === 'paid';
+          const isReplied = r.status === 'replied';
+          const badgeClass = isPaid
+            ? 'bg-secondary-container border-outline-variant text-on-secondary-container'
+            : isReplied
+              ? 'bg-primary-container border-primary-partner text-on-primary-container'
+              : 'bg-surface-container-lowest border-outline-variant text-on-surface-variant';
+          const badgeText = isPaid ? 'Paid & Ordered' : isReplied ? 'Replied (₹' + Number(r.quotedPrice || 0).toFixed(2) + ')' : 'Pending Quote';
+          const noteHtml = r.note
+            ? '<p class="font-body text-body-sm text-on-surface-variant italic">Customer note: ' + escPdcHtml(r.note) + '</p>'
+            : '';
+          const phoneText = r.customerPhone ? ' • ' + escPdcHtml(r.customerPhone) : '';
+          const priceVal = r.quotedPrice != null ? String(r.quotedPrice) : '';
+          const msgVal = r.pdcReply || '';
+          const replyControls = isPaid
+            ? '<div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-xs">' +
+                '<span class="font-body text-body-sm text-success">Customer paid ₹' + Number(r.quotedPrice || 0).toFixed(2) + ' from your reply.</span>' +
+                '<button type="button" data-pdc-remove-req="' + escPdcHtml(r.id) + '" class="px-gutter-sm py-1 rounded border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm">Clear</button>' +
+              '</div>'
+            : '<div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">' +
+                '<div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-xs">' +
+                  '<label class="sm:col-span-4 flex flex-col gap-1">' +
+                    '<span class="font-label text-label-sm text-on-surface-variant">Price (₹)</span>' +
+                    '<input type="number" min="1" step="0.5" data-pdc-quote-price="' + escPdcHtml(r.id) + '" value="' + escPdcHtml(priceVal) + '" placeholder="₹" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-2 py-1.5 font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">' +
+                  '</label>' +
+                  '<label class="sm:col-span-8 flex flex-col gap-1">' +
+                    '<span class="font-label text-label-sm text-on-surface-variant">Reply Message</span>' +
+                    '<input type="text" data-pdc-quote-msg="' + escPdcHtml(r.id) + '" value="' + escPdcHtml(msgVal) + '" placeholder="e.g., Charge is ₹120, upload Aadhaar..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-2 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary-partner focus:ring-1 focus:ring-primary-partner">' +
+                  '</label>' +
+                '</div>' +
+                '<button type="button" data-pdc-send-reply="' + escPdcHtml(r.id) + '" class="btn-3d btn-violet-gradient inline-flex items-center justify-center gap-1 px-gutter-md py-2 rounded-md text-on-primary font-label text-label-sm hover:opacity-95">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>' +
+                  '<span>' + (isReplied ? 'Update Reply &amp; Price' : 'Send Reply &amp; Price') + '</span>' +
+                '</button>' +
+              '</div>';
+          return (
+            '<article class="glass-panel-active rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">' +
+              '<div class="flex items-start justify-between gap-gutter-sm">' +
+                '<div class="flex flex-col min-w-0">' +
+                  '<span class="font-title text-title-md text-on-surface truncate">' + escPdcHtml(r.serviceName) + '</span>' +
+                  '<span class="font-body text-body-sm text-on-surface-variant truncate">' + escPdcHtml(r.customerName || 'Customer') + phoneText + '</span>' +
+                  '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#' + escPdcHtml(r.id) + ' • ' + escPdcHtml(r.createdAt || '') + '</span>' +
+                '</div>' +
+                '<span class="px-gutter-sm py-0.5 rounded-full border font-label text-label-sm shrink-0 ' + badgeClass + '">' + badgeText + '</span>' +
+              '</div>' +
+              noteHtml +
+              replyControls +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      if (customReqPdcGrid) {
+        customReqPdcGrid.addEventListener('click', function (e) {
+          const sendBtn = e.target.closest('[data-pdc-send-reply]');
+          const removeBtn = e.target.closest('[data-pdc-remove-req]');
+          if (sendBtn) {
+            const reqId = sendBtn.getAttribute('data-pdc-send-reply');
+            const priceInput = customReqPdcGrid.querySelector('[data-pdc-quote-price="' + reqId + '"]');
+            const msgInput = customReqPdcGrid.querySelector('[data-pdc-quote-msg="' + reqId + '"]');
+            const priceVal = priceInput ? Number(priceInput.value) : 0;
+            const msgVal = msgInput ? msgInput.value.trim() : '';
+            if ((!priceVal || priceVal <= 0) && !msgVal) {
+              if (msgInput) msgInput.focus();
+              return;
+            }
+            const hasPrice = Boolean(priceVal && priceVal > 0);
+            const list = getPdcCustomRequests();
+            const target = list.find(function (r) { return r.id === reqId; });
+            if (target) {
+              target.quotedPrice = hasPrice ? priceVal : null;
+              target.pdcReply = msgVal || ('Service charge is ₹' + priceVal.toFixed(2) + '. Tap Pay to order.');
+              target.status = 'replied';
+              target.repliedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+              savePdcCustomRequests(list);
+              renderPdcCustomRequests();
+              try {
+                const notifRaw = localStorage.getItem('pdc_customer_notifications');
+                const notifs = notifRaw ? JSON.parse(notifRaw) : [];
+                const nList = Array.isArray(notifs) ? notifs : [];
+                const phoneDigits = String(target.customerPhone || '').replace(/\D/g, '').slice(-10);
+                const notifId = 'CREQ-NOTIF-' + target.id;
+                const entry = {
+                  id: notifId,
+                  type: 'custom-reply',
+                  reqId: target.id,
+                  orderId: target.id,
+                  serviceName: target.serviceName,
+                  customerName: target.customerName || 'Customer',
+                  customerPhone: phoneDigits,
+                  services: [target.serviceName + ' (Custom Online Service)'],
+                  amount: hasPrice ? Number(priceVal) : 0,
+                  message: target.pdcReply,
+                  doneAt: target.repliedAt,
+                  read: false
+                };
+                const existingIdx = nList.findIndex(function (n) { return n.id === notifId; });
+                if (existingIdx >= 0) {
+                  nList[existingIdx] = entry;
+                } else {
+                  nList.unshift(entry);
+                }
+                localStorage.setItem('pdc_customer_notifications', JSON.stringify(nList));
+              } catch (_) {}
+            }
+          } else if (removeBtn) {
+            const reqId = removeBtn.getAttribute('data-pdc-remove-req');
+            const list = getPdcCustomRequests().filter(function (r) { return r.id !== reqId; });
+            savePdcCustomRequests(list);
+            renderPdcCustomRequests();
+          }
+        });
+      }
+
+      searchInput.addEventListener('input', function () {
+        searchTerm = searchInput.value;
+        renderOrders();
+        renderPdcCustomRequests();
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === CUSTOM_REQ_KEY) {
+          renderPdcCustomRequests();
+        }
+      });
+
+      renderOrders();
+      renderPdcCustomRequests();
+    })();
+  </script>
+
+
+</body></html>
